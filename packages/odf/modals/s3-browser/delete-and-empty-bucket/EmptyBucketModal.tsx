@@ -8,21 +8,22 @@ import { useModal } from '@openshift-console/dynamic-plugin-sdk';
 import { TFunction } from 'react-i18next';
 import { Trans, useTranslation } from 'react-i18next';
 import {
-  Modal,
-  Button,
-  Text,
-  TextInput,
-  ModalVariant,
-  ValidatedOptions,
-  TextInputTypes,
-  TextVariants,
-  TextContent,
-  Alert,
-  AlertVariant,
-  AlertActionCloseButton,
-  AlertActionLink,
-  FormGroup,
+	Button,
+	Content,
+	TextInput,
+	ValidatedOptions,
+	TextInputTypes,
+	ContentVariants,
+	Alert,
+	AlertVariant,
+	AlertActionCloseButton,
+	AlertActionLink,
+	FormGroup
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { LazyDeleteObjectsSummary } from '../delete-objects/LazyDeleteModals';
 import { LazyDeleteBucketModal } from './lazy-delete-and-empty-bucket';
 
@@ -126,29 +127,29 @@ const EmptyBucketModal: React.FC<CommonModalProps<EmptyBucketModalProps>> = ({
       onClose={closeModal}
       variant={ModalVariant.medium}
       description={
-        <TextContent className="text-muted">
-          <Text component={TextVariants.p}>
+        <Content className="text-muted">
+          <Content component={ContentVariants.p}>
             {t(
               'Emptying the bucket will permanentaly delete all objects. This action cannot be undone.'
             )}
-          </Text>
-          <Text component={TextVariants.p}>
+          </Content>
+          <Content component={ContentVariants.p}>
             {t(
               'Any objects added during this process may also be deleted. To prevent adding new objects during the emptying process, consider updating the bucket policy (through CLI).'
             )}
-          </Text>
-        </TextContent>
+          </Content>
+        </Content>
       }
       actions={[
         <div>
           {inProgress && (
-            <Text className="text-muted pf-v5-u-mb-sm">
+            <Content component="p" className="text-muted pf-v5-u-mb-sm">
               <em>
                 {t(
                   'The bucket is being emptied. This may take a while to complete.'
                 )}
               </em>
-            </Text>
+            </Content>
           )}
           <Button
             key="confirm"

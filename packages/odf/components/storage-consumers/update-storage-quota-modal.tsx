@@ -31,15 +31,17 @@ import {
 } from '@openshift-console/dynamic-plugin-sdk';
 import * as _ from 'lodash-es';
 import {
-  Modal,
-  Button,
-  ModalVariant,
-  FlexItem,
-  Flex,
-  Alert,
-  ButtonVariant,
-  AlertVariant,
+	Button,
+	FlexItem,
+	Flex,
+	Alert,
+	ButtonVariant,
+	AlertVariant
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import './onboarding-modal.scss';
 import { StorageQuotaBody } from './onboarding-modal';
 

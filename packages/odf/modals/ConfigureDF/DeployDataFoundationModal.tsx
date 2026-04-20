@@ -7,18 +7,18 @@ import { ModalComponent } from '@openshift-console/dynamic-plugin-sdk/lib/app/mo
 import { Trans } from 'react-i18next';
 import { useNavigate } from 'react-router-dom-v5-compat';
 import {
-  EmptyState,
-  EmptyStateActions,
-  EmptyStateBody,
-  EmptyStateFooter,
-  EmptyStateHeader,
-  EmptyStateIcon,
-  EmptyStateVariant,
-  Modal,
-  Button,
-  ButtonVariant,
-  ModalVariant,
+	EmptyState,
+	EmptyStateActions,
+	EmptyStateBody,
+	EmptyStateFooter,
+	EmptyStateVariant,
+	Button,
+	ButtonVariant
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 
 export const DeployDataFoundationModal: ModalComponent = ({ closeModal }) => {
   const { t } = useCustomTranslation();
@@ -40,12 +40,7 @@ export const DeployDataFoundationModal: ModalComponent = ({ closeModal }) => {
       onClose={closeModal}
       variant={ModalVariant.small}
     >
-      <EmptyState variant={EmptyStateVariant.sm}>
-        <EmptyStateHeader
-          titleText={t('Deploy Data Foundation on IBM FlashSystem')}
-          headingLevel="h4"
-          icon={<EmptyStateIcon icon={GreenCheckCircleIcon} />}
-        />
+      <EmptyState  headingLevel="h4" icon={GreenCheckCircleIcon}  titleText={t('Deploy Data Foundation on IBM FlashSystem')} variant={EmptyStateVariant.sm}>
         <EmptyStateBody>
           <Trans t={t}>
             Your IBM FlashSystem has been successfully configured. To enable

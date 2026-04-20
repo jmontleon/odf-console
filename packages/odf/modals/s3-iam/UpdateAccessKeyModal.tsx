@@ -5,13 +5,15 @@ import { ButtonBar } from '@odf/shared/generic/ButtonBar';
 import { IamCommands } from '@odf/shared/iam';
 import { CommonModalProps } from '@odf/shared/modals';
 import {
-  Button,
-  ButtonVariant,
-  Flex,
-  FlexItem,
-  Modal,
-  ModalVariant,
+	Button,
+	ButtonVariant,
+	Flex,
+	FlexItem
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 
 export type UpdateAccessKeyModalProps = {
   name: string;
@@ -102,13 +104,11 @@ const UpdateAccessKeyModal: React.FC<
               </Button>
             </FlexItem>
             <FlexItem>
-              <Button
+              <Button icon={t('Cancel')}
                 variant={ButtonVariant.plain}
                 onClick={closeModal}
                 isDisabled={inProgress}
-              >
-                {t('Cancel')}
-              </Button>
+               />
             </FlexItem>
           </Flex>
         </ButtonBar>,

@@ -74,11 +74,11 @@ export const getSeverityColor = (severity: string): string => {
   const normalizedSeverity = severity?.toLowerCase();
 
   if (normalizedSeverity === AlertSeverity.Critical) {
-    return 'var(--pf-v5-global--danger-color--100)';
+    return "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--danger-color--100 */;
   } else if (normalizedSeverity === AlertSeverity.Warning) {
-    return 'var(--pf-v5-global--warning-color--100)';
+    return "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--warning-color--100 */;
   } else {
-    return 'var(--pf-v5-global--info-color--100)';
+    return "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--info-color--100 */;
   }
 };
 

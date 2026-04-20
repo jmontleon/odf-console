@@ -27,14 +27,16 @@ import { Trans } from 'react-i18next';
 import { useNavigate } from 'react-router-dom-v5-compat';
 import { useWizardContext } from '@patternfly/react-core';
 import {
-  Alert,
-  AlertVariant,
-  Button,
-  Form,
-  Grid,
-  GridItem,
-  Modal,
+	Alert,
+	AlertVariant,
+	Button,
+	Form,
+	Grid,
+	GridItem
 } from '@patternfly/react-core';
+import {
+	Modal
+} from '@patternfly/react-core/deprecated';
 import { ErrorHandler } from '../../error-handler';
 import { WizardDispatch, WizardNodeState, WizardState } from '../../reducer';
 import { LocalVolumeSetBody } from './body';

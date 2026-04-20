@@ -13,12 +13,14 @@ import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { sortRows } from '@odf/shared/utils';
 import { TFunction } from 'react-i18next';
 import {
-  Modal,
-  ModalVariant,
-  Button,
-  ButtonVariant,
-  PaginationVariant,
+	Button,
+	ButtonVariant,
+	PaginationVariant
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { Tr, Td, TableVariant } from '@patternfly/react-table';
 import { ObjectCrFormat } from '../../../types';
 import { replacePathFromName } from '../../../utils';

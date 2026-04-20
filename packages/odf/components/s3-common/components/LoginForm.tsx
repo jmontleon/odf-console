@@ -18,9 +18,8 @@ import {
   Bullseye,
   Stack,
   StackItem,
-  TextContent,
-  Text,
-  TextVariants,
+  Content,
+  ContentVariants,
   Alert,
   AlertVariant,
 } from '@patternfly/react-core';
@@ -173,17 +172,17 @@ export const LoginForm: React.FC<LoginFormProps> = ({
     <Bullseye className="pf-v5-u-mt-lg">
       <Stack hasGutter>
         <StackItem>
-          <TextContent className="pf-v5-u-text-align-center">
-            <Text component={TextVariants.h3}>
+          <Content className="pf-v5-u-text-align-center">
+            <Content component={ContentVariants.h3}>
               <LockIcon className="pf-v5-u-mr-xs" />
               {t('Sign in to continue')}
-            </Text>
-            <Text component={TextVariants.small}>
+            </Content>
+            <Content component={ContentVariants.small}>
               {t(
                 'You need permission to access buckets on this cluster. Use Secret namespace and Secret name to continue'
               )}
-            </Text>
-          </TextContent>
+            </Content>
+          </Content>
         </StackItem>
         <StackItem>
           {error && (

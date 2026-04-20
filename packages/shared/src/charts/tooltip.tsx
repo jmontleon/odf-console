@@ -11,15 +11,17 @@ import { defaults } from 'lodash-es';
 //@ts-ignore
 import { Helpers } from 'victory-core';
 import {
-  ChartLegend,
-  ChartLabel,
-  getTheme,
-  ChartLegendTooltipContentProps,
-  ChartLegendTooltipProps,
-  ChartCursorTooltip,
-  ChartTooltip,
-  ChartLegendTooltipLabelProps,
+	ChartLegendTooltipContentProps,
+	ChartLegendTooltipProps,
+	ChartLegendTooltipLabelProps
 } from '@patternfly/react-charts';
+import {
+	ChartLegend,
+	ChartLabel,
+	getTheme,
+	ChartCursorTooltip,
+	ChartTooltip
+} from '@patternfly/react-charts/victory';
 import { DataPoint } from '../utils';
 
 export const ChartLegendTooltipContent: React.FunctionComponent<

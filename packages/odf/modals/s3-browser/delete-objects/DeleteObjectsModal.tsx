@@ -15,18 +15,20 @@ import { sortRows } from '@odf/shared/utils';
 import { TFunction } from 'react-i18next';
 import { Trans } from 'react-i18next';
 import {
-  Modal,
-  ModalVariant,
-  Button,
-  ButtonVariant,
-  TextInput,
-  TextInputTypes,
-  FormGroup,
-  PaginationVariant,
-  Checkbox,
-  Alert,
-  AlertVariant,
+	Button,
+	ButtonVariant,
+	TextInput,
+	TextInputTypes,
+	FormGroup,
+	PaginationVariant,
+	Checkbox,
+	Alert,
+	AlertVariant
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { Tr, Td, TableVariant } from '@patternfly/react-table';
 import { ObjectCrFormat } from '../../../types';
 import { replacePathFromName, getObjectVersionId } from '../../../utils';

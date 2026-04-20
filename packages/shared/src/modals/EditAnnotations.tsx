@@ -3,12 +3,14 @@ import { k8sPatch } from '@openshift-console/dynamic-plugin-sdk';
 import { K8sKind } from '@openshift-console/dynamic-plugin-sdk/lib/api/common-types';
 import * as _ from 'lodash-es';
 import {
-  Button,
-  Modal,
-  ModalVariant,
-  Title,
-  TitleSizes,
+	Button,
+	Title,
+	TitleSizes
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import FormAlertInline from '../generic/FormAlertInline';
 import { LoadingInline } from '../generic/Loading';
 import { getAnnotations } from '../selectors';

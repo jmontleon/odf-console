@@ -90,7 +90,7 @@ export const NodesSection: React.FC<NodesSectionProps> = React.memo(
             <Card
               className="odf-nodes-section__card"
               isSelected={isUseAllNodes}
-              isRounded
+              
               isSelectable
               id="all-nodes"
               isDisabled={isDisabled}
@@ -115,7 +115,7 @@ export const NodesSection: React.FC<NodesSectionProps> = React.memo(
             <Card
               className="odf-nodes-section__card"
               isSelected={!isUseAllNodes}
-              isRounded
+              
               isSelectable
               id="selected-nodes"
               isDisabled={isDisabled}

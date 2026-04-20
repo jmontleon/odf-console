@@ -157,7 +157,7 @@ export const ExternalSystemsCard: React.FC<CardProps> = ({ className }) => {
   return (
     <Card
       className={classNames(className, 'odf-external-system-card')}
-      isFlat={true}
+      
     >
       <CardHeader>
         <CardTitle>{t('External systems')}</CardTitle>

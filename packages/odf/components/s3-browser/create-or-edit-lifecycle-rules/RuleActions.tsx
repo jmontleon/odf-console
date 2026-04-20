@@ -2,9 +2,8 @@ import * as React from 'react';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { Trans } from 'react-i18next';
 import {
-  TextVariants,
-  Text,
-  TextContent,
+  ContentVariants,
+  Content,
   Accordion,
   AccordionItem,
   AccordionContent,
@@ -259,19 +258,19 @@ const NonCurrentObjects: React.FC<StateAndDispatchProps> = ({
               </FormHelperText>
             </div>
 
-            <TextContent className="pf-v5-u-mt-lg">
-              <Text component={TextVariants.p}>
+            <Content className="pf-v5-u-mt-lg">
+              <Content component={ContentVariants.p}>
                 {t('Preserve object version history (Optional)')}
-              </Text>
-              <Text
-                component={TextVariants.small}
+              </Content>
+              <Content
+                component={ContentVariants.small}
                 className="s3-lifecycle-action--margin"
               >
                 {t(
                   'Keep up to 100 noncurrent versions of objects for version management and rollback. Excess versions will be automatically deleted.'
                 )}
-              </Text>
-            </TextContent>
+              </Content>
+            </Content>
             <NumberInput
               value={deleteNonCurrent.retention}
               min={0}
@@ -393,20 +392,20 @@ export const RuleActions: React.FC<StateAndDispatchProps> = ({
 
   return (
     <>
-      <TextContent>
-        <Text component={TextVariants.h2}>{t('Lifecycle rule actions')}</Text>
-        <Text component={TextVariants.small}>
+      <Content>
+        <Content component={ContentVariants.h2}>{t('Lifecycle rule actions')}</Content>
+        <Content component={ContentVariants.small}>
           {t(
             'Define what happens to objects in an S3 bucket during their lifecycle.'
           )}
-        </Text>
-        <Text component={TextVariants.small} className="pf-v5-u-my-sm">
+        </Content>
+        <Content component={ContentVariants.small} className="pf-v5-u-my-sm">
           <Trans t={t} values={{ actionsCount }}>
             You have defined{' '}
             <strong>{{ actionsCount }} lifecycle rules.</strong>
           </Trans>
-        </Text>
-      </TextContent>
+        </Content>
+      </Content>
       {validate && invalidActionsCount && (
         <Alert
           variant={AlertVariant.danger}
@@ -418,16 +417,16 @@ export const RuleActions: React.FC<StateAndDispatchProps> = ({
       )}
 
       <Accordion togglePosition="start" className="s3-lifecycle--margin">
-        <AccordionItem>
+        <AccordionItem isExpanded={expanded === Actions.CURRENT_OBJECTS}>
           <AccordionToggle
             onClick={() => {
               onToggle(Actions.CURRENT_OBJECTS);
             }}
-            isExpanded={expanded === Actions.CURRENT_OBJECTS}
+            
             id={Actions.CURRENT_OBJECTS}
           >
-            <Text
-              component={TextVariants.h3}
+            <Content
+              component={ContentVariants.h3}
               className="pf-v5-u-text-align-left"
             >
               <span>
@@ -451,32 +450,32 @@ export const RuleActions: React.FC<StateAndDispatchProps> = ({
                   </Label>
                 )}
               </span>
-            </Text>
-            <Text
-              component={TextVariants.small}
+            </Content>
+            <Content
+              component={ContentVariants.small}
               className={invalidDeleteCurrent && 's3-lifecycle--margin'}
             >
               {t('Delete an object after a specified time.')}
-            </Text>
+            </Content>
           </AccordionToggle>
           <AccordionContent
             id={Actions.CURRENT_OBJECTS}
-            isHidden={expanded !== Actions.CURRENT_OBJECTS}
+            
           >
             <CurrentObjects state={state} dispatch={dispatch} />
           </AccordionContent>
         </AccordionItem>
 
-        <AccordionItem>
+        <AccordionItem isExpanded={expanded === Actions.NONCURRENT_OBJECTS}>
           <AccordionToggle
             onClick={() => {
               onToggle(Actions.NONCURRENT_OBJECTS);
             }}
-            isExpanded={expanded === Actions.NONCURRENT_OBJECTS}
+            
             id={Actions.NONCURRENT_OBJECTS}
           >
-            <Text
-              component={TextVariants.h3}
+            <Content
+              component={ContentVariants.h3}
               className="pf-v5-u-text-align-left"
             >
               <span>
@@ -500,31 +499,31 @@ export const RuleActions: React.FC<StateAndDispatchProps> = ({
                   </Label>
                 )}
               </span>
-            </Text>
-            <Text component={TextVariants.small}>
+            </Content>
+            <Content component={ContentVariants.small}>
               {t(
                 'Delete older versions of objects after they become noncurrent (e.g., a new version overwrites them). Applies only to versioned buckets.'
               )}
-            </Text>
+            </Content>
           </AccordionToggle>
           <AccordionContent
             id={Actions.NONCURRENT_OBJECTS}
-            isHidden={expanded !== Actions.NONCURRENT_OBJECTS}
+            
           >
             <NonCurrentObjects state={state} dispatch={dispatch} />
           </AccordionContent>
         </AccordionItem>
 
-        <AccordionItem>
+        <AccordionItem isExpanded={expanded === Actions.INCOMPLETE_UPLOADS}>
           <AccordionToggle
             onClick={() => {
               onToggle(Actions.INCOMPLETE_UPLOADS);
             }}
-            isExpanded={expanded === Actions.INCOMPLETE_UPLOADS}
+            
             id={Actions.INCOMPLETE_UPLOADS}
           >
-            <Text
-              component={TextVariants.h3}
+            <Content
+              component={ContentVariants.h3}
               className="pf-v5-u-text-align-left"
             >
               <span>
@@ -548,31 +547,31 @@ export const RuleActions: React.FC<StateAndDispatchProps> = ({
                   </Label>
                 )}
               </span>
-            </Text>
-            <Text component={TextVariants.small}>
+            </Content>
+            <Content component={ContentVariants.small}>
               {t(
                 'Clean up abandoned uploads to prevent accruing unnecessary storage costs. Targets multipart uploads that were initiated but never completed.'
               )}
-            </Text>
+            </Content>
           </AccordionToggle>
           <AccordionContent
             id={Actions.INCOMPLETE_UPLOADS}
-            isHidden={expanded !== Actions.INCOMPLETE_UPLOADS}
+            
           >
             <IncompleteMultipartUploads state={state} dispatch={dispatch} />
           </AccordionContent>
         </AccordionItem>
 
-        <AccordionItem>
+        <AccordionItem isExpanded={expanded === Actions.EXPIRED_MARKERS}>
           <AccordionToggle
             onClick={() => {
               onToggle(Actions.EXPIRED_MARKERS);
             }}
-            isExpanded={expanded === Actions.EXPIRED_MARKERS}
+            
             id={Actions.EXPIRED_MARKERS}
           >
-            <Text
-              component={TextVariants.h3}
+            <Content
+              component={ContentVariants.h3}
               className="pf-v5-u-text-align-left"
             >
               {t('Expired object delete markers')}
@@ -581,16 +580,16 @@ export const RuleActions: React.FC<StateAndDispatchProps> = ({
                   {t('Selected')}
                 </Label>
               )}
-            </Text>
-            <Text component={TextVariants.small}>
+            </Content>
+            <Content component={ContentVariants.small}>
               {t(
                 'Remove unnecessary delete markers that clutter bucket listings and do not serve a purpose. Targets delete markers in versioned buckets that do not have any associated object versions (orphaned delete markers).'
               )}
-            </Text>
+            </Content>
           </AccordionToggle>
           <AccordionContent
             id={Actions.EXPIRED_MARKERS}
-            isHidden={expanded !== Actions.EXPIRED_MARKERS}
+            
           >
             <ExpiredDeleteMarkers state={state} dispatch={dispatch} />
           </AccordionContent>

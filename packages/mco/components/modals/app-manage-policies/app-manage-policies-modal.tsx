@@ -6,7 +6,10 @@ import { getName, getNamespace } from '@odf/shared/selectors';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { Trans } from 'react-i18next';
-import { Modal, ModalVariant } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { AppManagePoliciesModalBody } from './app-manage-policies-modal-body';
 import { ModalViewContext } from './utils/reducer';
 

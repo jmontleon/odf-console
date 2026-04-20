@@ -23,13 +23,15 @@ import {
 } from '@openshift-console/dynamic-plugin-sdk';
 import { Trans } from 'react-i18next';
 import {
-  Alert,
-  AlertVariant,
-  Button,
-  ButtonVariant,
-  Modal,
-  ModalVariant,
+	Alert,
+	AlertVariant,
+	Button,
+	ButtonVariant
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { ExclamationTriangleIcon } from '@patternfly/react-icons';
 
 // ToDo(Gowtham): https://github.com/red-hat-storage/odf-console/issues/1449
@@ -155,7 +157,7 @@ const RemoveDisasterRecoveryModal: React.FC<
       header={
         <ModalHeader>
           <ExclamationTriangleIcon
-            color="var(--pf-v5-global--warning-color--100)"
+            color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--warning-color--100 */
             className="icon--spacer"
           />
           {t('Remove disaster recovery?')}

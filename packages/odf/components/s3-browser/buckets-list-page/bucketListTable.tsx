@@ -195,7 +195,7 @@ const BucketsTableRow: React.FC<RowComponentType<BucketCrFormat>> = ({
         </Link>
       </Td>
       <Td dataLabel={columnNames[2]}>
-        <Label color="gold">{getProviderLabel(providerType)}</Label>
+        <Label color="yellow">{getProviderLabel(providerType)}</Label>
       </Td>
       <Td dataLabel={columnNames[3]}>
         {<Timestamp timestamp={creationTimestamp} ignoreRelativeTime />}

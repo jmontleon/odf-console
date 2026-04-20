@@ -19,9 +19,8 @@ import { murmur3 } from 'murmurhash-js';
 import { useNavigate, useParams } from 'react-router-dom-v5-compat';
 import useSWR from 'swr';
 import {
-  TextVariants,
-  Text,
-  TextContent,
+  ContentVariants,
+  Content,
   Divider,
   Button,
   ButtonVariant,
@@ -164,16 +163,16 @@ const Header: React.FC<IsEditProp> = ({ isEdit }) => {
 
   return (
     <>
-      <TextContent>
-        <Text component={TextVariants.h1}>
+      <Content>
+        <Content component={ContentVariants.h1}>
           {isEdit ? t('Edit lifecycle rule') : t('Create lifecycle rule')}
-        </Text>
-        <Text component={TextVariants.small}>
+        </Content>
+        <Content component={ContentVariants.small}>
           {t(
             'To optimize the storage costs of your objects throughout their lifecycle, set up a lifecycle configuration. This configuration consists of a series of rules that determine the actions S3 takes on a specific group of objects.'
           )}
-        </Text>
-      </TextContent>
+        </Content>
+      </Content>
       <Divider className="pf-v5-u-my-lg" />
     </>
   );

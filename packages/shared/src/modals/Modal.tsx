@@ -1,13 +1,15 @@
 import * as React from 'react';
 import classNames from 'classnames';
 import {
-  ModalBoxBody,
-  ModalBoxBodyProps,
-  ModalBoxFooter,
-  ModalBoxFooterProps,
-  Title,
-  TitleSizes,
+	ModalBoxBodyProps,
+	ModalBoxFooterProps,
+	Title,
+	TitleSizes
 } from '@patternfly/react-core';
+import {
+	ModalBoxBody,
+	ModalBoxFooter
+} from '@patternfly/react-core/deprecated';
 import './modal.scss';
 
 export type CommonModalProps<T = {}> = {

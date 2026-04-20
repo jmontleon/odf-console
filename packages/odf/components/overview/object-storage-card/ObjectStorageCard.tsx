@@ -58,7 +58,7 @@ export const ObjectStorageCard: React.FC<CardProps> = ({ className }) => {
       : 0;
 
   return (
-    <Card className={classNames(className)} isFlat={true}>
+    <Card className={classNames(className)} >
       <CardHeader
         actions={
           nbBuckets && {

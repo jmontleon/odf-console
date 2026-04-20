@@ -15,7 +15,10 @@ import {
 import * as _ from 'lodash-es';
 import { TFunction } from 'react-i18next';
 import { Trans } from 'react-i18next';
-import { ChartPie, ChartThemeColor } from '@patternfly/react-charts';
+import {
+	ChartPie,
+	ChartThemeColor
+} from '@patternfly/react-charts/victory';
 import {
   ExpandableSection,
   Popover,
@@ -184,13 +187,13 @@ const MirroringImageStatePopover: React.FC<MirroringImageStatePopoverProps> = ({
         </List>
       }
     >
-      <Button
+      <Button icon={<OutlinedQuestionCircleIcon className="odf-block-pool-mirroring-help__icon" />}
         aria-label={t('image states info')}
         variant="link"
         isInline
         className="odf-block-pool-mirroring-help"
       >
-        <OutlinedQuestionCircleIcon className="odf-block-pool-mirroring-help__icon" />
+        
         What does each state mean?
       </Button>
     </Popover>

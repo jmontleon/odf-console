@@ -33,8 +33,6 @@ import { useNavigate, useLocation } from 'react-router-dom-v5-compat';
 import { Wizard, WizardStep } from '@patternfly/react-core';
 import {
   EmptyState,
-  EmptyStateHeader,
-  EmptyStateIcon,
   Spinner,
 } from '@patternfly/react-core';
 import { CREATE_SS_PAGE_URL, Steps, StepsName } from '../../constants';
@@ -269,11 +267,10 @@ const CreateStorageSystemWtihLoader: React.FC = () => {
   return !isCrdPresent || !delayedShow ? (
     <>
       <CreateStorageSystemHeader state={{} as any} />
-      <EmptyState
+      <EmptyState   icon={Spinner}  
         className="odf-create-storage-system-wizard__empty-state"
         data-test="create-wizard-empty-state"
       >
-        <EmptyStateHeader icon={<EmptyStateIcon icon={Spinner} />} />
         <p>
           {t(
             'Data Foundation is gathering required resources, this may take up to a minute.'

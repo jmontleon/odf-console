@@ -43,13 +43,15 @@ import {
 import { SVGIconProps } from '@patternfly/react-icons/dist/esm/createIcon';
 import * as _ from 'lodash-es';
 import {
-  Alert,
-  AlertVariant,
-  Button,
-  ButtonVariant,
-  Modal,
-  ModalVariant,
+	Alert,
+	AlertVariant,
+	Button,
+	ButtonVariant
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { InProgressIcon, RunningIcon } from '@patternfly/react-icons';
 import './capacity-autoscaling-modal.scss';
 

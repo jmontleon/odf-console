@@ -7,20 +7,22 @@ import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { TFunction } from 'react-i18next';
 import { useNavigate } from 'react-router-dom-v5-compat';
 import {
-  Modal,
-  ModalVariant,
-  Button,
-  ButtonVariant,
-  Alert,
-  AlertVariant,
-  TextInput,
-  TextInputTypes,
-  FormGroup,
-  FormHelperText,
-  HelperText,
-  HelperTextItem,
-  ValidatedOptions,
+	Button,
+	ButtonVariant,
+	Alert,
+	AlertVariant,
+	TextInput,
+	TextInputTypes,
+	FormGroup,
+	FormHelperText,
+	HelperText,
+	HelperTextItem,
+	ValidatedOptions
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import {
   getBucketOverviewBaseRoute,
   DELIMITER,

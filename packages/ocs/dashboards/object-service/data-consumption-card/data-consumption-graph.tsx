@@ -11,15 +11,15 @@ import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { PrometheusResponse } from '@openshift-console/dynamic-plugin-sdk';
 import * as _ from 'lodash-es';
 import {
-  Chart,
-  ChartAxis,
-  ChartBar,
-  ChartGroup,
-  ChartLegend,
-  ChartThemeColor,
-  ChartTooltip,
-  ChartVoronoiContainer,
-} from '@patternfly/react-charts';
+	Chart,
+	ChartAxis,
+	ChartBar,
+	ChartGroup,
+	ChartLegend,
+	ChartThemeColor,
+	ChartTooltip,
+	ChartVoronoiContainer
+} from '@patternfly/react-charts/victory';
 import {
   getDataConsumptionChartData,
   numberInWords,

@@ -31,15 +31,17 @@ import {
   useK8sWatchResource,
 } from '@openshift-console/dynamic-plugin-sdk';
 import {
-  Alert,
-  AlertVariant,
-  Button,
-  ButtonVariant,
-  Modal,
-  ModalVariant,
-  Text,
-  TextContent,
+	Alert,
+	AlertVariant,
+	Button,
+	ButtonVariant,
+	Content,
+	
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { SelectNodesTable } from '../../components/create-storage-system/select-nodes-table/select-nodes-table';
 import './configure-performance-modal.scss';
 
@@ -80,8 +82,8 @@ const ProfileRequirementsModalText: React.FC<
     architecture
   );
   return (
-    <TextContent>
-      <Text id="resource-requirements" className="pf-v5-u-font-size-md">
+    <Content>
+      <Content component="p" id="resource-requirements" className="pf-v5-u-font-size-md">
         <span className="pf-v5-u-mr-sm">
           {t(
             'The aggregate resource requirements for {{selectedProfile}} mode is',
@@ -100,8 +102,8 @@ const ProfileRequirementsModalText: React.FC<
         {selectedProfile === ResourceProfile.Performance && (
           <FieldLevelHelp>{resourceRequirementsTooltip(t)}</FieldLevelHelp>
         )}
-      </Text>
-    </TextContent>
+      </Content>
+    </Content>
   );
 };
 

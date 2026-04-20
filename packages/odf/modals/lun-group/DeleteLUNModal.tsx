@@ -29,14 +29,16 @@ import * as _ from 'lodash-es';
 import { Trans } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom-v5-compat';
 import {
-  Alert,
-  Button,
-  FormGroup,
-  Modal,
-  ModalVariant,
-  Spinner,
-  TextInput,
+	Alert,
+	Button,
+	FormGroup,
+	Spinner,
+	TextInput
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import './DeleteLUNModal.scss';
 
 export const toList = (text: string[]): React.ReactNode => {

@@ -23,9 +23,7 @@ import * as Yup from 'yup';
 import {
   Alert,
   EmptyState,
-  EmptyStateIcon,
   EmptyStateBody,
-  EmptyStateHeader,
   Radio,
   FormGroup,
   TextInput,
@@ -67,15 +65,7 @@ export const StoragePoolStatus: React.FC<StoragePoolStatusProps> = ({
   );
 
   return (
-    <EmptyState>
-      <EmptyStateHeader
-        icon={
-          <EmptyStateIcon
-            icon={statusObj.icon}
-            className={statusObj.className}
-          />
-        }
-      />
+    <EmptyState   icon={statusObj.icon}  >
       <EmptyStateBody data-test="empty-state-body">
         {error ? getErrorMessage(error) : statusObj.desc}
       </EmptyStateBody>

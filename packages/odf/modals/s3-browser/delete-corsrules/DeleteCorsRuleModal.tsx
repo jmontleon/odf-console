@@ -12,11 +12,13 @@ import { murmur3 } from 'murmurhash-js';
 import { useNavigate } from 'react-router-dom-v5-compat';
 import { KeyedMutator } from 'swr';
 import {
-  Modal,
-  ModalVariant,
-  Button,
-  ButtonVariant,
+	Button,
+	ButtonVariant
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 
 type DeleteCorsRuleModalProps = {
   mutate: KeyedMutator<GetBucketCorsCommandOutput>;

@@ -23,12 +23,10 @@ import {
   Title,
   Page,
   PageSection,
-  PageSectionVariants,
   PageBreadcrumb,
   Breadcrumb,
   BreadcrumbItem,
-  TextContent,
-  Text,
+  Content,
   HelperText,
   HelperTextItem,
   ButtonType,
@@ -226,7 +224,7 @@ export const CreateUserFormContent = () => {
 
   return (
     <Page>
-      <PageBreadcrumb>
+      <PageBreadcrumb hasBodyWrapper={false}>
         <Breadcrumb>
           <BreadcrumbItem>
             {inProgress ? (
@@ -238,16 +236,16 @@ export const CreateUserFormContent = () => {
           <BreadcrumbItem isActive>{t('Create user')}</BreadcrumbItem>
         </Breadcrumb>
       </PageBreadcrumb>
-      <PageSection variant={PageSectionVariants.light} isFilled>
+      <PageSection hasBodyWrapper={false}  isFilled>
         <Form onSubmit={handleSubmit(save)} className="pf-v5-u-w-75">
-          <TextContent>
+          <Content>
             <Title headingLevel="h1">{t('Create user')}</Title>
-            <Text component="p" className="text-muted">
+            <Content component="p" className="text-muted">
               {t(
                 'Create users to generate and manage access keys and policies.'
               )}
-            </Text>
-          </TextContent>
+            </Content>
+          </Content>
           <FormSection>
             <Alert
               variant="info"
@@ -317,14 +315,12 @@ export const CreateUserFormContent = () => {
                 >
                   {t('Create')}
                 </Button>
-                <Button
+                <Button icon={t('Cancel')}
                   variant="plain"
                   onClick={() => navigate(IAM_BASE_ROUTE)}
                   type="button"
                   isDisabled={inProgress}
-                >
-                  {t('Cancel')}
-                </Button>
+                 />
               </ActionGroup>
             </ButtonBar>
           </FormSection>

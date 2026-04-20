@@ -4,21 +4,23 @@ import { ButtonBar } from '@odf/shared/generic/ButtonBar';
 import { IamCommands } from '@odf/shared/iam';
 import { CommonModalProps } from '@odf/shared/modals';
 import {
-  Button,
-  ButtonVariant,
-  Flex,
-  FlexItem,
-  Form,
-  FormGroup,
-  FormHelperText,
-  HelperText,
-  HelperTextItem,
-  Modal,
-  ModalVariant,
-  TextInput,
-  TextInputTypes,
-  ValidatedOptions,
+	Button,
+	ButtonVariant,
+	Flex,
+	FlexItem,
+	Form,
+	FormGroup,
+	FormHelperText,
+	HelperText,
+	HelperTextItem,
+	TextInput,
+	TextInputTypes,
+	ValidatedOptions
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { getValueValidations } from '../../utils/s3-iam';
 
 export type EditDescriptionTagModalProps = {
@@ -117,13 +119,11 @@ const EditDescriptionTagModal: React.FC<
               </Button>
             </FlexItem>
             <FlexItem>
-              <Button
+              <Button icon={t('Cancel')}
                 variant={ButtonVariant.plain}
                 onClick={closeModal}
                 isDisabled={inProgress}
-              >
-                {t('Cancel')}
-              </Button>
+               />
             </FlexItem>
           </Flex>
         </ButtonBar>,

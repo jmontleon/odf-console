@@ -4,11 +4,13 @@ import { CommonModalProps } from '@odf/shared/modals';
 import { S3Commands } from '@odf/shared/s3';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import {
-  Modal,
-  ModalVariant,
-  Button,
-  ButtonVariant,
+	Button,
+	ButtonVariant
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 
 type SaveBucketPolicyModalModalProps = {
   bucketName: string;

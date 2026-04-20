@@ -52,9 +52,8 @@ import {
   Tabs,
   TabTitleText,
   PaginationVariant,
-  TextContent,
-  Text,
-  TextVariants,
+  Content,
+  ContentVariants,
 } from '@patternfly/react-core';
 import { TagIcon } from '@patternfly/react-icons';
 import { IAction, TableVariant } from '@patternfly/react-table';
@@ -88,9 +87,9 @@ type ObjectVersionsProps = {
 };
 
 const ItemHeading: React.FC<{ text: string }> = ({ text }) => (
-  <TextContent>
-    <Text component={TextVariants.h5}>{text}</Text>
-  </TextContent>
+  <Content>
+    <Content component={ContentVariants.h5}>{text}</Content>
+  </Content>
 );
 
 const fetchVersions = async ({
@@ -209,13 +208,13 @@ const ObjectVersions: React.FC<ObjectVersionsProps> = ({
 
   return (
     <>
-      <TextContent className="pf-v5-u-my-sm">
-        <Text component={TextVariants.small}>
+      <Content className="pf-v5-u-my-sm">
+        <Content component={ContentVariants.small}>
           {t(
             'Perform actions such as sharing, downloading, previewing, and deleting different versions of an object. For a comprehensive view of each version, enable "List all versions."'
           )}
-        </Text>
-      </TextContent>
+        </Content>
+      </Content>
       <DeletionAlerts
         deleteResponse={deleteResponseSideBar}
         foldersPath={foldersPath}

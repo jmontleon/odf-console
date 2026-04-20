@@ -31,9 +31,8 @@ import {
   CardHeader,
   CardTitle,
   pluralize,
-  TextContent,
-  TextVariants,
-  Text,
+  Content,
+  ContentVariants,
   Tooltip,
 } from '@patternfly/react-core';
 import { InfoCircleIcon, ExternalLinkAltIcon } from '@patternfly/react-icons';
@@ -307,8 +306,8 @@ const LUNGroupsTable: React.FC = () => {
 
   return (
     <div>
-      <TextContent className="pf-v5-u-my-xl">
-        <Text component={TextVariants.h2}>
+      <Content className="pf-v5-u-my-xl">
+        <Content component={ContentVariants.h2}>
           <span className="pf-v5-u-mr-sm">
             <LUNGroupStatusIcon
               fileSystems={filteredFileSystems || []}
@@ -322,8 +321,8 @@ const LUNGroupsTable: React.FC = () => {
               t('LUN group')
             ),
           })}
-        </Text>
-      </TextContent>
+        </Content>
+      </Content>
       <ListPageFilter
         data={data}
         loaded={fileSystemsLoaded}

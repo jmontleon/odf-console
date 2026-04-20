@@ -19,7 +19,7 @@ import {
   Tooltip,
 } from '@patternfly/react-core';
 import { PencilAltIcon } from '@patternfly/react-icons';
-import { global_palette_blue_300 as blueInfoColor } from '@patternfly/react-tokens';
+import { t_temp_dev_tbd as blueInfoColor /* CODEMODS: you should update this color token, original v5 token was global_palette_blue_300 */ } from '@patternfly/react-tokens';
 import DeleteBucketPolicyModal from '../../../modals/s3-browser/bucket-policy/DeleteBucketPolicy';
 import SaveBucketPolicyModal from '../../../modals/s3-browser/bucket-policy/SaveBucketPolicy';
 import { PreConfiguredPolicies } from './PreConfiguredPolicies';
@@ -154,15 +154,15 @@ const PolicyBody: React.FC<PolicyBodyProps> = ({
             'Edit or delete the current bucket policy to customize access permissions or remove the existing configuration.'
           )}
         >
-          <Button
+          <Button icon={<Icon size="sm">
+              <PencilAltIcon color={blueInfoColor.value} />
+            </Icon>}
             variant={ButtonVariant.link}
             onClick={onEdit}
             className="pf-v5-u-my-sm s3-policy-edit--margin"
           >
             {t('Edit bucket policy')}{' '}
-            <Icon size="sm">
-              <PencilAltIcon color={blueInfoColor.value} />
-            </Icon>
+            
           </Button>
         </Tooltip>
       )}

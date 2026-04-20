@@ -5,19 +5,21 @@ import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { useModal } from '@openshift-console/dynamic-plugin-sdk';
 import { ModalComponent } from '@openshift-console/dynamic-plugin-sdk/lib/app/modal-support/ModalProvider';
 import {
-  Modal,
-  Button,
-  ModalVariant,
-  ButtonVariant,
-  FormGroup,
-  TextInput,
-  Text,
-  FormHelperText,
-  HelperText,
-  HelperTextItem,
-  ValidatedOptions,
-  ActionGroup,
+	Button,
+	ButtonVariant,
+	FormGroup,
+	TextInput,
+	Content,
+	FormHelperText,
+	HelperText,
+	HelperTextItem,
+	ValidatedOptions,
+	ActionGroup
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { AccessKeySecretKeyDisplayModal } from './AccessKeySecretKeyDisplayModal';
 
 type GenerateAnotherAccessKeyModalProps = ModalComponent<{
@@ -139,7 +141,7 @@ export const GenerateAnotherAccessKeyModal: GenerateAnotherAccessKeyModalProps =
         ]}
       >
         <FormGroup label={t('Username')} fieldId="username-input">
-          <Text id="username-input">{userName}</Text>
+          <Content component="p" id="username-input">{userName}</Content>
         </FormGroup>
         <FormGroup
           label={t('Description tag')}

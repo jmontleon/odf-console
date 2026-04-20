@@ -38,12 +38,16 @@ import {
 } from '@openshift-console/dynamic-plugin-sdk';
 import { chart_color_blue_100 as general2 } from '@patternfly/react-tokens/dist/js/chart_color_blue_100';
 import { chart_color_blue_300 as general1 } from '@patternfly/react-tokens/dist/js/chart_color_blue_300';
-import { global_danger_color_100 as danger1 } from '@patternfly/react-tokens/dist/js/global_danger_color_100';
-import { global_warning_color_100 as warning1 } from '@patternfly/react-tokens/dist/js/global_warning_color_100';
+import { t_temp_dev_tbd as danger1 /* CODEMODS: you should update this color token, original v5 token was global_danger_color_100 */ } from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd";
+import { t_temp_dev_tbd as warning1 /* CODEMODS: you should update this color token, original v5 token was global_warning_color_100 */ } from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd";
 import classNames from 'classnames';
 import * as _ from 'lodash-es';
 import { useNavigate } from 'react-router-dom-v5-compat';
-import { ChartDonut, ChartLabel, ChartLegend } from '@patternfly/react-charts';
+import {
+	ChartDonut,
+	ChartLabel,
+	ChartLegend
+} from '@patternfly/react-charts/victory';
 import {
   DescriptionList,
   DescriptionListTerm,
@@ -190,7 +194,7 @@ export const StorageClusterCard: React.FC<CardProps> = ({ className }) => {
   }, [capacityRatio]);
 
   return (
-    <Card className={classNames(className)} isFlat={true}>
+    <Card className={classNames(className)} >
       <CardHeader>
         <CardTitle>{t('Storage cluster')}</CardTitle>
       </CardHeader>
@@ -271,7 +275,7 @@ export const StorageClusterCard: React.FC<CardProps> = ({ className }) => {
                     <ChartLabel
                       className="odf-cluster-card__chart-title"
                       style={{
-                        fill: 'var(--pf-v5-global--Color--100)',
+                        fill: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--Color--100 */,
                         fontSize: 20,
                       }}
                     />
@@ -279,7 +283,7 @@ export const StorageClusterCard: React.FC<CardProps> = ({ className }) => {
                   subTitleComponent={
                     <ChartLabel
                       className="odf-cluster-card__chart-subtitle"
-                      style={{ fill: 'var(--pf-v5-global--Color--200)' }}
+                      style={{ fill: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--Color--200 */ }}
                       dy={5}
                     />
                   }
@@ -288,7 +292,7 @@ export const StorageClusterCard: React.FC<CardProps> = ({ className }) => {
                       orientation="vertical"
                       gutter={20}
                       style={{
-                        labels: { fill: 'var(--pf-v5-global--Color--200)' },
+                        labels: { fill: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--Color--200 */ },
                       }}
                     />
                   }

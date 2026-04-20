@@ -10,12 +10,14 @@ import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { Trans } from 'react-i18next';
 import { useNavigate } from 'react-router-dom-v5-compat';
 import {
-  Modal,
-  ModalVariant,
-  Button,
-  ButtonVariant,
-  Icon,
+	Button,
+	ButtonVariant,
+	Icon
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { ArrowRightIcon } from '@patternfly/react-icons';
 
 const ManagedApplicationsModal: React.FC<CommonModalProps> = (props) => {
@@ -72,7 +74,9 @@ const ManagedApplicationsModal: React.FC<CommonModalProps> = (props) => {
         </Trans>
       </ModalBody>
       <ModalFooter>
-        <Button
+        <Button icon={<Icon size="sm">
+            <ArrowRightIcon className="pf-v5-u-ml-sm" />
+          </Icon>}
           variant={ButtonVariant.link}
           onClick={() => {
             closeModal();
@@ -81,9 +85,7 @@ const ManagedApplicationsModal: React.FC<CommonModalProps> = (props) => {
           isInline
         >
           {t('Continue to Applications page')}
-          <Icon size="sm">
-            <ArrowRightIcon className="pf-v5-u-ml-sm" />
-          </Icon>
+          
         </Button>
       </ModalFooter>
     </Modal>

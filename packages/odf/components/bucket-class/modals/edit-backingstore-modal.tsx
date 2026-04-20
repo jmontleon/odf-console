@@ -16,12 +16,14 @@ import { getName } from '@odf/shared/selectors';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { k8sUpdate } from '@openshift-console/dynamic-plugin-sdk';
 import {
-  ActionGroup,
-  Alert,
-  Button,
-  Modal,
-  ModalVariant,
+	ActionGroup,
+	Alert,
+	Button
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { NamespacePolicyType } from '../../../constants';
 import {
   BackingStoreKind,

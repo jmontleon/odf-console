@@ -7,11 +7,13 @@ import {
 import { TFunction } from 'react-i18next';
 import { Trans } from 'react-i18next';
 import {
-  Button,
-  Modal,
-  ModalVariant,
-  ButtonVariant,
+	Button,
+	ButtonVariant
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { ExclamationTriangleIcon } from '@patternfly/react-icons';
 import { useCustomTranslation } from '../useCustomTranslationHook';
 import { referenceForOwnerRef } from '../utils';
@@ -20,7 +22,7 @@ import { ModalBody, ModalFooter, ModalHeader, CommonModalProps } from './Modal';
 const header = (t: TFunction) => (
   <ModalHeader>
     <ExclamationTriangleIcon
-      color="var(--pf-v5-global--warning-color--100)"
+      color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--warning-color--100 */
       className="icon--spacer"
     />
     {t('Managed resource')}

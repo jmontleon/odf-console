@@ -30,9 +30,8 @@ import { useNavigate } from 'react-router-dom-v5-compat';
 import * as Yup from 'yup';
 import {
   Form,
-  TextContent,
-  TextVariants,
-  Text,
+  Content,
+  ContentVariants,
   ActionGroup,
   Button,
 } from '@patternfly/react-core';
@@ -161,9 +160,9 @@ const CreateStorageConsumer: React.FC = () => {
       <Helmet>
         <title>{t('Create StorageConsumer')}</title>
       </Helmet>
-      <TextContent className="odf-m-pane__heading odf-m-pane__heading--baseline">
-        <Text component={TextVariants.h1}>{t('Create StorageConsumer')}</Text>
-      </TextContent>
+      <Content className="odf-m-pane__heading odf-m-pane__heading--baseline">
+        <Content component={ContentVariants.h1}>{t('Create StorageConsumer')}</Content>
+      </Content>
       <NamespaceSafetyBox>
         <Form onSubmit={handleSubmit(onSubmit)}>
           <TextInputWithFieldRequirements

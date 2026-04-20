@@ -19,15 +19,13 @@ const CloseButton: React.FC<CloseButtonProps> = ({
 }) => {
   const { t } = useCustomTranslation();
   return (
-    <Button
+    <Button icon={<CloseIcon />}
       aria-label={ariaLabel || t('Close')}
       className={classNames('co-close-button', additionalClassName)}
       data-test-id={dataTestID}
       onClick={onClick}
       variant="plain"
-    >
-      <CloseIcon />
-    </Button>
+     />
   );
 };
 

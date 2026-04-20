@@ -5,14 +5,16 @@ import { S3Commands } from '@odf/shared/s3';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { TFunction, Trans } from 'react-i18next';
 import {
-  Modal,
-  ModalVariant,
-  Button,
-  ButtonVariant,
-  TextInput,
-  TextInputTypes,
-  FormGroup,
+	Button,
+	ButtonVariant,
+	TextInput,
+	TextInputTypes,
+	FormGroup
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 
 const DELETE = 'delete';
 

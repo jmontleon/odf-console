@@ -3,20 +3,22 @@ import { GreenCheckCircleIcon, useCustomTranslation } from '@odf/shared';
 import { CommonModalProps } from '@odf/shared/modals';
 import { useNavigate } from 'react-router-dom-v5-compat';
 import {
-  Form,
-  FormGroup,
-  TextInput,
-  Button,
-  ButtonVariant,
-  Alert,
-  FormSection,
-  Modal,
-  ModalVariant,
-  Title,
-  Label,
-  Flex,
-  FlexItem,
+	Form,
+	FormGroup,
+	TextInput,
+	Button,
+	ButtonVariant,
+	Alert,
+	FormSection,
+	Title,
+	Label,
+	Flex,
+	FlexItem
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { CopyIcon, EyeIcon, EyeSlashIcon } from '@patternfly/react-icons';
 
 export type AccessKeySecretKeyDisplayModalProps = {
@@ -108,7 +110,7 @@ export const AccessKeySecretKeyDisplayModal: React.FC<
                 >
                   {t('Active')}
                 </Label>
-                <Label className="pf-v5-u-ml-sm" color="cyan">
+                <Label className="pf-v5-u-ml-sm" color="teal">
                   {t('Primary')}
                 </Label>
               </>
@@ -126,19 +128,15 @@ export const AccessKeySecretKeyDisplayModal: React.FC<
                 />
               </FlexItem>
               <FlexItem>
-                <Button
+                <Button icon={hide ? <EyeIcon /> : <EyeSlashIcon />}
                   variant="plain"
                   onClick={() => {
                     setHide(!hide);
                   }}
-                >
-                  {hide ? <EyeIcon /> : <EyeSlashIcon />}
-                </Button>
+                 />
               </FlexItem>
               <FlexItem>
-                <Button variant="plain" onClick={handleCopy}>
-                  <CopyIcon />
-                </Button>
+                <Button icon={<CopyIcon />} variant="plain" onClick={handleCopy} />
               </FlexItem>
             </Flex>
           </FormGroup>

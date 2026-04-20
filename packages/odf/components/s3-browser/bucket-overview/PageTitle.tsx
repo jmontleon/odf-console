@@ -11,12 +11,11 @@ import {
   Button,
   ButtonVariant,
   ButtonType,
-  TextContent,
-  Text,
-  TextVariants,
+  Content,
+  ContentVariants,
 } from '@patternfly/react-core';
 import { CopyIcon, StarIcon } from '@patternfly/react-icons';
-import { global_warning_color_100 as warningColor } from '@patternfly/react-tokens';
+import { t_temp_dev_tbd as warningColor /* CODEMODS: you should update this color token, original v5 token was global_warning_color_100 */ } from '@patternfly/react-tokens';
 import { BUCKET_BOOKMARKS_USER_SETTINGS_KEY } from '../../../constants';
 import { getPath, getProviderLabel } from '../../../utils';
 import './bucket-overview.scss';
@@ -59,13 +58,11 @@ const Favorite: React.FC<FavoriteProps> = ({ bucketName }) => {
   };
 
   return (
-    <Button
+    <Button icon={<StarIcon color={isFavorite && warningColor.value} />}
       variant={ButtonVariant.plain}
       type={ButtonType.button}
       onClick={onClick}
-    >
-      <StarIcon color={isFavorite && warningColor.value} />
-    </Button>
+     />
   );
 };
 
@@ -93,7 +90,7 @@ export const PageTitle: React.FC<TitleProps> = ({
           <>
             <Favorite bucketName={bucketName} />
             <Label
-              color="gold"
+              color="yellow"
               className="pf-v5-u-mt-sm bucket-label--height"
               isCompact
             >
@@ -111,22 +108,22 @@ export const PageTitle: React.FC<TitleProps> = ({
           </>
         )}
       </div>
-      <TextContent>
-        <Text component={TextVariants.h4}>
+      <Content>
+        <Content component={ContentVariants.h4}>
           {t('Object path: ')}
           <span className="text-muted">{objectPath}</span>
-          <Button
+          <Button icon={<CopyIcon className="pf-v5-u-mr-sm" />}
             type="button"
             onClick={() => {
               navigator.clipboard.writeText(objectPath);
             }}
             variant={ButtonVariant.link}
           >
-            <CopyIcon className="pf-v5-u-mr-sm" />
+            
             {t('Copy to share')}
           </Button>
-        </Text>
-      </TextContent>
+        </Content>
+      </Content>
     </div>
   );
 };

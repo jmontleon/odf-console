@@ -69,7 +69,7 @@ const AddTextInput: React.FC<AddTextInputProps> = ({
             placeholder={placeholder}
             className="pf-v5-u-mr-sm pf-v5-u-w-50"
           />
-          <Button
+          <Button icon={<TrashIcon />}
             variant={ButtonVariant.plain}
             onClick={() =>
               dispatch({
@@ -77,12 +77,10 @@ const AddTextInput: React.FC<AddTextInputProps> = ({
                 payload: actionState.filter((_, i) => i !== index),
               })
             }
-          >
-            <TrashIcon />
-          </Button>
+           />
         </span>
       ))}
-      <Button
+      <Button icon={<PlusCircleIcon />}
         variant={ButtonVariant.link}
         onClick={() =>
           dispatch({
@@ -92,7 +90,7 @@ const AddTextInput: React.FC<AddTextInputProps> = ({
         }
         className="s3-cors-button--margin"
       >
-        <PlusCircleIcon /> {addButtonText}
+         {addButtonText}
       </Button>
     </>
   );

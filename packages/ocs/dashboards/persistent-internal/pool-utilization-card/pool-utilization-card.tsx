@@ -37,9 +37,9 @@ import {
   CheckCircleIcon,
 } from '@patternfly/react-icons';
 import { sortable } from '@patternfly/react-table';
-import { global_warning_color_100 as warningColor } from '@patternfly/react-tokens';
-import { global_success_color_100 as successColor } from '@patternfly/react-tokens';
-import { global_danger_color_100 as dangerColor } from '@patternfly/react-tokens';
+import { t_temp_dev_tbd as warningColor /* CODEMODS: you should update this color token, original v5 token was global_warning_color_100 */ } from '@patternfly/react-tokens';
+import { t_temp_dev_tbd as successColor /* CODEMODS: you should update this color token, original v5 token was global_success_color_100 */ } from '@patternfly/react-tokens';
+import { t_temp_dev_tbd as dangerColor /* CODEMODS: you should update this color token, original v5 token was global_danger_color_100 */ } from '@patternfly/react-tokens';
 import { PoolType } from '../../../constants';
 import {
   POOL_NEAR_FULL_THRESHOLD,

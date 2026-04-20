@@ -5,14 +5,16 @@ import { SecretModel } from '@odf/shared/models';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { k8sGet } from '@openshift-console/dynamic-plugin-sdk';
 import {
-  Modal,
-  ModalVariant,
-  Button,
-  ButtonVariant,
-  Alert,
-  AlertVariant,
-  Label,
+	Button,
+	ButtonVariant,
+	Alert,
+	AlertVariant,
+	Label
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { UserIcon } from '@patternfly/react-icons';
 import { getProviderLabel } from '../../../utils';
 import { StorageType, SecretRef, ClientType } from '../types';
@@ -123,7 +125,7 @@ const LoginModal: React.FC<CommonModalProps<LoginFormProps>> = ({
           className="pf-v5-u-my-md"
         />
       )}
-      <Label color="gold" className="pf-v5-u-my-lg">
+      <Label color="yellow" className="pf-v5-u-my-lg">
         {getProviderLabel(providerType)}
       </Label>
       <LoginBody

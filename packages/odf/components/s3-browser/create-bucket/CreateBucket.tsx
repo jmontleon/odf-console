@@ -4,13 +4,14 @@ import CreateBucketForm from '@odf/core/components/s3-browser/create-bucket/Crea
 import { S3Provider } from '@odf/core/components/s3-browser/s3-context';
 import { useCustomTranslation } from '@odf/shared';
 import {
-  Alert,
-  FormGroup,
-  Tile,
-  TextContent,
-  Text,
-  TextVariants,
+	Alert,
+	FormGroup,
+	Content,
+	ContentVariants
 } from '@patternfly/react-core';
+import {
+	Tile
+} from '@patternfly/react-core/deprecated';
 import '../../../style.scss';
 
 enum CreationMethod {
@@ -27,9 +28,9 @@ const CreateBucket: React.FC<{}> = () => {
   return (
     <>
       <div className="odf-create-operand__header">
-        <TextContent className="odf-create-operand__header-text">
-          <Text component={TextVariants.h1}>{t('Create Bucket')}</Text>
-        </TextContent>
+        <Content className="odf-create-operand__header-text">
+          <Content component={ContentVariants.h1}>{t('Create Bucket')}</Content>
+        </Content>
         <p>
           {t(
             'An object bucket is a cloud storage container that organizes and manages files (objects), allowing users to store, retrieve and control access to data efficiently.'

@@ -256,7 +256,7 @@ const TableActions: React.FC<PaginationProps & TableActionsProps> = ({
           <Switch
             id="list-versions-switch"
             label={t('List all versions')}
-            labelOff={t('List all versions')}
+            
             isChecked={listAllVersions}
             onChange={versioningOnChange}
           />

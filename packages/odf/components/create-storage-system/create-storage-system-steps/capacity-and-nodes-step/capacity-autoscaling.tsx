@@ -116,7 +116,7 @@ export const CapacityAutoScaling: React.FC<CapacityAutoScalingProps> = ({
             {t('Enable automatic capacity scaling for your cluster')}
             {isEditView && (
               <Label
-                color="cyan"
+                color="teal"
                 className="pf-v5-u-ml-sm pf-v5-u-font-size-sm"
                 icon={<InfoCircleIcon />}
                 isCompact

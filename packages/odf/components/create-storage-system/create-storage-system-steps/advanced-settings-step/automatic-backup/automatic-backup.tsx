@@ -162,7 +162,7 @@ export const AutomaticBackup: React.FC<AutomaticBackupProps> = ({
             role="radiogroup"
             fieldId="backup-frequency-radio-group"
             label={t('Backup frequency')}
-            labelIcon={<QuestionCircleIcon />}
+            labelHelp={<QuestionCircleIcon />}
             className="pf-v5-u-mt-md"
             isRequired
           >

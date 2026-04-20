@@ -9,9 +9,7 @@ import { Link } from 'react-router-dom-v5-compat';
 import {
   EmptyState,
   EmptyStateVariant,
-  EmptyStateIcon,
   EmptyStateBody,
-  EmptyStateHeader,
   Spinner,
   Label,
 } from '@patternfly/react-core';
@@ -305,12 +303,7 @@ export const EmptyPage: React.FC<{}> = () => {
   const { t } = useCustomTranslation();
 
   return (
-    <EmptyState variant={EmptyStateVariant.lg}>
-      <EmptyStateHeader
-        titleText={t('No objects found')}
-        icon={<EmptyStateIcon icon={CubesIcon} />}
-        headingLevel="h4"
-      />
+    <EmptyState  headingLevel="h4" icon={CubesIcon}  titleText={t('No objects found')} variant={EmptyStateVariant.lg}>
       <EmptyStateBody>
         {t('You do not have any objects in this bucket')}
       </EmptyStateBody>

@@ -57,12 +57,7 @@ const AlertBadge: React.FC<AlertBadgeProps> = ({
   const onClick = () => onToggle(`alert-toggle-${alertSeverity}`);
 
   return (
-    <Button
-      variant={ButtonVariant.plain}
-      isInline
-      onClick={onClick}
-      className="odf-alerts-panel__button"
-    >
+    <Button icon={<>
       <Badge
         key={key}
         className={`odf-alerts-panel__badge odf-alerts-panel__badge-${alertSeverity}`}
@@ -72,7 +67,12 @@ const AlertBadge: React.FC<AlertBadgeProps> = ({
       <span className="odf-alerts-panel__badge-text">
         {_.startCase(alertSeverity)}
       </span>
-    </Button>
+    </>}
+      variant={ButtonVariant.plain}
+      isInline
+      onClick={onClick}
+      className="odf-alerts-panel__button"
+     />
   );
 };
 
@@ -99,17 +99,17 @@ const AlertAccordionItem: React.FC<AlertAccordionItemProps> = ({
   const alertToggleId = `alert-toggle-${alertSeverity}`;
   const alertExpandId = `alert-expand-${alertSeverity}`;
   return (
-    <AccordionItem>
+    <AccordionItem isExpanded={expanded === alertToggleId}>
       <AccordionToggle
         onClick={() => onToggle(alertToggleId)}
-        isExpanded={expanded === alertToggleId}
+        
         id={alertToggleId}
       >
         {`${_.startCase(alertSeverity)} alerts`}
       </AccordionToggle>
       <AccordionContent
         id={alertExpandId}
-        isHidden={expanded !== alertToggleId}
+        
       >
         {alerts.length === 0 && !loadError ? (
           <div className="centerComponent">

@@ -3,15 +3,15 @@ import { referenceForModel, resourcePathFromModel } from '@odf/shared/utils';
 import { K8sKind } from '@openshift-console/dynamic-plugin-sdk/lib/api/common-types';
 import { Link } from 'react-router-dom-v5-compat';
 import {
-  Chart,
-  ChartAxis,
-  ChartBar,
-  ChartLabel,
-  ChartLegend,
-  ChartStack,
-  ChartThemeColor,
-  ChartTooltip,
-} from '@patternfly/react-charts';
+	Chart,
+	ChartAxis,
+	ChartBar,
+	ChartLabel,
+	ChartLegend,
+	ChartStack,
+	ChartThemeColor,
+	ChartTooltip
+} from '@patternfly/react-charts/victory';
 import { Tooltip } from '@patternfly/react-core';
 import { BUCKETCLASSKIND, CLUSTERWIDE, OTHER } from './consts';
 import { getBarRadius, StackDataPoint } from './utils';

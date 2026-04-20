@@ -21,19 +21,21 @@ import classNames from 'classnames';
 import { Trans } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom-v5-compat';
 import {
-  Alert,
-  AlertProps,
-  Bullseye,
-  Button,
-  ButtonVariant,
-  Grid,
-  GridItem,
-  Modal,
-  ModalVariant,
-  PopoverPosition,
-  Text,
-  Tooltip,
+	Alert,
+	AlertProps,
+	Bullseye,
+	Button,
+	ButtonVariant,
+	Grid,
+	GridItem,
+	PopoverPosition,
+	Content,
+	Tooltip
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { OutlinedQuestionCircleIcon } from '@patternfly/react-icons';
 import { DR_BASE_ROUTE, ENROLLED_APP_QUERY_PARAMS_KEY } from '../../constants';
 import { getPrimaryCluster } from '../../utils';
@@ -356,25 +358,25 @@ export const NamespacesDetails: React.FC<ExpandableComponentProps> = ({
     <>
       <Grid hasGutter>
         <GridItem span={3} className="pf-v5-u-text-align-center">
-          <Text component="h6" className="pf-v5-u-font-weight-bold">
+          <Content component="h6" className="pf-v5-u-font-weight-bold">
             {t('Application type')}
-          </Text>
+          </Content>
         </GridItem>
         <GridItem span={6} className="pf-v5-u-text-align-center">
-          <Text component="h6" className="pf-v5-u-font-weight-bold">
+          <Content component="h6" className="pf-v5-u-font-weight-bold">
             {isDiscovered
               ? t('Protected namespaces')
               : t('Destination namespace')}
-          </Text>
+          </Content>
         </GridItem>
         <GridItem span={3} className="pf-v5-u-text-align-center">
-          <Text component="h6" className="pf-v5-u-font-weight-bold">
+          <Content component="h6" className="pf-v5-u-font-weight-bold">
             {t('Volume Consistency groups')}
-          </Text>
+          </Content>
         </GridItem>
 
         <GridItem span={3} className="pf-v5-u-text-align-center">
-          <Text>{applicationType}</Text>
+          <Content component="p">{applicationType}</Content>
         </GridItem>
         <GridItem
           span={6}
@@ -404,7 +406,7 @@ export const NamespacesDetails: React.FC<ExpandableComponentProps> = ({
                   {consistencyGroupsCount[namespace]}
                 </Button>
               ) : (
-                <Text className="pf-v5-u-color-200">-</Text>
+                <Content component="p" className="pf-v5-u-color-200">-</Content>
               )}
             </div>
           ))}

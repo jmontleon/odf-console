@@ -191,22 +191,18 @@ export const Pagination: React.FC<PaginationProps> = ({
           totalCount,
         })}
       </b>
-      <Button
+      <Button icon={<AngleLeftIcon />}
         variant={ButtonVariant.plain}
         className="pf-v5-u-mr-xs"
         isDisabled={disablePrevious}
         onClick={onPrevious}
-      >
-        <AngleLeftIcon />
-      </Button>
-      <Button
+       />
+      <Button icon={<AngleRightIcon />}
         variant={ButtonVariant.plain}
         className="pf-v5-u-ml-xs"
         isDisabled={disableNext}
         onClick={onNext}
-      >
-        <AngleRightIcon />
-      </Button>
+       />
     </div>
   );
 };

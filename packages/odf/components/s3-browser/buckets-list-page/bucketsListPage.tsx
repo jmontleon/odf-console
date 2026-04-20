@@ -29,9 +29,8 @@ import {
   CardHeader,
   CardTitle,
   FormGroup,
-  TextContent,
-  Text,
-  TextVariants,
+  Content,
+  ContentVariants,
 } from '@patternfly/react-core';
 import { SyncAltIcon, InfoCircleIcon } from '@patternfly/react-icons';
 import { ActionsColumn, IAction } from '@patternfly/react-table';
@@ -129,14 +128,12 @@ const BucketsListPageBody: React.FC<BucketsListPageBodyProps> = ({
             />
           </FlexItem>
           <FlexItem>
-            <Button
+            <Button icon={<SyncAltIcon />}
               data-test="bucket-list-sync-button"
               variant={ButtonVariant.plain}
               onClick={triggerRefresh}
               isDisabled={!fresh}
-            >
-              <SyncAltIcon />
-            </Button>
+             />
           </FlexItem>
         </Flex>
         <Flex>
@@ -225,9 +222,9 @@ const StorageEndpoint: React.FC<StorageEndpointProps> = ({
   return (
     <FormGroup
       label={
-        <TextContent className="pf-v5-u-mt-md">
-          <Text component={TextVariants.h1}>{t('Storage endpoint')}</Text>
-        </TextContent>
+        <Content className="pf-v5-u-mt-md">
+          <Content component={ContentVariants.h1}>{t('Storage endpoint')}</Content>
+        </Content>
       }
       className="pf-v5-u-mx-lg"
     >

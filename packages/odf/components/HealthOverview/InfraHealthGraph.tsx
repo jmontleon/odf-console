@@ -11,14 +11,14 @@ import useRefWidth from '@odf/shared/hooks/ref-width';
 import { humanizePercentage } from '@odf/shared/utils/humanize';
 import { PrometheusResponse } from '@openshift-console/dynamic-plugin-sdk';
 import {
-  Chart,
-  ChartAxis,
-  ChartGroup,
-  ChartLegend,
-  ChartLine,
-  ChartVoronoiContainer,
-} from '@patternfly/react-charts';
-import { global_active_color_100 as activeColor } from '@patternfly/react-tokens';
+	Chart,
+	ChartAxis,
+	ChartGroup,
+	ChartLegend,
+	ChartLine,
+	ChartVoronoiContainer
+} from '@patternfly/react-charts/victory';
+import { t_temp_dev_tbd as activeColor /* CODEMODS: you should update this color token, original v5 token was global_active_color_100 */ } from '@patternfly/react-tokens';
 import { HEALTH_SCORE_QUERY } from '../odf-dashboard/queries';
 import { AlertRowData } from './hooks';
 import { getSeverityColor } from './utils';
@@ -156,7 +156,7 @@ export const InfraHealthGraph: React.FC<InfraHealthGraphProps> = ({
         legendComponent={
           <ChartLegend
             style={{
-              labels: { fill: 'var(--pf-v5-global--Color--100)' },
+              labels: { fill: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--Color--100 */ },
             }}
           />
         }
@@ -186,14 +186,14 @@ export const InfraHealthGraph: React.FC<InfraHealthGraphProps> = ({
       >
         <ChartAxis
           style={{
-            tickLabels: { fill: 'var(--pf-v5-global--Color--100)' },
+            tickLabels: { fill: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--Color--100 */ },
           }}
         />
         <ChartAxis
           dependentAxis
           tickFormat={(v) => `${v}%`}
           style={{
-            tickLabels: { fill: 'var(--pf-v5-global--Color--100)' },
+            tickLabels: { fill: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--Color--100 */ },
           }}
         />
         <ChartGroup>

@@ -20,9 +20,8 @@ import { k8sCreate, K8sModel } from '@openshift-console/dynamic-plugin-sdk';
 import * as _ from 'lodash-es';
 import { useNavigate } from 'react-router-dom-v5-compat';
 import {
-  TextContent,
-  TextVariants,
-  Text,
+  Content,
+  ContentVariants,
   Checkbox,
   Alert,
   AlertVariant,
@@ -364,27 +363,27 @@ const CreateCephCluster: React.FC = () => {
   return (
     <>
       <PageHeading title={t('Connect Red Hat Ceph storage')}>
-        <TextContent>
-          <Text component={TextVariants.small}>
+        <Content>
+          <Content component={ContentVariants.small}>
             {t(
               'Connect to a Red Hat Ceph cluster to unify and scale your block, file, and object storage with Data Foundation'
             )}
-          </Text>
-        </TextContent>
+          </Content>
+        </Content>
       </PageHeading>
       <div className="odf-m-pane__body">
-        <TextContent>
-          <Text component={TextVariants.h3}>
+        <Content>
+          <Content component={ContentVariants.h3}>
             {t('Configure connection network')}
-          </Text>
-        </TextContent>
+          </Content>
+        </Content>
         <div>
           <ConnectionDetails setFormState={setFormState} formState={state} />
         </div>
         <div className="pf-v5-u-mt-lg">
-          <TextContent>
-            <Text component={TextVariants.h3}>{t('Encryption')}</Text>
-          </TextContent>
+          <Content>
+            <Content component={ContentVariants.h3}>{t('Encryption')}</Content>
+          </Content>
           <Checkbox
             className="pf-v5-u-mt-md"
             data-test="in-transit-encryption-checkbox"
@@ -418,11 +417,11 @@ const CreateCephCluster: React.FC = () => {
           />
         </div>
         <div className="pf-v5-u-mt-lg">
-          <TextContent>
-            <Text component={TextVariants.h3}>
+          <Content>
+            <Content component={ContentVariants.h3}>
               {t('Advanced configuration')}
-            </Text>
-          </TextContent>
+            </Content>
+          </Content>
           <SetCephRBDStorageClassDefault
             className="pf-v5-u-mt-md"
             dispatch={() =>

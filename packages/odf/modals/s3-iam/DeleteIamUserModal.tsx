@@ -14,22 +14,24 @@ import { Trans } from 'react-i18next';
 import { TFunction } from 'react-i18next';
 import { useNavigate } from 'react-router-dom-v5-compat';
 import {
-  Modal,
-  Button,
-  ModalVariant,
-  Text,
-  TextInput,
-  TextInputTypes,
-  FormGroup,
-  Alert,
-  AlertVariant,
-  ButtonVariant,
-  Spinner,
-  FlexItem,
-  List,
-  ListItem,
-  AlertActionLink,
+	Button,
+	Content,
+	TextInput,
+	TextInputTypes,
+	FormGroup,
+	Alert,
+	AlertVariant,
+	ButtonVariant,
+	Spinner,
+	FlexItem,
+	List,
+	ListItem,
+	AlertActionLink
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { Table, Thead, Tr, Th, Tbody, Td } from '@patternfly/react-table';
 import { useUserAccessKeys } from '../../components/s3-iam/hooks/useUserAccessKeys';
 import { useUserDetails } from '../../components/s3-iam/hooks/useUserDetails';
@@ -246,11 +248,11 @@ export const DeleteIamUserModal: React.FC<
                 </AlertActionLink>
               }
             >
-              <Text>
+              <Content component="p">
                 {t('IAM user has {{count}} access keys', {
                   count: iamAccessKeys.length,
                 })}
-              </Text>
+              </Content>
               <List component="ol" className="pf-v5-u-mt-sm">
                 {iamAccessKeys.map(
                   (accessKey) =>
@@ -261,13 +263,13 @@ export const DeleteIamUserModal: React.FC<
                     )
                 )}
               </List>
-              <Text className="pf-v5-u-mt-md">
+              <Content component="p" className="pf-v5-u-mt-md">
                 <b>
                   {t(
                     'You must delete the access keys before deleting this user'
                   )}
                 </b>
-              </Text>
+              </Content>
             </Alert>
           </FlexItem>
         )

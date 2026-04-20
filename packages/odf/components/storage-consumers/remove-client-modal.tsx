@@ -18,14 +18,16 @@ import {
 import * as _ from 'lodash-es';
 import { Trans } from 'react-i18next';
 import {
-  Button,
-  Checkbox,
-  Flex,
-  FlexItem,
-  FormGroup,
-  Modal,
-  ModalVariant,
+	Button,
+	Checkbox,
+	Flex,
+	FlexItem,
+	FormGroup
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 
 type RemoveClientModalProps = CommonModalProps<{
   resource: StorageConsumerKind;

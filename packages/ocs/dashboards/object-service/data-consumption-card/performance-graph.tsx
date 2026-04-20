@@ -8,15 +8,15 @@ import { humanizeDecimalBytesPerSec, humanizeSeconds } from '@odf/shared/utils';
 import classNames from 'classnames';
 import * as _ from 'lodash-es';
 import {
-  Chart,
-  ChartVoronoiContainer,
-  ChartTooltip,
-  ChartThemeColor,
-  ChartAxis,
-  ChartGroup,
-  ChartLine,
-  ChartLegend,
-} from '@patternfly/react-charts';
+	Chart,
+	ChartVoronoiContainer,
+	ChartTooltip,
+	ChartThemeColor,
+	ChartAxis,
+	ChartGroup,
+	ChartLine,
+	ChartLegend
+} from '@patternfly/react-charts/victory';
 import { Metrics, CHART_LABELS } from '../../../constants';
 import { convertNaNToNull, getLatestValue } from '../../../utils';
 import './data-consumption-card.scss';

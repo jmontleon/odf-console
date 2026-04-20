@@ -7,14 +7,16 @@ import { getErrorMessage } from '@odf/shared/utils';
 import { k8sPatch } from '@openshift-console/dynamic-plugin-sdk';
 import { TFunction } from 'react-i18next';
 import {
-  Modal,
-  Button,
-  ModalVariant,
-  ButtonType,
-  ButtonVariant,
-  Alert,
-  AlertVariant,
+	Button,
+	ButtonType,
+	ButtonVariant,
+	Alert,
+	AlertVariant
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { DRActionType } from '../../../constants';
 import {
   ApplicationProps,

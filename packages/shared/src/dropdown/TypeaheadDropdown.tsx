@@ -267,13 +267,11 @@ export const TypeaheadDropdown: React.FC<TypeaheadDropdownProps> = ({
         <TextInputGroupUtilities
           {...(!inputValue ? { style: { display: 'none' } } : {})}
         >
-          <Button
+          <Button icon={<TimesIcon aria-hidden />}
             variant={ButtonVariant.plain}
             onClick={onClearButtonClick}
             aria-label={t('Clear selected value')}
-          >
-            <TimesIcon aria-hidden />
-          </Button>
+           />
         </TextInputGroupUtilities>
       </TextInputGroup>
     </MenuToggle>

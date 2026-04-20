@@ -31,9 +31,7 @@ import { TFunction } from 'react-i18next';
 import {
   EmptyState,
   EmptyStateBody,
-  EmptyStateHeader,
-  EmptyStateIcon,
-} from '@patternfly/react-core';
+  } from '@patternfly/react-core';
 import { CubesIcon } from '@patternfly/react-icons';
 import InitialEmptyStatePage from './InitialEmptyStatePage';
 
@@ -168,12 +166,7 @@ const StorageClusterSection: React.FC = () => {
 const ExternalClusterPresentMessage: React.FC = () => {
   const { t } = useCustomTranslation();
   return (
-    <EmptyState isFullHeight>
-      <EmptyStateHeader
-        titleText={t('Internal mode cluster not available')}
-        headingLevel="h4"
-        icon={<EmptyStateIcon icon={CubesIcon} />}
-      />
+    <EmptyState  headingLevel="h4" icon={CubesIcon}  titleText={t('Internal mode cluster not available')} isFullHeight>
       <EmptyStateBody>
         {t(
           'Internal mode cluster setup path is unavailable because an External mode cluster has already been configured.'

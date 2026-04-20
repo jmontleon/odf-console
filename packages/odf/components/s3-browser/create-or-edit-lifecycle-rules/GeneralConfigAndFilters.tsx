@@ -7,9 +7,8 @@ import StaticDropdown from '@odf/shared/dropdown/StaticDropdown';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { dehumanize } from '@odf/shared/utils';
 import {
-  TextVariants,
-  Text,
-  TextContent,
+  ContentVariants,
+  Content,
   Divider,
   FormGroup,
   TextInput,
@@ -304,7 +303,7 @@ const ObjectTagsFilter: React.FC<StateAndDispatchProps> = ({
                 placeholder={t('Value (Optional)')}
                 className="pf-v5-u-mr-sm pf-v5-u-w-25"
               />
-              <Button
+              <Button icon={<TrashIcon />}
                 variant={ButtonVariant.plain}
                 onClick={() =>
                   dispatch({
@@ -312,9 +311,7 @@ const ObjectTagsFilter: React.FC<StateAndDispatchProps> = ({
                     payload: objectTags.filter((_, i) => i !== index),
                   })
                 }
-              >
-                <TrashIcon />
-              </Button>
+               />
             </span>
             {invalidTag && (
               <FormHelperText>
@@ -329,7 +326,7 @@ const ObjectTagsFilter: React.FC<StateAndDispatchProps> = ({
           </>
         );
       })}
-      <Button
+      <Button icon={<PlusCircleIcon />}
         variant={ButtonVariant.link}
         className="s3-lifecycle--margin"
         onClick={() =>
@@ -339,7 +336,7 @@ const ObjectTagsFilter: React.FC<StateAndDispatchProps> = ({
           })
         }
       >
-        <PlusCircleIcon /> {t('Add object tag')}
+         {t('Add object tag')}
       </Button>
     </>
   );
@@ -356,14 +353,14 @@ const ConditionalFilters: React.FC<StateAndDispatchProps> = ({
 
   return (
     <>
-      <TextContent className="pf-v5-u-mb-lg">
-        <Text component={TextVariants.h2}>{t('Conditional filters')}</Text>
-        <Text component={TextVariants.small}>
+      <Content className="pf-v5-u-mb-lg">
+        <Content component={ContentVariants.h2}>{t('Conditional filters')}</Content>
+        <Content component={ContentVariants.small}>
           {t(
             'Define specific criteria for selecting objects that the rules will apply to. Object tags or object size filters do not apply to incomplete multipart uploads or expired object delete markers.'
           )}
-        </Text>
-      </TextContent>
+        </Content>
+      </Content>
 
       <FormGroup label={t('Prefix')} fieldId="prefix" className="pf-v5-u-mb-lg">
         <TextInput
@@ -390,11 +387,11 @@ const ConditionalFilters: React.FC<StateAndDispatchProps> = ({
             </HelperText>
           </FormHelperText>
         ) : (
-          <TextContent>
-            <Text component={TextVariants.small}>
+          <Content>
+            <Content component={ContentVariants.small}>
               {t('A prefix filters bucket objects by their keys.')}
-            </Text>
-          </TextContent>
+            </Content>
+          </Content>
         )}
       </FormGroup>
 
@@ -403,11 +400,11 @@ const ConditionalFilters: React.FC<StateAndDispatchProps> = ({
         fieldId="object-tags"
         className="pf-v5-u-mb-lg"
       >
-        <TextContent className="pf-v5-u-mb-sm">
-          <Text component={TextVariants.small}>
+        <Content className="pf-v5-u-mb-sm">
+          <Content component={ContentVariants.small}>
             {t('An object tag is a label that is assigned to an S3 object.')}
-          </Text>
-        </TextContent>
+          </Content>
+        </Content>
         <ObjectTagsFilter state={state} dispatch={dispatch} />
         {invalidFilters && (
           <Alert
@@ -421,11 +418,11 @@ const ConditionalFilters: React.FC<StateAndDispatchProps> = ({
       </FormGroup>
 
       <FormGroup label={t('Object size')} fieldId="object-size">
-        <TextContent className="pf-v5-u-mb-sm">
-          <Text component={TextVariants.small}>
+        <Content className="pf-v5-u-mb-sm">
+          <Content component={ContentVariants.small}>
             {t('Set criteria for filtering objects based on their size.')}
-          </Text>
-        </TextContent>
+          </Content>
+        </Content>
         <ObjectSizeFilter state={state} dispatch={dispatch} />
         {invalidFilters && (
           <Alert
@@ -458,9 +455,9 @@ export const GeneralConfigAndFilters: React.FC<
 
   return (
     <>
-      <TextContent className="pf-v5-u-mb-lg">
-        <Text component={TextVariants.h2}>{t('General configuration')}</Text>
-      </TextContent>
+      <Content className="pf-v5-u-mb-lg">
+        <Content component={ContentVariants.h2}>{t('General configuration')}</Content>
+      </Content>
 
       <FormGroup
         label={t('Lifecycle rule name')}

@@ -995,7 +995,7 @@ export const StorageClassEncryptionKMSID: React.FC<ProvisionerProps> = ({
             data-test={`sc-form-new-kms-radio`}
           />
           {!isExistingKms && (
-            <Card isFlat className="ocs-storage-class-encryption__card">
+            <Card  className="ocs-storage-class-encryption__card">
               <KMSConfigure
                 state={state.securityAndNetwork}
                 dispatch={dispatch}

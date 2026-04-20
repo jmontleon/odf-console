@@ -9,11 +9,13 @@ import { S3Commands } from '@odf/shared/s3';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { KeyedMutator } from 'swr';
 import {
-  Modal,
-  ModalVariant,
-  Button,
-  ButtonVariant,
+	Button,
+	ButtonVariant
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 
 export type SetVersioningModalModalProps = {
   mutate: KeyedMutator<GetBucketVersioningCommandOutput>;

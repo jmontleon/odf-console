@@ -9,20 +9,22 @@ import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { numberInputOnChange } from '@odf/shared/utils';
 import { DateTime } from 'luxon';
 import {
-  Modal,
-  ModalVariant,
-  Button,
-  ButtonVariant,
-  Alert,
-  AlertVariant,
-  FormGroup,
-  FormHelperText,
-  HelperText,
-  HelperTextItem,
-  ValidatedOptions,
-  NumberInput,
-  ClipboardCopy,
+	Button,
+	ButtonVariant,
+	Alert,
+	AlertVariant,
+	FormGroup,
+	FormHelperText,
+	HelperText,
+	HelperTextItem,
+	ValidatedOptions,
+	NumberInput,
+	ClipboardCopy
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { ObjectCrFormat } from '../../../types';
 import './presigned-modal.scss';
 

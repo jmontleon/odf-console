@@ -39,13 +39,12 @@ import {
   ActionGroup,
   Button,
   Checkbox,
-  TextVariants,
-  Text,
+  ContentVariants,
+  Content,
   Form,
   FormGroup,
   Alert,
-  TextContent,
-} from '@patternfly/react-core';
+  } from '@patternfly/react-core';
 import NamespaceSafetyBox from '../../components/utils/safety-box';
 import { useODFNamespaceSelector } from '../../redux';
 import { isObjectSC } from '../../utils';
@@ -348,9 +347,9 @@ export const CreateOBCForm: React.FC<CreateOBCFormProps> = (props) => {
           {replicationEnabled && (
             <>
               <FormGroup>
-                <Text component={TextVariants.h2}>
+                <Content component={ContentVariants.h2}>
                   {t('Replication policy')}
-                </Text>
+                </Content>
               </FormGroup>
               <ReplicationPolicyForm
                 className="form-group"
@@ -580,11 +579,11 @@ export const CreateOBCPage: React.FC<{}> = () => {
         <Helmet>
           <title>{t('Create ObjectBucketClaim')}</title>
         </Helmet>
-        <TextContent className="odf-m-pane__heading odf-m-pane__heading--baseline">
-          <Text component={TextVariants.h1}>
+        <Content className="odf-m-pane__heading odf-m-pane__heading--baseline">
+          <Content component={ContentVariants.h1}>
             {t('Create ObjectBucketClaim')}
-          </Text>
-        </TextContent>
+          </Content>
+        </Content>
         <CreateOBC />
       </div>
     </>

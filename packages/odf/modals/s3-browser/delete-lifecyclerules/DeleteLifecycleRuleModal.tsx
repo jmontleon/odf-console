@@ -12,11 +12,13 @@ import { deepSortObject } from '@odf/shared/utils';
 import { murmur3 } from 'murmurhash-js';
 import { KeyedMutator } from 'swr';
 import {
-  Modal,
-  ModalVariant,
-  Button,
-  ButtonVariant,
+	Button,
+	ButtonVariant
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 
 type DeleteLifecycleRuleModalProps = {
   mutate: KeyedMutator<GetBucketLifecycleConfigurationCommandOutput>;

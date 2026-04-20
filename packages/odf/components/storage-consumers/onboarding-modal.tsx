@@ -35,21 +35,23 @@ import { ModalComponent } from '@openshift-console/dynamic-plugin-sdk/lib/app/mo
 import { Base64 } from 'js-base64';
 import { TFunction, Trans } from 'react-i18next';
 import {
-  Modal,
-  Button,
-  ModalVariant,
-  FlexItem,
-  Flex,
-  Alert,
-  Radio,
-  FormGroup,
-  LevelItem,
-  Level,
-  AlertVariant,
-  ButtonVariant,
-  TextArea,
-  Title,
+	Button,
+	FlexItem,
+	Flex,
+	Alert,
+	Radio,
+	FormGroup,
+	LevelItem,
+	Level,
+	AlertVariant,
+	ButtonVariant,
+	TextArea,
+	Title
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { CopyIcon } from '@patternfly/react-icons';
 import './onboarding-modal.scss';
 
@@ -414,13 +416,13 @@ const TokenViewBody: React.FC<TokenViewBodyProps> = ({
         </Trans>
       </FlexItem>
       <FlexItem>
-        <Button
+        <Button icon={<CopyIcon className="pf-v5-u-ml-md pf-v5-u-mr-sm" />}
           type="button"
           onClick={onCopyToClipboard}
           variant={ButtonVariant.primary}
           className="odf-onboarding-modal__clipboard"
         >
-          <CopyIcon className="pf-v5-u-ml-md pf-v5-u-mr-sm" />
+          
           {t('Copy to clipboard')}
         </Button>
       </FlexItem>

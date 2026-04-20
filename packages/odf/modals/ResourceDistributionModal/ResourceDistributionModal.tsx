@@ -21,15 +21,17 @@ import {
 } from '@openshift-console/dynamic-plugin-sdk';
 import * as _ from 'lodash-es';
 import {
-  Modal,
-  Flex,
-  FlexItem,
-  Button,
-  Tabs,
-  Tab,
-  TabTitleText,
-  Label,
+	Flex,
+	FlexItem,
+	Button,
+	Tabs,
+	Tab,
+	TabTitleText,
+	Label
 } from '@patternfly/react-core';
+import {
+	Modal
+} from '@patternfly/react-core/deprecated';
 import { Tr, Td } from '@patternfly/react-table';
 import {
   ResourceDistributionTable,

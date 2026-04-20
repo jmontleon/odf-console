@@ -1,20 +1,19 @@
 import * as React from 'react';
 import TimesIcon from '@patternfly/react-icons/dist/esm/icons/times-icon';
 import {
-  Select,
-  SelectOption,
-  SelectList,
-  MenuToggle,
-  MenuToggleElement,
-  TextInputGroup,
-  TextInputGroupMain,
-  TextInputGroupUtilities,
-  Button,
-  SelectProps,
-  MenuToggleStatus,
-  ChipGroup,
-  Chip,
+	Label, LabelGroup, Select,
+	SelectOption,
+	SelectList,
+	MenuToggle,
+	MenuToggleElement,
+	TextInputGroup,
+	TextInputGroupMain,
+	TextInputGroupUtilities,
+	Button,
+	SelectProps,
+	MenuToggleStatus
 } from '@patternfly/react-core';
+
 import { useCustomTranslation } from '../useCustomTranslationHook';
 import './multiselectdropdown.scss';
 
@@ -236,31 +235,29 @@ export const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
             }
           >
             {hasSelection && variant === 'typeahead' && (
-              <ChipGroup aria-label={t('Current selections')}>
+              <LabelGroup aria-label={t('Current selections')}>
                 {selections.map((sel) => (
-                  <Chip
+                  <Label variant="outline"
                     key={sel}
-                    onClick={(ev: React.MouseEvent | React.ChangeEvent) => {
+                    onClose={(ev: React.MouseEvent | React.ChangeEvent) => {
                       ev.stopPropagation();
                       onSelect(ev, sel);
                     }}
                   >
                     {sel}
-                  </Chip>
+                  </Label>
                 ))}
-              </ChipGroup>
+              </LabelGroup>
             )}
           </TextInputGroupMain>
           <TextInputGroupUtilities
             {...(selections.length === 0 ? { style: { display: 'none' } } : {})}
           >
-            <Button
+            <Button icon={<TimesIcon aria-hidden />}
               variant="plain"
               onClick={onClearAll}
               aria-label={t('Clear input value')}
-            >
-              <TimesIcon aria-hidden />
-            </Button>
+             />
           </TextInputGroupUtilities>
         </TextInputGroup>
       </MenuToggle>

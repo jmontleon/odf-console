@@ -6,13 +6,15 @@ import {
 import { K8sModel } from '@openshift-console/dynamic-plugin-sdk/lib/api/common-types';
 import * as _ from 'lodash-es';
 import {
-  Button,
-  Modal,
-  ModalVariant,
-  Title,
-  TitleSizes,
-  AlertVariant,
+	Button,
+	Title,
+	TitleSizes,
+	AlertVariant
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import FormAlertInline from '../generic/FormAlertInline';
 import { LoadingInline } from '../generic/Loading';
 import { ResourceIcon } from '../resource-link/resource-link';

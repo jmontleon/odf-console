@@ -15,22 +15,23 @@ import { Trans } from 'react-i18next';
 import { useNavigate } from 'react-router-dom-v5-compat';
 import useSWR from 'swr';
 import {
-  Modal,
-  Button,
-  Text,
-  TextInput,
-  ModalVariant,
-  ValidatedOptions,
-  TextInputTypes,
-  TextVariants,
-  TextContent,
-  FormGroup,
-  Alert,
-  Spinner,
-  AlertVariant,
-  AlertActionLink,
-  ButtonVariant,
+	Button,
+	Content,
+	TextInput,
+	ValidatedOptions,
+	TextInputTypes,
+	ContentVariants,
+	FormGroup,
+	Alert,
+	Spinner,
+	AlertVariant,
+	AlertActionLink,
+	ButtonVariant
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { BUCKETS_BASE_ROUTE } from '../../../constants';
 import { EmptyBucketResponse, getTextInputLabel } from './EmptyBucketModal';
 import { LazyEmptyBucketModal } from './lazy-delete-and-empty-bucket';
@@ -115,11 +116,11 @@ const DeleteBucketModal: React.FC<CommonModalProps<DeleteBucketModalProps>> = ({
       actions={[
         <div>
           {inProgress && (
-            <Text className="text-muted pf-v5-u-mb-sm">
+            <Content component="p" className="text-muted pf-v5-u-mb-sm">
               <em>
                 {t('The bucket is being deleted. This may take a while.')}
               </em>
-            </Text>
+            </Content>
           )}
           <Button
             key="confirm"
@@ -178,16 +179,16 @@ const DeleteBucketModal: React.FC<CommonModalProps<DeleteBucketModalProps>> = ({
           </Alert>
         )
       )}
-      <TextContent className="text-muted">
-        <Text component={TextVariants.p}>
+      <Content className="text-muted">
+        <Content component={ContentVariants.p}>
           {t('Deleting a bucket cannot be undone.')}
-        </Text>
-        <Text component={TextVariants.p}>
+        </Content>
+        <Content component={ContentVariants.p}>
           {t(
             'Bucket names are unique. If you delete a bucket, another S3 user can use the name.'
           )}
-        </Text>
-      </TextContent>
+        </Content>
+      </Content>
       {isCreatedByOBC && (
         <Alert
           title={t('Delete OBC')}

@@ -42,15 +42,17 @@ import { TFunction } from 'react-i18next';
 import { Trans } from 'react-i18next';
 import { compose } from 'redux';
 import {
-  FormGroup,
-  TextInput,
-  TextContent,
-  Button,
-  Modal,
-  Alert,
-  ModalVariant,
-  SelectOption,
+	FormGroup,
+	TextInput,
+	Content,
+	Button,
+	Alert,
+	SelectOption
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import {
   createWizardNodeState,
   getDeviceSetReplica,
@@ -204,7 +206,7 @@ const RawCapacity: React.FC<RawCapacityProps> = ({
     <FormGroup
       fieldId="request-size"
       label={t('Raw Capacity')}
-      labelIcon={<FieldLevelHelp>{requestedCapacityTooltip(t)}</FieldLevelHelp>}
+      labelHelp={<FieldLevelHelp>{requestedCapacityTooltip(t)}</FieldLevelHelp>}
     >
       <div className="pf-v5-u-display-flex pf-v5-u-pt-sm pf-v5-u-pl-xs">
         <TextInput
@@ -220,7 +222,7 @@ const RawCapacity: React.FC<RawCapacityProps> = ({
           aria-label="requestSize"
           data-test="requestSize"
         />
-        <TextContent className="ceph-add-capacity__provisioned-capacity pf-v5-u-ml-xs">
+        <Content className="ceph-add-capacity__provisioned-capacity pf-v5-u-ml-xs">
           {' '}
           {t('x {{ replica, number }} replicas =', {
             replica,
@@ -228,7 +230,7 @@ const RawCapacity: React.FC<RawCapacityProps> = ({
           <strong data-test="provisioned-capacity">
             {provisionedCapacity}&nbsp;TiB
           </strong>
-        </TextContent>
+        </Content>
       </div>
     </FormGroup>
   );
@@ -500,7 +502,7 @@ const AddCapacityModal: React.FC<StorageClusterActionModalProps> = ({
             id="add-cap-sc-dropdown__FormGroup"
             fieldId="add-capacity-dropdown"
             label={t('StorageClass')}
-            labelIcon={
+            labelHelp={
               <FieldLevelHelp>{storageClassTooltip(t)}</FieldLevelHelp>
             }
             isRequired
@@ -525,7 +527,7 @@ const AddCapacityModal: React.FC<StorageClusterActionModalProps> = ({
               className="pf-v5-u-pt-md pf-v5-u-pb-sm"
               label={t('Device class')}
               fieldId="device-class"
-              labelIcon={
+              labelHelp={
                 <FieldLevelHelp>{deviceClassTooltip(t)}</FieldLevelHelp>
               }
             >
@@ -557,10 +559,10 @@ const AddCapacityModal: React.FC<StorageClusterActionModalProps> = ({
                     osdSizeWithoutUnit={osdSizeWithoutUnit}
                   />
                 )}
-                <TextContent className="ceph-add-capacity__current-capacity pf-v5-u-mt-sm">
+                <Content className="ceph-add-capacity__current-capacity pf-v5-u-mt-sm">
                   {t('Currently Used:')}&nbsp;
                   {currentCapacity}
-                </TextContent>
+                </Content>
               </>
             ))}
           {errorMessage && (

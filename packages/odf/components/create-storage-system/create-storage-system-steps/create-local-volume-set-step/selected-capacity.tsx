@@ -10,7 +10,10 @@ import { getName } from '@odf/shared/selectors';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { humanizeBinaryBytes } from '@odf/shared/utils';
 import * as _ from 'lodash-es';
-import { ChartDonut, ChartLabel } from '@patternfly/react-charts';
+import {
+	ChartDonut,
+	ChartLabel
+} from '@patternfly/react-charts/victory';
 import { Button } from '@patternfly/react-core';
 import { WizardState, WizardDispatch } from '../../reducer';
 import { SelectedNodesTable } from '../capacity-and-nodes-step/selected-nodes-table';

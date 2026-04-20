@@ -21,9 +21,7 @@ import {
   EmptyStateActions,
   EmptyStateBody,
   EmptyStateFooter,
-  EmptyStateHeader,
-  EmptyStateIcon,
-} from '@patternfly/react-core';
+  } from '@patternfly/react-core';
 import { CubesIcon, StorageDomainIcon } from '@patternfly/react-icons';
 
 const getPageTitle = (path: string, t: TFunction) => {
@@ -107,12 +105,7 @@ const ExternalSystemsEmptyState: React.FC = () => {
   const { t } = useCustomTranslation();
   const launchModal = useModal();
   return (
-    <EmptyState>
-      <EmptyStateHeader
-        titleText={t('No external systems connected')}
-        headingLevel="h4"
-        icon={<EmptyStateIcon icon={CubesIcon} />}
-      />
+    <EmptyState  headingLevel="h4" icon={CubesIcon}  titleText={t('No external systems connected')}>
       <EmptyStateBody>
         <EmptyStatePageBody />
       </EmptyStateBody>
@@ -155,12 +148,7 @@ const InitialEmptyStatePage: React.FC = () => {
       {!!isExternalSystems ? (
         <ExternalSystemsEmptyState />
       ) : (
-        <EmptyState>
-          <EmptyStateHeader
-            titleText={t('Storage cluster is not configured')}
-            headingLevel="h4"
-            icon={<EmptyStateIcon icon={StorageDomainIcon} />}
-          />
+        <EmptyState  headingLevel="h4" icon={StorageDomainIcon}  titleText={t('Storage cluster is not configured')}>
           <EmptyStateBody>
             <EmptyStatePageBody />
           </EmptyStateBody>

@@ -7,12 +7,14 @@ import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { k8sDelete } from '@openshift-console/dynamic-plugin-sdk';
 import { ModalComponent } from '@openshift-console/dynamic-plugin-sdk/lib/app/modal-support/ModalProvider';
 import {
-  Modal,
-  Button,
-  ModalVariant,
-  FlexItem,
-  Flex,
+	Button,
+	FlexItem,
+	Flex
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { useODFNamespaceSelector } from '../../redux';
 
 type RotateKeysModalProps = ModalComponent<{

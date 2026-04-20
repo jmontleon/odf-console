@@ -55,14 +55,12 @@ const UsersListPageBody: React.FC<UsersListPageBodyProps> = ({
             />
           </FlexItem>
           <FlexItem>
-            <Button
+            <Button icon={<SyncAltIcon />}
               data-test="users-list-sync-button"
               variant={ButtonVariant.plain}
               onClick={triggerRefresh}
               isDisabled={!fresh}
-            >
-              <SyncAltIcon />
-            </Button>
+             />
           </FlexItem>
         </Flex>
         <Flex>

@@ -1,6 +1,6 @@
 import { DataPoint } from '@odf/shared/utils';
 import { Humanize } from '@openshift-console/dynamic-plugin-sdk';
-import { global_palette_black_400 as globalBlack400 } from '@patternfly/react-tokens/dist/js/global_palette_black_400';
+import { t_temp_dev_tbd as globalBlack400 /* CODEMODS: you should update this color token, original v5 token was global_palette_black_400 */ } from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd";
 import { TFunction } from 'react-i18next';
 import { Colors } from './consts';
 

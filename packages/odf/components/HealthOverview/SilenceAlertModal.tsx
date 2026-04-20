@@ -2,22 +2,24 @@ import * as React from 'react';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { consoleFetch } from '@openshift-console/dynamic-plugin-sdk';
 import {
-  Modal,
-  ModalVariant,
-  Button,
-  ButtonVariant,
-  FormGroup,
-  InputGroup,
-  InputGroupItem,
-  NumberInput,
-  Select,
-  SelectList,
-  SelectOption,
-  MenuToggle,
-  MenuToggleElement,
-  Alert,
-  AlertVariant,
+	Button,
+	ButtonVariant,
+	FormGroup,
+	InputGroup,
+	InputGroupItem,
+	NumberInput,
+	Select,
+	SelectList,
+	SelectOption,
+	MenuToggle,
+	MenuToggleElement,
+	Alert,
+	AlertVariant
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { BellIcon } from '@patternfly/react-icons';
 import { AlertRowData } from './hooks';
 

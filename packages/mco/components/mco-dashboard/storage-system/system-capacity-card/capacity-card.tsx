@@ -391,11 +391,11 @@ const SystemCapacityCard: React.FC = () => {
               aria-label={t('cluster name search')}
               onChange={(_event, searchValue: string) => onChange(searchValue)}
             />
-            <Button
+            <Button icon={<SearchIcon />}
               variant={ButtonVariant.control}
               aria-label={t('cluster name search button')}
             >
-              <SearchIcon />
+              
             </Button>
           </FlexItem>
         </Flex>

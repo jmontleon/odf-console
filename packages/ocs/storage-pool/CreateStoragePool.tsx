@@ -28,12 +28,13 @@ import {
 } from '@openshift-console/dynamic-plugin-sdk';
 import { useParams, useNavigate } from 'react-router-dom-v5-compat';
 import {
-  Button,
-  Modal,
-  TextContent,
-  Text,
-  TextVariants,
+	Button,
+	Content,
+	ContentVariants
 } from '@patternfly/react-core';
+import {
+	Modal
+} from '@patternfly/react-core/deprecated';
 import {
   ADDITIONAL_FS_POOLS_CLUSTER_CR_PATH,
   COMPRESSION_ON,
@@ -355,9 +356,9 @@ const CreateStoragePoolForm: React.FC<CreateStoragePoolFormProps> = ({
   return (
     <>
       <div className="odf-create-operand__header">
-        <TextContent className="odf-create-operand__header-text">
-          <Text component={TextVariants.h1}>{t('Create storage pool')}</Text>
-        </TextContent>
+        <Content className="odf-create-operand__header-text">
+          <Content component={ContentVariants.h1}>{t('Create storage pool')}</Content>
+        </Content>
         <StoragePoolDefinitionText />
       </div>
       <div className="create-storage-pool__form">

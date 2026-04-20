@@ -3,11 +3,13 @@ import { ButtonBar, useCustomTranslation } from '@odf/shared';
 import { observer } from 'mobx-react-lite';
 import { Trans } from 'react-i18next';
 import {
-  Button,
-  ButtonVariant,
-  Modal,
-  ModalVariant,
+	Button,
+	ButtonVariant
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { uploadStore } from '../../../components/s3-browser/upload-objects/store';
 
 type AbortUploadsModalProps = {

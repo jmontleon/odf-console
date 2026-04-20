@@ -1,10 +1,12 @@
 import * as React from 'react';
 import {
-  DualListSelector,
-  DualListSelectorControlsWrapper,
-  DualListSelectorControl,
-  SearchInput,
+	SearchInput
 } from '@patternfly/react-core';
+import {
+	DualListSelector,
+	DualListSelectorControlsWrapper,
+	DualListSelectorControl
+} from '@patternfly/react-core/deprecated';
 import {
   AngleDoubleLeftIcon,
   AngleDoubleRightIcon,

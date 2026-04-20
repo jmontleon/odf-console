@@ -22,9 +22,8 @@ import { FieldLevelHelp } from '@odf/shared/generic/FieldLevelHelp';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { TFunction } from 'react-i18next';
 import {
-  Text,
-  TextVariants,
-  TextContent,
+  Content,
+  ContentVariants,
   SelectOption,
 } from '@patternfly/react-core';
 import './configure-performance.scss';
@@ -63,10 +62,10 @@ const selectOptions = (
 export const PerformanceHeaderText: React.FC = () => {
   const { t } = useCustomTranslation();
   return (
-    <Text id="configure-performance" component={TextVariants.h4}>
+    <Content id="configure-performance" component={ContentVariants.h4}>
       <span className="pf-v5-u-mr-sm">{t('Configure performance')}</span>
       <FieldLevelHelp>{resourceProfileTooltip(t)}</FieldLevelHelp>
-    </Text>
+    </Content>
   );
 };
 
@@ -86,8 +85,8 @@ export const ProfileRequirementsText: React.FC<
     architecture
   );
   return (
-    <TextContent>
-      <Text id="resource-requirements" component={TextVariants.h4}>
+    <Content>
+      <Content id="resource-requirements" component={ContentVariants.h4}>
         <span className="pf-v5-u-mr-sm">
           {t('Aggregate resource requirements for {{selectedProfile}} mode', {
             selectedProfile,
@@ -96,8 +95,8 @@ export const ProfileRequirementsText: React.FC<
         {selectedProfile === ResourceProfile.Performance && (
           <FieldLevelHelp>{resourceRequirementsTooltip(t)}</FieldLevelHelp>
         )}
-      </Text>
-      <Text id="cpu-requirements-desc" className="pf-v5-u-font-size-sm">
+      </Content>
+      <Content component="p" id="cpu-requirements-desc" className="pf-v5-u-font-size-sm">
         <div className="pf-v5-u-mb-sm">
           <span className="pf-v5-u-disabled-color-100">
             {t('CPUs required')}:
@@ -114,8 +113,8 @@ export const ProfileRequirementsText: React.FC<
             {minMem} {t('GiB')}
           </span>
         </div>
-      </Text>
-    </TextContent>
+      </Content>
+    </Content>
   );
 };
 
@@ -181,17 +180,17 @@ const ConfigurePerformance: React.FC<ConfigurePerformanceProps> = ({
 
   return (
     <div className="pf-v5-u-mb-lg">
-      <TextContent className="pf-v5-u-mb-md">
+      <Content className="pf-v5-u-mb-md">
         {HeaderTextComponent && <HeaderTextComponent />}
-        <Text
+        <Content component="p"
           id="configure-performance-desc"
           className="pf-v5-u-font-size-sm pf-v5-u-disabled-color-100"
         >
           {t(
             'Select a profile to customise the performance of the Data Foundation cluster to meet your requirements.'
           )}
-        </Text>
-      </TextContent>
+        </Content>
+      </Content>
       <SingleSelectDropdown
         aria-label={t('Select a performance mode from the list')}
         selectedKey={resourceProfile}

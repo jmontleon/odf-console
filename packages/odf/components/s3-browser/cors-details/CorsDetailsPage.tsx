@@ -25,9 +25,8 @@ import {
 } from 'react-router-dom-v5-compat';
 import useSWR, { KeyedMutator } from 'swr';
 import {
-  TextContent,
-  Text,
-  TextVariants,
+  Content,
+  ContentVariants,
   TextInput,
   MenuToggle,
 } from '@patternfly/react-core';
@@ -218,9 +217,9 @@ const CorsDetails: React.FC = () => {
         ]}
         title={
           !!ruleName ? (
-            <TextContent>
-              <Text component={TextVariants.h1}>{ruleName}</Text>
-            </TextContent>
+            <Content>
+              <Content component={ContentVariants.h1}>{ruleName}</Content>
+            </Content>
           ) : null
         }
         actions={() =>

@@ -9,9 +9,9 @@ import {
 } from '@openshift-console/dynamic-plugin-sdk';
 import classNames from 'classnames';
 import {
-  Modal as PfModal,
-  ModalProps as PfModalProps,
-} from '@patternfly/react-core';
+	Modal as PfModal,
+	ModalProps as PfModalProps
+} from '@patternfly/react-core/deprecated';
 import { Button } from '@patternfly/react-core';
 import { sortable } from '@patternfly/react-table';
 import './disk-list-modal.scss';
