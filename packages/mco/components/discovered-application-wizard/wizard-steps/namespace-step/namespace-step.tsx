@@ -26,11 +26,12 @@ import {
   Form,
   FormGroup,
   FormSection,
-  Text,
-  TextVariants,
+  Content,
+  ContentVariants,
   FormHelperText,
   HelperText,
   HelperTextItem,
+  SelectList,
   SelectOption,
 } from '@patternfly/react-core';
 import {
@@ -48,17 +49,19 @@ const getDRClusterFromPolicies = (drPolicies: DRPolicyKind[]): string[] => {
   return [...new Set(drClusters)];
 };
 
-const clusterOptions = (clusters: string[]): JSX.Element[] =>
-  clusters?.map((cluster) => (
-    <SelectOption
-      id={cluster}
-      key={cluster}
-      data-test="cluster-dropdown-item"
-      value={cluster}
-    >
-      {cluster}
-    </SelectOption>
-  ));
+const clusterOptions = (clusters: string[]): JSX.Element =>
+  (<SelectList>
+    {clusters?.map((cluster) => (
+      <SelectOption
+        id={cluster}
+        key={cluster}
+        data-test="cluster-dropdown-item"
+        value={cluster}
+      >
+        {cluster}
+      </SelectOption>
+    ))}
+  </SelectList>);
 
 const getInputValidationSchema = (t: TFunction, existingNames: string[]) => {
   const fieldRequirements = [
@@ -136,7 +139,7 @@ export const NameInput: React.FC<NameInputProps> = ({
         footerContent: `${t('Example')}: my-name`,
       }}
       formGroupProps={{
-        className: 'pf-v5-u-w-50',
+        className: 'pf-v6-u-w-50',
         label: t('Name'),
         fieldId: 'name-input',
         isRequired: true,
@@ -194,13 +197,13 @@ export const NamespaceSelection: React.FC<NamespaceSelectionProps> = ({
   return loaded && !loadError ? (
     <Form maxWidth="58rem">
       <FormSection title={t('Namespace selection')}>
-        <Text component={TextVariants.small}>
+        <Content component={ContentVariants.small}>
           {t(
             'Enable disaster recovery protection by selecting the namespaces of your ACM discovered application.'
           )}
-        </Text>
+        </Content>
         <FormGroup
-          className="pf-v5-u-w-50"
+          className="pf-v6-u-w-50"
           label={t('DR cluster')}
           fieldId="managed-cluster-selection"
           isRequired
@@ -240,7 +243,7 @@ export const NamespaceSelection: React.FC<NamespaceSelectionProps> = ({
             </HelperText>
           </FormHelperText>
           <Alert
-            className="odf-alert pf-v5-u-mt-sm"
+            className="odf-alert pf-v6-u-mt-sm"
             title={t(
               'Once you select namespaces, applications regardless of their type, within those namespaces cannot be subsequently enrolled separately under disaster recovery protection.'
             )}

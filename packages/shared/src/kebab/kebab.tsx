@@ -12,6 +12,7 @@ import { useNavigate } from 'react-router-dom-v5-compat';
 import {
   Dropdown,
   DropdownItem,
+  DropdownList,
   DropdownPopperProps,
   MenuToggle,
   Tooltip,
@@ -329,10 +330,10 @@ export const Kebab: React.FC<KebabProps> & KebabStaticProperties = ({
         }}
         shouldFocusFirstItemOnOpen={false}
       >
-        {dropdownItems}
+        <DropdownList>{dropdownItems}</DropdownList>
       </Dropdown>
     </Tooltip>
   );
 };
 
-Kebab.columnClass = 'dropdown-kebab-pf pf-v5-c-table__action pf-v5-u-min-width';
+Kebab.columnClass = 'dropdown-kebab-pf pf-v6-c-table__action pf-v6-u-min-width';

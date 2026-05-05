@@ -18,7 +18,7 @@ import {
   WatchK8sResource,
 } from '@openshift-console/dynamic-plugin-sdk';
 import { ModalComponent } from '@openshift-console/dynamic-plugin-sdk/lib/app/modal-support/ModalProvider';
-import { Button, Flex, FlexItem, Modal } from '@patternfly/react-core';
+import { Button, Flex, FlexItem, Modal, ModalBody, ModalHeader } from '@patternfly/react-core';
 import { generatePatchForDistributionOfResources } from '../../components/ResourceDistribution/utils';
 import './storageClientAttacherComponent.scss';
 import { StorageConsumerTable } from './StorageConsumerTable';
@@ -149,9 +149,10 @@ export const StorageClientAttacherModal: ModalComponent<
     <Modal
       isOpen={isOpen}
       onClose={closeModal}
-      title={t('Manage distribution of Storage clients')}
       variant="medium"
     >
+      <ModalHeader title={t('Manage distribution of Storage clients')} />
+      <ModalBody>
       <StorageConsumerTable
         loaded={loaded}
         resources={storageConsumers}
@@ -159,6 +160,7 @@ export const StorageClientAttacherModal: ModalComponent<
         selectedResources={selectedResources}
         setSelectedResources={setSelectedResources}
       />
+      </ModalBody>
       <ModalFooter inProgress={inProgress} errorMessage={error}>
         <Flex direction={{ default: 'row' }}>
           <FlexItem>

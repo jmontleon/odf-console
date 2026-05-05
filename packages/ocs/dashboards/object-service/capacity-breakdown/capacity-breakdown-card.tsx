@@ -52,15 +52,15 @@ type DropdownItems = {
 
 const getDisableableSelectOptions = (dropdownItems: DropdownItems) => {
   return dropdownItems.map(({ group, items }) => (
-    <SelectGroup key={group} label={group} className="co-filter-dropdown-group">
-      <SelectList>
+    <SelectList key={group}>
+      <SelectGroup label={group} className="co-filter-dropdown-group">
         {items.map(({ name, id, disabled }) => (
           <SelectOption key={id} value={id} isDisabled={disabled}>
             {name}
           </SelectOption>
         ))}
-      </SelectList>
-    </SelectGroup>
+      </SelectGroup>
+    </SelectList>
   ));
 };
 
@@ -451,39 +451,46 @@ const BreakdownCard: React.FC = () => {
 
   return (
     <Card>
-      <CardHeader>
-        <div className="pf-v5-u-display-flex pf-v5-u-justify-content-space-between">
-          <CardTitle>
-            {t('Capacity breakdown')}
-            <FieldLevelHelp>
-              {t(
-                'This card shows used capacity for different resources. The available capacity is based on cloud services therefore it cannot be shown.'
+      <CardHeader
+        actions={{
+          actions: (
+            <>
+              {isRGWSupported && isMCGSupported && (
+                <Select
+                  isOpen={isOpenServiceSelect}
+                  onOpenChange={setServiceSelect}
+                  selected={serviceType}
+                  onSelect={handleServiceChange}
+                  aria-label={t('Service Type Dropdown')}
+                  toggle={serviceTypeToggle}
+                >
+                  {serviceSelectItems}
+                </Select>
               )}
-            </FieldLevelHelp>
-          </CardTitle>
-          {isRGWSupported && isMCGSupported && (
-            <Select
-              isOpen={isOpenServiceSelect}
-              onOpenChange={setServiceSelect}
-              selected={serviceType}
-              onSelect={handleServiceChange}
-              aria-label={t('Service Type Dropdown')}
-              toggle={serviceTypeToggle}
-            >
-              {serviceSelectItems}
-            </Select>
-          )}
-          <Select
-            isOpen={isOpenBreakdownSelect}
-            onSelect={handleMetricsChange}
-            selected={metricType}
-            onOpenChange={setBreakdownSelect}
-            aria-label={t('Break By Dropdown')}
-            toggle={breakDownToggle}
-          >
-            {breakdownSelectItems}
-          </Select>
-        </div>
+              <Select
+                isOpen={isOpenBreakdownSelect}
+                onSelect={handleMetricsChange}
+                selected={metricType}
+                onOpenChange={setBreakdownSelect}
+                aria-label={t('Break By Dropdown')}
+                toggle={breakDownToggle}
+              >
+                {breakdownSelectItems}
+              </Select>
+            </>
+          ),
+          hasNoOffset: false,
+          className: undefined,
+        }}
+      >
+        <CardTitle>
+          {t('Capacity breakdown')}
+          <FieldLevelHelp>
+            {t(
+              'This card shows used capacity for different resources. The available capacity is based on cloud services therefore it cannot be shown.'
+            )}
+          </FieldLevelHelp>
+        </CardTitle>
       </CardHeader>
       <CardBody className="nb-capacity-breakdown-card__body">
         {serviceType === ServiceType.ALL && (

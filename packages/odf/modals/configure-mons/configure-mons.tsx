@@ -19,8 +19,8 @@ import {
   FlexItem,
   Modal,
   ModalVariant,
-  Text,
-  TextVariants,
+  Content,
+  ContentVariants,
 } from '@patternfly/react-core';
 import { useSafeK8sGet } from '../../hooks';
 import { getODFSystemFlags } from '../../redux';
@@ -88,8 +88,8 @@ const LowMonAlertModal: ModalComponent = ({ closeModal }) => {
       onClose={closeModal}
       isOpen={true}
       variant={ModalVariant.small}
-      header={Header}
     >
+      {Header}
       <ModalBody>
         <Flex
           direction={{ default: 'column' }}
@@ -124,9 +124,9 @@ const LowMonAlertModal: ModalComponent = ({ closeModal }) => {
             </Flex>
           </FlexItem>
           <FlexItem>
-            <Text component={TextVariants.h6}>
+            <Content component={ContentVariants.h6}>
               {t('Recommended Ceph Monitor count: 5')}
-            </Text>
+            </Content>
           </FlexItem>
         </Flex>
         {!!errorMessage && (

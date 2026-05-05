@@ -19,7 +19,7 @@ import {
   ChartCursorTooltip,
   ChartTooltip,
   ChartLegendTooltipLabelProps,
-} from '@patternfly/react-charts';
+} from '@patternfly/react-charts/victory';
 import { DataPoint } from '../utils';
 
 export const ChartLegendTooltipContent: React.FunctionComponent<

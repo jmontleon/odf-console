@@ -13,6 +13,9 @@ import { murmur3 } from 'murmurhash-js';
 import { KeyedMutator } from 'swr';
 import {
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
   Button,
   ButtonVariant,
@@ -109,19 +112,23 @@ const DeleteLifecycleRuleModal: React.FC<
 
   return (
     <Modal
-      title={t('Delete lifecycle rule?')}
-      titleIconVariant="warning"
       isOpen={isOpen}
       onClose={closeModal}
-      description={
-        <div className="text-muted">
-          {t(
-            'Deleting this lifecycle rule may prevent the removal of existing objects, potentially increasing storage costs.'
-          )}
-        </div>
-      }
       variant={ModalVariant.medium}
-      actions={[
+    >
+      <ModalHeader
+        title={t('Delete lifecycle rule?')}
+        titleIconVariant="warning"
+        description={
+          <div className="text-muted">
+            {t(
+              'Deleting this lifecycle rule may prevent the removal of existing objects, potentially increasing storage costs.'
+            )}
+          </div>
+        }
+      />
+      <ModalBody>{' '}</ModalBody>
+      <ModalFooter>
         <ButtonBar
           inProgress={inProgress}
           errorMessage={error?.message || JSON.stringify(error)}
@@ -131,22 +138,20 @@ const DeleteLifecycleRuleModal: React.FC<
               variant={ButtonVariant.danger}
               onClick={onDelete}
               isDisabled={!!error || inProgress}
-              className="pf-v5-u-mr-xs"
+              className="pf-v6-u-mr-xs"
             >
               {t('Delete')}
             </Button>
             <Button
               variant={ButtonVariant.link}
               onClick={closeModal}
-              className="pf-v5-u-ml-xs"
+              className="pf-v6-u-ml-xs"
             >
               {t('Cancel')}
             </Button>
           </span>
-        </ButtonBar>,
-      ]}
-    >
-      {' '}
+        </ButtonBar>
+      </ModalFooter>
     </Modal>
   );
 };

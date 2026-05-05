@@ -9,14 +9,16 @@ import { TFunction } from 'react-i18next';
 import { Trans, useTranslation } from 'react-i18next';
 import {
   Modal,
+  ModalBody,
+  ModalHeader,
+  ModalFooter,
   Button,
-  Text,
+  Content,
   TextInput,
   ModalVariant,
   ValidatedOptions,
   TextInputTypes,
-  TextVariants,
-  TextContent,
+  ContentVariants,
   Alert,
   AlertVariant,
   AlertActionCloseButton,
@@ -120,35 +122,58 @@ const EmptyBucketModal: React.FC<CommonModalProps<EmptyBucketModalProps>> = ({
 
   return (
     <Modal
-      title={t('Empty bucket permanently?')}
-      titleIconVariant="warning"
       isOpen={isOpen}
       onClose={closeModal}
       variant={ModalVariant.medium}
-      description={
-        <TextContent className="text-muted">
-          <Text component={TextVariants.p}>
-            {t(
-              'Emptying the bucket will permanentaly delete all objects. This action cannot be undone.'
-            )}
-          </Text>
-          <Text component={TextVariants.p}>
-            {t(
-              'Any objects added during this process may also be deleted. To prevent adding new objects during the emptying process, consider updating the bucket policy (through CLI).'
-            )}
-          </Text>
-        </TextContent>
-      }
-      actions={[
+    >
+      <ModalHeader
+        title={t('Empty bucket permanently?')}
+        titleIconVariant="warning"
+        description={
+          <Content className="text-muted">
+            <Content component={ContentVariants.p}>
+              {t(
+                'Emptying the bucket will permanentaly delete all objects. This action cannot be undone.'
+              )}
+            </Content>
+            <Content component={ContentVariants.p}>
+              {t(
+                'Any objects added during this process may also be deleted. To prevent adding new objects during the emptying process, consider updating the bucket policy (through CLI).'
+              )}
+            </Content>
+          </Content>
+        }
+      />
+      <ModalBody>
+        <FormGroup
+          label={getTextInputLabel(t, bucketName)}
+          className="pf-v6-u-mt-2xl pf-v6-u-mb-sm"
+          fieldId="empty-bucket"
+        >
+          <TextInput
+            value={inputValue}
+            type={TextInputTypes.text}
+            onChange={(_event, value) => setInputValue(value)}
+            aria-label={t('Bucket name input')}
+            validated={
+              inputValue === bucketName
+                ? ValidatedOptions.success
+                : ValidatedOptions.default
+            }
+            placeholder={bucketName}
+          />
+        </FormGroup>
+      </ModalBody>
+      <ModalFooter>
         <div>
           {inProgress && (
-            <Text className="text-muted pf-v5-u-mb-sm">
+            <Content className="text-muted pf-v6-u-mb-sm">
               <em>
                 {t(
                   'The bucket is being emptied. This may take a while to complete.'
                 )}
               </em>
-            </Text>
+            </Content>
           )}
           <Button
             key="confirm"
@@ -163,27 +188,8 @@ const EmptyBucketModal: React.FC<CommonModalProps<EmptyBucketModalProps>> = ({
           <Button key="cancel" variant="link" onClick={closeModal}>
             {t('Cancel')}
           </Button>
-        </div>,
-      ]}
-    >
-      <FormGroup
-        label={getTextInputLabel(t, bucketName)}
-        className="pf-v5-u-mt-2xl pf-v5-u-mb-sm"
-        fieldId="empty-bucket"
-      >
-        <TextInput
-          value={inputValue}
-          type={TextInputTypes.text}
-          onChange={(_event, value) => setInputValue(value)}
-          aria-label={t('Bucket name input')}
-          validated={
-            inputValue === bucketName
-              ? ValidatedOptions.success
-              : ValidatedOptions.default
-          }
-          placeholder={bucketName}
-        />
-      </FormGroup>
+        </div>
+      </ModalFooter>
     </Modal>
   );
 };
@@ -222,7 +228,7 @@ export const EmptyBucketAlerts: React.FC<EmptyBucketAlertProps> = ({
         variant={AlertVariant.danger}
         title={t('Cannot empty bucket')}
         isInline
-        className="co-alert pf-v5-u-mb-md"
+        className="co-alert pf-v6-u-mb-md"
         actionClose={
           <AlertActionCloseButton
             onClose={() => {
@@ -261,7 +267,7 @@ export const EmptyBucketAlerts: React.FC<EmptyBucketAlertProps> = ({
       variant={AlertVariant.success}
       title={t('Successfully emptied bucket ') + emptyBucketResponse.bucketName}
       isInline
-      className="co-alert pf-v5-u-mb-md"
+      className="co-alert pf-v6-u-mb-md"
       actionClose={
         <AlertActionCloseButton
           onClose={() => {

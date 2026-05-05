@@ -22,6 +22,7 @@ import {
   ActionsColumn,
   IAction,
   TableVariant,
+  Tbody,
   Td,
   Tr,
 } from '@patternfly/react-table';
@@ -89,7 +90,7 @@ const getHeaderColumns = (t: TFunction<string>, favorites: string[]) => {
 const EmptyRowMessage: React.FC = () => {
   const { t } = useCustomTranslation();
   return (
-    <Bullseye className="pf-v5-u-mt-xl">{t('No IAM users found')}</Bullseye>
+    <Bullseye className="pf-v6-u-mt-xl">{t('No IAM users found')}</Bullseye>
   );
 };
 
@@ -128,33 +129,35 @@ const UsersTableRow: React.FC<RowComponentType<IamUserCrFormat>> = ({
   };
 
   return (
-    <Tr key={rowIndex}>
-      <Td
-        dataLabel={columnNames[0]}
-        favorites={{
-          isFavorited: favorites.includes(userName),
-          onFavorite: (_event, isFavoriting) =>
-            onSetFavorite(userName, isFavoriting),
-          rowIndex,
-        }}
-      />
-      <Td dataLabel={columnNames[1]}>
-        <Link to={path}>{userName}</Link>
-      </Td>
-      <Td dataLabel={columnNames[2]}>{creationDate}</Td>
-      <Td dataLabel={columnNames[3]}>{passwordLastUsed}</Td>
-      <Td dataLabel={columnNames[4]} isActionCell>
-        <ActionsColumn
-          items={getUsersActionsItems(
-            t,
-            launcher,
-            userName,
-            iamClient,
-            triggerRefresh
-          )}
+    <Tbody key={rowIndex}>
+      <Tr>
+        <Td
+          dataLabel={columnNames[0]}
+          favorites={{
+            isFavorited: favorites.includes(userName),
+            onFavorite: (_event, isFavoriting) =>
+              onSetFavorite(userName, isFavoriting),
+            rowIndex,
+          }}
         />
-      </Td>
-    </Tr>
+        <Td dataLabel={columnNames[1]}>
+          <Link to={path}>{userName}</Link>
+        </Td>
+        <Td dataLabel={columnNames[2]}>{creationDate}</Td>
+        <Td dataLabel={columnNames[3]}>{passwordLastUsed}</Td>
+        <Td dataLabel={columnNames[4]} isActionCell>
+          <ActionsColumn
+            items={getUsersActionsItems(
+              t,
+              launcher,
+              userName,
+              iamClient,
+              triggerRefresh
+            )}
+          />
+        </Td>
+      </Tr>
+    </Tbody>
   );
 };
 

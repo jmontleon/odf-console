@@ -7,16 +7,16 @@
 
 .nb-buckets-card__buckets-failure-status-count {
   color: colors.$pf-v5-color-blue-300;
-  margin-left: var(--pf-v5-global--spacer--xs);
+  margin-left: var(--pf-t--global--spacer--100);
 }
 
 .nb-buckets-card__buckets-failure-status-item {
-  margin-left: var(--pf-v5-global--spacer--sm);
+  margin-left: var(--pf-t--global--spacer--200);
   .nb-buckets-card__buckets-failure-status-item--link {
     text-decoration: none;
   }
 }
 
 .nb-buckets-card__buckets-status-title {
-  margin-right: var(--pf-v5-global--spacer--sm);
+  margin-right: var(--pf-t--global--spacer--200);
 }

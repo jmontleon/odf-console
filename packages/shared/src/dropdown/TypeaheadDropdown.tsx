@@ -122,11 +122,11 @@ export const TypeaheadDropdown: React.FC<TypeaheadDropdownProps> = ({
 
   const onOptionSelect = (
     _event: React.SyntheticEvent | undefined,
-    value: string | undefined
+    value: SelectOptionProps['value']
   ) => {
     const optionValue = value || '';
     selectOption(optionValue);
-    onSelect(optionValue);
+    onSelect(String(optionValue));
     setIsUserSelection(true);
   };
 

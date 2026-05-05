@@ -1,6 +1,5 @@
 import * as React from 'react';
 import { FieldLevelHelp } from '@odf/shared/generic/FieldLevelHelp';
-import { ModalBody, ModalFooter, ModalHeader } from '@odf/shared/modals/Modal';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { ModalComponent } from '@openshift-console/dynamic-plugin-sdk/lib/app/modal-support/ModalProvider';
 import {
@@ -8,6 +7,9 @@ import {
   TextInput,
   FileUpload,
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
   Button,
   FormHelperText,
@@ -164,25 +166,20 @@ const AdvancedVaultModal: ModalComponent<AdvancedKMSModalProps> = (props) => {
     setClientKeyFile(filename);
   };
 
-  const Header = (
-    <ModalHeader>{t('Key Management Service Advanced Settings')}</ModalHeader>
-  );
   return (
     <Modal
-      header={Header}
       isOpen
       onClose={closeModal}
-      showClose={false}
-      hasNoBodyWrapper={true}
       variant={ModalVariant.small}
       className="modal-content modal-content"
     >
+      <ModalHeader title={t('Key Management Service Advanced Settings')} />
       <ModalBody>
         <FormGroup
           fieldId="kms-service-backend-path"
           label={t('Backend Path')}
           className="ceph-advanced-kms__form-body"
-          labelIcon={<FieldLevelHelp>{vaultBackendPath}</FieldLevelHelp>}
+          labelHelp={<FieldLevelHelp>{vaultBackendPath}</FieldLevelHelp>}
         >
           <TextInput
             value={backendPath}
@@ -199,7 +196,7 @@ const AdvancedVaultModal: ModalComponent<AdvancedKMSModalProps> = (props) => {
             fieldId="kms-auth-path"
             label={t('Authentication Path')}
             className="ceph-advanced-kms__form-body"
-            labelIcon={<FieldLevelHelp>{vaultAuthPath}</FieldLevelHelp>}
+            labelHelp={<FieldLevelHelp>{vaultAuthPath}</FieldLevelHelp>}
           >
             <TextInput
               value={authPath}
@@ -219,7 +216,7 @@ const AdvancedVaultModal: ModalComponent<AdvancedKMSModalProps> = (props) => {
               fieldId="kms-auth-namespace"
               label={t('Authentication Namespace')}
               className="ceph-advanced-kms__form-body"
-              labelIcon={<FieldLevelHelp>{vaultAuthNamespace}</FieldLevelHelp>}
+              labelHelp={<FieldLevelHelp>{vaultAuthNamespace}</FieldLevelHelp>}
             >
               <TextInput
                 value={authNamespace}
@@ -236,7 +233,7 @@ const AdvancedVaultModal: ModalComponent<AdvancedKMSModalProps> = (props) => {
           fieldId="kms-service-tls"
           label={t('TLS Server Name')}
           className="ceph-advanced-kms__form-body"
-          labelIcon={<FieldLevelHelp>{vaultTLSTooltip}</FieldLevelHelp>}
+          labelHelp={<FieldLevelHelp>{vaultTLSTooltip}</FieldLevelHelp>}
         >
           <TextInput
             value={tlsName}
@@ -250,7 +247,7 @@ const AdvancedVaultModal: ModalComponent<AdvancedKMSModalProps> = (props) => {
           fieldId="kms-service-namespace"
           label={t('Vault Enterprise Namespace')}
           className="ceph-advanced-kms__form-body"
-          labelIcon={<FieldLevelHelp>{vaultNamespaceTooltip}</FieldLevelHelp>}
+          labelHelp={<FieldLevelHelp>{vaultNamespaceTooltip}</FieldLevelHelp>}
         >
           <TextInput
             value={providerNS}
@@ -274,7 +271,7 @@ const AdvancedVaultModal: ModalComponent<AdvancedKMSModalProps> = (props) => {
           fieldId="kms-service-ca-cert"
           label={t('CA Certificate')}
           className="ceph-advanced-kms__form-body"
-          labelIcon={<FieldLevelHelp>{vaultCACertTooltip}</FieldLevelHelp>}
+          labelHelp={<FieldLevelHelp>{vaultCACertTooltip}</FieldLevelHelp>}
         >
           <FileUpload
             id="kms-service-ca-cert"
@@ -295,7 +292,7 @@ const AdvancedVaultModal: ModalComponent<AdvancedKMSModalProps> = (props) => {
           fieldId="kms-service-cert"
           label={t('Client Certificate')}
           className="ceph-advanced-kms__form-body"
-          labelIcon={<FieldLevelHelp>{vaultClientCertTooltip}</FieldLevelHelp>}
+          labelHelp={<FieldLevelHelp>{vaultClientCertTooltip}</FieldLevelHelp>}
         >
           <FileUpload
             id="kms-service-cert"
@@ -316,7 +313,7 @@ const AdvancedVaultModal: ModalComponent<AdvancedKMSModalProps> = (props) => {
           fieldId="kms-service-key"
           label={t('Client Private Key')}
           className="ceph-advanced-kms__form-body"
-          labelIcon={<FieldLevelHelp>{vaultClientKeyTooltip}</FieldLevelHelp>}
+          labelHelp={<FieldLevelHelp>{vaultClientKeyTooltip}</FieldLevelHelp>}
         >
           <FileUpload
             id="kms-service-key"

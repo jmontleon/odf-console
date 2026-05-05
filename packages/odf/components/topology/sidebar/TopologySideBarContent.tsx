@@ -116,7 +116,7 @@ const ObserveTabComponent: React.FC<GenericTabComponentProps> = ({
 const TopologySideBarContent: React.FC<TopologySideBarContentProps> = ({
   resource,
 }) => {
-  const [activeTab, setActiveTab] = React.useState(0);
+  const [activeTab, setActiveTab] = React.useState<string | number>(0);
   const { t } = useCustomTranslation();
 
   const getResourceStatus =

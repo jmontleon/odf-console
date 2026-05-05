@@ -152,20 +152,16 @@ const RemoveDisasterRecoveryModal: React.FC<
   return (
     <Modal
       variant={ModalVariant.small}
-      header={
-        <ModalHeader>
-          <ExclamationTriangleIcon
-            color="var(--pf-v5-global--warning-color--100)"
-            className="icon--spacer"
-          />
-          {t('Remove disaster recovery?')}
-        </ModalHeader>
-      }
       isOpen={isOpen}
       onClose={closeModal}
-      showClose={false}
-      hasNoBodyWrapper={true}
     >
+      <ModalHeader>
+        <ExclamationTriangleIcon
+          color="var(--pf-t--global--color--status--warning--default)"
+          className="icon--spacer"
+        />
+        {t('Remove disaster recovery?')}
+      </ModalHeader>
       <ModalBody>
         <Trans t={t}>
           Your application{' '}

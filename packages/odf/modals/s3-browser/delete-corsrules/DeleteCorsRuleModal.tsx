@@ -13,6 +13,9 @@ import { useNavigate } from 'react-router-dom-v5-compat';
 import { KeyedMutator } from 'swr';
 import {
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
   Button,
   ButtonVariant,
@@ -121,12 +124,16 @@ const DeleteCorsRuleModal: React.FC<
 
   return (
     <Modal
-      title={t('Delete CORS rule?')}
-      titleIconVariant="warning"
       isOpen={isOpen}
       onClose={closeModal}
       variant={ModalVariant.medium}
-      actions={[
+    >
+      <ModalHeader
+        title={t('Delete CORS rule?')}
+        titleIconVariant="warning"
+      />
+      <ModalBody>{' '}</ModalBody>
+      <ModalFooter>
         <ButtonBar
           inProgress={inProgress}
           errorMessage={error?.message || JSON.stringify(error)}
@@ -136,22 +143,20 @@ const DeleteCorsRuleModal: React.FC<
               variant={ButtonVariant.danger}
               onClick={onDelete}
               isDisabled={!!error || inProgress}
-              className="pf-v5-u-mr-xs"
+              className="pf-v6-u-mr-xs"
             >
               {t('Delete')}
             </Button>
             <Button
               variant={ButtonVariant.link}
               onClick={closeModal}
-              className="pf-v5-u-ml-xs"
+              className="pf-v6-u-ml-xs"
             >
               {t('Cancel')}
             </Button>
           </span>
-        </ButtonBar>,
-      ]}
-    >
-      {' '}
+        </ButtonBar>
+      </ModalFooter>
     </Modal>
   );
 };

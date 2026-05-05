@@ -17,7 +17,7 @@ import { stubTrue } from 'lodash-es';
 import { TFunction } from 'react-i18next';
 import { Button, ButtonVariant } from '@patternfly/react-core';
 import { VirtualMachineIcon } from '@patternfly/react-icons';
-import { TableVariant, Td } from '@patternfly/react-table';
+import { TableVariant, Td, Tr } from '@patternfly/react-table';
 import {
   ManagePolicyStateAction,
   ManagePolicyStateType,
@@ -43,7 +43,7 @@ const SharedVMGroupsTableRow: React.FC<
   const { t } = useCustomTranslation();
 
   return (
-    <>
+    <Tr>
       <Td dataLabel={getSharedVMGroupsColumns(t)[0].columnName}>
         <ResourceIcon resourceModel={DRPlacementControlModel} />
         {getName(placementControlInfo)}
@@ -63,7 +63,7 @@ const SharedVMGroupsTableRow: React.FC<
           {t('View VMs')}
         </Button>
       </Td>
-    </>
+    </Tr>
   );
 };
 

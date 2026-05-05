@@ -112,7 +112,7 @@ export const BackingStoreDropdown: React.FC<BackingStoreDropdownProps> = ({
       <Dropdown
         className="dropdown--full-width"
         isOpen={isOpen}
-        onSelect={() => setOpen(false)}
+        onSelect={(_event, _value) => setOpen(false)}
         onOpenChange={(open: boolean) => setOpen(open)}
         toggle={toggle}
         popperProps={{ width: 'trigger' }}

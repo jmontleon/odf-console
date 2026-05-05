@@ -15,7 +15,7 @@ import {
 import * as _ from 'lodash-es';
 import { TFunction } from 'react-i18next';
 import { Trans } from 'react-i18next';
-import { ChartPie, ChartThemeColor } from '@patternfly/react-charts';
+import { ChartPie, ChartThemeColor } from '@patternfly/react-charts/victory';
 import {
   ExpandableSection,
   Popover,
@@ -302,7 +302,7 @@ export const MirroringCard: React.FC = () => {
                 <StatusIconAndText
                   title={healthStateMessage(mirroringHealth?.health, t)}
                   icon={mirroringHealth?.icon as React.ReactElement}
-                  className="pf-v5-u-ml-xs"
+                  className="pf-v6-u-ml-xs"
                 />
               </MirroringCardItem>
               <MirroringCardItem
@@ -313,7 +313,7 @@ export const MirroringCard: React.FC = () => {
                 <StatusIconAndText
                   title={healthStateMessage(imageHealth?.health, t)}
                   icon={imageHealth?.icon as React.ReactElement}
-                  className="pf-v5-u-ml-xs"
+                  className="pf-v6-u-ml-xs"
                 />
               </MirroringCardItem>
               {!_.isEmpty(states) && (

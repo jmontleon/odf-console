@@ -11,7 +11,7 @@ import {
   ChartStack,
   ChartThemeColor,
   ChartTooltip,
-} from '@patternfly/react-charts';
+} from '@patternfly/react-charts/victory';
 import { Tooltip } from '@patternfly/react-core';
 import { BUCKETCLASSKIND, CLUSTERWIDE, OTHER } from './consts';
 import { getBarRadius, StackDataPoint } from './utils';
@@ -41,7 +41,7 @@ export const LinkableLegend: React.FC<LinkableLegendProps> = React.memo(
             lineHeight={1.2}
             style={[
               { ...datum.labels, fontSize: 9 },
-              { fill: `var(--pf-v5-global--Color--200)`, fontSize: 8 },
+              { fill: `var(--pf-t--global--text--color--subtle)`, fontSize: 8 },
             ]}
           />
         </g>

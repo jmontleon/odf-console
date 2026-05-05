@@ -21,6 +21,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
   Toolbar,
   ToolbarContent,
   ToolbarItem,
@@ -50,7 +51,7 @@ const RowRenderer: React.FC<RowComponentType<SilencedAlertRowData>> = ({
     <>
       <Td dataLabel={t('Silenced on')}>
         <div>{silencedOnDisplay}</div>
-        <div className="pf-v5-u-color-200">
+        <div style={{ color: 'var(--pf-t--global--text--color--subtle)' }}>
           {row.endsOn ? t('Until {{time}}', { time: untilDisplay }) : DASH}
         </div>
       </Td>
@@ -112,8 +113,8 @@ export const SilencedAlertsTable: React.FC<SilencedAlertsTableProps> = ({
     [alerts, severityFilter, nameFilter]
   );
 
-  const onSeveritySelect = React.useCallback((_event, selection: string) => {
-    setSeverityFilter(selection);
+  const onSeveritySelect = React.useCallback((_event, selection: SelectOptionProps['value']) => {
+    setSeverityFilter(selection as string);
     setIsSeverityOpen(false);
   }, []);
 
@@ -245,7 +246,7 @@ export const SilencedAlertsTable: React.FC<SilencedAlertsTableProps> = ({
           isInline
           variant={AlertVariant.danger}
           title={t('Unable to unsilence the selected alerts')}
-          className="pf-v5-u-mb-md"
+          className="pf-v6-u-mb-md"
         >
           {actionError?.message}
         </Alert>

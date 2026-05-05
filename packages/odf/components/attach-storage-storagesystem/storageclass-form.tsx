@@ -191,7 +191,7 @@ const StorageClassForm: React.FC<StorageClassFormProps> = ({
         <Dropdown
           className="dropdown--full-width"
           isOpen={isReclaimOpen}
-          onSelect={() => setIsReclaimOpen(false)}
+          onSelect={(_event, _value) => setIsReclaimOpen(false)}
           onOpenChange={(open: boolean) => setIsReclaimOpen(open)}
           toggle={reclaimPolicyToggle}
           popperProps={{ width: 'trigger' }}
@@ -218,7 +218,7 @@ const StorageClassForm: React.FC<StorageClassFormProps> = ({
         <Dropdown
           className="dropdown--full-width"
           isOpen={isVolumeBindingOpen}
-          onSelect={() => setIsVolumeBindingOpen(false)}
+          onSelect={(_event, _value) => setIsVolumeBindingOpen(false)}
           onOpenChange={(open: boolean) => setIsVolumeBindingOpen(open)}
           toggle={volumeBindingModeToggle}
           popperProps={{ width: 'trigger' }}
@@ -280,7 +280,7 @@ const StorageClassForm: React.FC<StorageClassFormProps> = ({
         <Checkbox
           id="enable-encryption-storage-class"
           label={t('Enable encryption on StorageClass')}
-          className="pf-v5-u-pt-md"
+          className="pf-v6-u-pt-md"
           isChecked={state.storageClassDetails.enableStorageClassEncryption}
           onChange={onEncryptionChange}
         />

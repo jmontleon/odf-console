@@ -117,31 +117,25 @@ const DeleteModal: React.FC<CommonModalProps<DeleteModalExtraProps>> = ({
       });
   };
 
-  const header = (
-    <ModalHeader>
-      <ExclamationTriangleIcon color="#f0ab00" className="icon--spacer" />
-      {t('Delete {{kind}}?', {
-        kind: resourceModel
-          ? resourceModel.labelKey
-            ? t(resourceModel.labelKey)
-            : resourceModel.label
-          : '',
-      })}
-    </ModalHeader>
-  );
-
   const isNamespaced: boolean = !!resource?.metadata?.namespace;
   const isPropagative = !!resourceModel.propagationPolicy;
 
   return (
     <Modal
       variant={ModalVariant.small}
-      header={header}
       isOpen={isOpen}
       onClose={closeModal}
-      showClose={false}
-      hasNoBodyWrapper={true}
     >
+      <ModalHeader>
+        <ExclamationTriangleIcon color="#f0ab00" className="icon--spacer" />
+        {t('Delete {{kind}}?', {
+          kind: resourceModel
+            ? resourceModel.labelKey
+              ? t(resourceModel.labelKey)
+              : resourceModel.label
+            : '',
+        })}
+      </ModalHeader>
       <ModalBody>
         {isNamespaced ? (
           <Trans t={t}>

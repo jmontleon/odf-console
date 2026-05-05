@@ -38,12 +38,12 @@ import {
 } from '@openshift-console/dynamic-plugin-sdk';
 import { chart_color_blue_100 as general2 } from '@patternfly/react-tokens/dist/js/chart_color_blue_100';
 import { chart_color_blue_300 as general1 } from '@patternfly/react-tokens/dist/js/chart_color_blue_300';
-import { global_danger_color_100 as danger1 } from '@patternfly/react-tokens/dist/js/global_danger_color_100';
-import { global_warning_color_100 as warning1 } from '@patternfly/react-tokens/dist/js/global_warning_color_100';
+import { t_global_color_status_danger_default as danger1 } from '@patternfly/react-tokens/dist/js/t_global_color_status_danger_default';
+import { t_global_color_status_warning_default as warning1 } from '@patternfly/react-tokens/dist/js/t_global_color_status_warning_default';
 import classNames from 'classnames';
 import * as _ from 'lodash-es';
 import { useNavigate } from 'react-router-dom-v5-compat';
-import { ChartDonut, ChartLabel, ChartLegend } from '@patternfly/react-charts';
+import { ChartDonut, ChartLabel, ChartLegend } from '@patternfly/react-charts/victory';
 import {
   DescriptionList,
   DescriptionListTerm,
@@ -190,7 +190,7 @@ export const StorageClusterCard: React.FC<CardProps> = ({ className }) => {
   }, [capacityRatio]);
 
   return (
-    <Card className={classNames(className)} isFlat={true}>
+    <Card className={classNames(className)}>
       <CardHeader>
         <CardTitle>{t('Storage cluster')}</CardTitle>
       </CardHeader>
@@ -205,7 +205,7 @@ export const StorageClusterCard: React.FC<CardProps> = ({ className }) => {
                   </DescriptionListTerm>
                   <DescriptionListDescription>
                     {healthIcon}
-                    <span className="pf-v5-u-ml-xs">{healthMessage}</span>
+                    <span className="pf-v6-u-ml-xs">{healthMessage}</span>
                   </DescriptionListDescription>
                 </DescriptionListGroup>
                 <DescriptionListGroup>
@@ -214,7 +214,7 @@ export const StorageClusterCard: React.FC<CardProps> = ({ className }) => {
                   </DescriptionListTerm>
                   <DescriptionListDescription>
                     {cephResiliencyIcon}
-                    <span className="pf-v5-u-ml-xs">
+                    <span className="pf-v6-u-ml-xs">
                       {cephResiliencyMessage}
                     </span>
                   </DescriptionListDescription>
@@ -225,7 +225,7 @@ export const StorageClusterCard: React.FC<CardProps> = ({ className }) => {
                   </DescriptionListTerm>
                   <DescriptionListDescription>
                     {objectResiliencyIcon}
-                    <span className="pf-v5-u-ml-xs">
+                    <span className="pf-v6-u-ml-xs">
                       {objectResiliencyMessage}
                     </span>
                   </DescriptionListDescription>
@@ -271,7 +271,7 @@ export const StorageClusterCard: React.FC<CardProps> = ({ className }) => {
                     <ChartLabel
                       className="odf-cluster-card__chart-title"
                       style={{
-                        fill: 'var(--pf-v5-global--Color--100)',
+                        fill: 'var(--pf-t--global--text--color--regular)',
                         fontSize: 20,
                       }}
                     />
@@ -279,7 +279,7 @@ export const StorageClusterCard: React.FC<CardProps> = ({ className }) => {
                   subTitleComponent={
                     <ChartLabel
                       className="odf-cluster-card__chart-subtitle"
-                      style={{ fill: 'var(--pf-v5-global--Color--200)' }}
+                      style={{ fill: 'var(--pf-t--global--text--color--subtle)' }}
                       dy={5}
                     />
                   }
@@ -288,7 +288,7 @@ export const StorageClusterCard: React.FC<CardProps> = ({ className }) => {
                       orientation="vertical"
                       gutter={20}
                       style={{
-                        labels: { fill: 'var(--pf-v5-global--Color--200)' },
+                        labels: { fill: 'var(--pf-t--global--text--color--subtle)' },
                       }}
                     />
                   }
@@ -312,7 +312,7 @@ export const StorageClusterCard: React.FC<CardProps> = ({ className }) => {
                 variant={ButtonVariant.link}
                 icon={<ArrowRightIcon />}
                 iconPosition="end"
-                className="pf-v5-u-font-size-lg odf-cluster-card__storage-link"
+                className="pf-v6-u-font-size-lg odf-cluster-card__storage-link"
                 component="a"
                 onClick={() => navigate('/odf/storage-cluster')}
               >

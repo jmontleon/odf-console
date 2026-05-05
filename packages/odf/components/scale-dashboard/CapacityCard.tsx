@@ -116,10 +116,10 @@ export const CapacityCard: React.FC<{}> = () => {
   return (
     <Card>
       <CardHeader>
+        <CardTitle id="breakdown-card-title">
+          {t('Requested Capacity - Namespace (5)')}
+        </CardTitle>
         <div className="scale-capacity-breakdown-card__header">
-          <CardTitle id="breakdown-card-title">
-            {t('Requested Capacity - Namespace (5)')}
-          </CardTitle>
           <Select
             id="breakdown-card-metrics-dropdown"
             isOpen={isOpenBreakdownSelect}

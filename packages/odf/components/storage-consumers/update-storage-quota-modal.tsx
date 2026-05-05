@@ -185,7 +185,7 @@ const AvailableCapacity: React.FC = () => {
       <StatusIconAndText
         title={title}
         icon={icon}
-        className="text-muted pf-v5-u-font-size-sm odf-onboarding-modal__info-icon"
+        className="text-muted pf-v6-u-font-size-sm odf-onboarding-modal__info-icon"
       />
     </NamespaceSafetyBox>
   );

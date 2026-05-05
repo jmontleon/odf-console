@@ -9,11 +9,12 @@ import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { getValidatedProp } from '@odf/shared/utils';
 import { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import {
+  Content,
   FormGroup,
-  Text,
   FormHelperText,
   HelperText,
   HelperTextItem,
+  SelectList,
   SelectOption,
 } from '@patternfly/react-core';
 import {
@@ -91,13 +92,13 @@ export const RecipeSelection: React.FC<RecipeSelectionProps> = ({
           fieldId="recipe-selection"
           isRequired
         >
-          <Text>
+          <Content>
             {t(
               'Only recipes of the selected namespaces will appear in the list.'
             )}
-          </Text>
+          </Content>
           <SingleSelectDropdown
-            className="pf-v5-u-w-50 pf-v5-u-mt-sm"
+            className="pf-v6-u-w-50 pf-v6-u-mt-sm"
             id="recipe-selection-dropdown"
             placeholderText={t('Select a recipe')}
             selectedKey={recipeNameNamespace}

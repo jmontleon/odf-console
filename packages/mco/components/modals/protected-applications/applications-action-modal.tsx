@@ -7,6 +7,8 @@ import { ApplicationKind, useCustomTranslation } from '@odf/shared';
 import { CommonModalProps } from '@odf/shared/modals';
 import {
   Modal,
+  ModalBody,
+  ModalHeader,
   ModalVariant,
   Bullseye,
   Spinner,
@@ -32,17 +34,19 @@ export const ApplicationActionModal: React.FC<
         variant={ModalVariant.small}
         isOpen={isOpen}
         onClose={closeModal}
-        title={action}
       >
-        {!loaded ? (
-          <Bullseye>
-            <Spinner size="lg" />
-          </Bullseye>
-        ) : (
-          <Alert variant="danger" title={t('Failed to fetch application')}>
-            {error?.message}
-          </Alert>
-        )}
+        <ModalHeader title={action} />
+        <ModalBody>
+          {!loaded ? (
+            <Bullseye>
+              <Spinner size="lg" />
+            </Bullseye>
+          ) : (
+            <Alert variant="danger" title={t('Failed to fetch application')}>
+              {error?.message}
+            </Alert>
+          )}
+        </ModalBody>
       </Modal>
     );
   }

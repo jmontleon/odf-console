@@ -1,17 +1,13 @@
 .ocs-getting-started-expandable-section {
-    background-color: var(--pf-v5-global--BackgroundColor--100);
-    margin-bottom: var(--pf-v5-global--gutter);
+    background-color: var(--pf-t--global--BackgroundColor--100);
+    margin-bottom: var(--pf-t--global--gutter);
     &__toggle-text {
-      color: var(--pf-v5-global--Color--dark-100);
-      font-size: var(--pf-v5-global--icon--FontSize--md);
-      font-weight: var(--pf-v5-global--FontWeight--bold);
-    }
-
-    .pf-v5-c-expandable-section__toggle {
-        align-items: center;
+      color: var(--pf-t--global--Color--dark-100);
+      font-size: var(--pf-t--global--icon--FontSize--md);
+      font-weight: var(--pf-t--global--font--weight--heading--bold);
     }
 }
 
 .ocs-getting-started-expandable-grid {
-    --pf-v5-c-card--BoxShadow: 0;
+    --pf-v6-c-card--BoxShadow: 0;
 }

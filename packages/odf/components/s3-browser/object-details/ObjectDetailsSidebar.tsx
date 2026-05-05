@@ -31,7 +31,6 @@ import {
   Alert,
   AlertVariant,
   Drawer,
-  DrawerActions,
   DrawerCloseButton,
   DrawerContent,
   DrawerContentBody,
@@ -52,9 +51,8 @@ import {
   Tabs,
   TabTitleText,
   PaginationVariant,
-  TextContent,
-  Text,
-  TextVariants,
+  Content,
+  ContentVariants,
 } from '@patternfly/react-core';
 import { TagIcon } from '@patternfly/react-icons';
 import { IAction, TableVariant } from '@patternfly/react-table';
@@ -88,9 +86,9 @@ type ObjectVersionsProps = {
 };
 
 const ItemHeading: React.FC<{ text: string }> = ({ text }) => (
-  <TextContent>
-    <Text component={TextVariants.h5}>{text}</Text>
-  </TextContent>
+  <Content>
+    <Content component={ContentVariants.h5}>{text}</Content>
+  </Content>
 );
 
 const fetchVersions = async ({
@@ -209,13 +207,13 @@ const ObjectVersions: React.FC<ObjectVersionsProps> = ({
 
   return (
     <>
-      <TextContent className="pf-v5-u-my-sm">
-        <Text component={TextVariants.small}>
+      <Content className="pf-v6-u-my-sm">
+        <Content component={ContentVariants.small}>
           {t(
             'Perform actions such as sharing, downloading, previewing, and deleting different versions of an object. For a comprehensive view of each version, enable "List all versions."'
           )}
-        </Text>
-      </TextContent>
+        </Content>
+      </Content>
       <DeletionAlerts
         deleteResponse={deleteResponseSideBar}
         foldersPath={foldersPath}
@@ -296,7 +294,7 @@ const ObjectOverview: React.FC<ObjectOverviewProps> = ({
   );
 
   const tags = tagData?.TagSet?.map((tag: Tag) => (
-    <Label className="pf-v5-u-mr-xs" color="grey" icon={<TagIcon />}>
+    <Label className="pf-v6-u-mr-xs" color="grey" icon={<TagIcon />}>
       {tag.Key}
       {tag.Value && `=${tag.Value}`}
     </Label>
@@ -320,7 +318,7 @@ const ObjectOverview: React.FC<ObjectOverviewProps> = ({
   return isLoading ? (
     <LoadingBox />
   ) : (
-    <Grid className="odf-object-sidebar__data-grid pf-v5-u-mt-sm" hasGutter>
+    <Grid className="odf-object-sidebar__data-grid pf-v6-u-mt-sm" hasGutter>
       <GridItem span={6}>
         <ItemHeading text={t('Name')} />
         {objShortenedName}
@@ -413,9 +411,7 @@ const ObjectDetailsSidebarContent: React.FC<
     <>
       <DrawerHead>
         <Title headingLevel="h3">{objName}</Title>
-        <DrawerActions>
-          <DrawerCloseButton onClick={closeSidebar} />
-        </DrawerActions>
+        <DrawerCloseButton onClose={closeSidebar} />
         <Dropdown
           isOpen={isOpen}
           onSelect={onDropdownSelect}
@@ -440,7 +436,7 @@ const ObjectDetailsSidebarContent: React.FC<
           isInline
           variant={AlertVariant.info}
           title={t('Why this object has a delete marker?')}
-          className="pf-v5-u-m-sm"
+          className="pf-v6-u-m-sm"
         >
           <p>
             {t(

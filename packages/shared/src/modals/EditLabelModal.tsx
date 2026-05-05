@@ -8,9 +8,8 @@ import * as _ from 'lodash-es';
 import {
   Button,
   Modal,
+  ModalHeader,
   ModalVariant,
-  Title,
-  TitleSizes,
   AlertVariant,
 } from '@patternfly/react-core';
 import FormAlertInline from '../generic/FormAlertInline';
@@ -97,13 +96,9 @@ export const EditLabelModal: React.FC<EditLabelModalProps> = ({
 
   const descriptionKey = resourceModel.labelKey;
 
-  const header = (
-    <Title headingLevel="h1" size={TitleSizes['2xl']}>
-      {descriptionKey
-        ? t('Edit {{description}}', { description: descriptionKey })
-        : t('Edit labels')}
-    </Title>
-  );
+  const headerTitle = descriptionKey
+    ? t('Edit {{description}}', { description: descriptionKey })
+    : t('Edit labels');
 
   const handleSelectorInputErrorMessage = (isValid: boolean) => {
     if (isValid) {
@@ -125,10 +120,9 @@ export const EditLabelModal: React.FC<EditLabelModalProps> = ({
   return (
     <Modal
       isOpen={isOpen}
-      header={header}
       variant={ModalVariant.small}
-      showClose={false}
     >
+      <ModalHeader title={headerTitle} />
       <ModalBody className="modalBody modalInput--defaultHeight">
         <div className="row co-m-form-row">
           <div className="col-sm-12">

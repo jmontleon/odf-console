@@ -294,7 +294,7 @@ describe('ApplicationSet manage disaster recovery modal', () => {
       return (
         content === 'mock-policy-1' &&
         element !== null &&
-        element.classList.contains('pf-v5-c-menu-toggle__text')
+        element.classList.contains('pf-v6-c-menu-toggle__text')
       );
     });
 

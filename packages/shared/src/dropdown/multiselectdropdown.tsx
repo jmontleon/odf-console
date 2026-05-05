@@ -11,9 +11,10 @@ import {
   TextInputGroupUtilities,
   Button,
   SelectProps,
+  SelectOptionProps,
   MenuToggleStatus,
-  ChipGroup,
-  Chip,
+  LabelGroup,
+  Label,
 } from '@patternfly/react-core';
 import { useCustomTranslation } from '../useCustomTranslationHook';
 import './multiselectdropdown.scss';
@@ -139,12 +140,13 @@ export const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
 
   const onSelect = (
     _event: React.MouseEvent | React.ChangeEvent,
-    value: string
+    value: SelectOptionProps['value']
   ) => {
+    const strValue = String(value);
     let newSelections = [...selections];
     const createVal = newOptionVal;
 
-    if (value === createVal) {
+    if (strValue === createVal) {
       if (!createVal) return;
 
       if (
@@ -164,12 +166,12 @@ export const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
 
       setFilterValue('');
     } else {
-      newSelections = selections.includes(value)
-        ? selections.filter((s) => s !== value)
-        : [...selections, value];
+      newSelections = selections.includes(strValue)
+        ? selections.filter((s) => s !== strValue)
+        : [...selections, strValue];
     }
 
-    onChange(newSelections, value);
+    onChange(newSelections, strValue);
   };
 
   const onInputChange = (
@@ -236,9 +238,9 @@ export const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
             }
           >
             {hasSelection && variant === 'typeahead' && (
-              <ChipGroup aria-label={t('Current selections')}>
+              <LabelGroup aria-label={t('Current selections')}>
                 {selections.map((sel) => (
-                  <Chip
+                  <Label
                     key={sel}
                     onClick={(ev: React.MouseEvent | React.ChangeEvent) => {
                       ev.stopPropagation();
@@ -246,9 +248,9 @@ export const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
                     }}
                   >
                     {sel}
-                  </Chip>
+                  </Label>
                 ))}
-              </ChipGroup>
+              </LabelGroup>
             )}
           </TextInputGroupMain>
           <TextInputGroupUtilities

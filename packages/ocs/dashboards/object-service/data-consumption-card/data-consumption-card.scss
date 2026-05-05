@@ -19,11 +19,7 @@
     }
   }
   &--margin {
-    margin-right: var(--pf-v5-global--spacer--xs);
-  }
-  /* Override Options Menu item style to make it similar to Select Menu */
-  .pf-v5-c-options-menu {
-    --pf-v5-c-options-menu__menu-item--PaddingLeft: 0;
+    margin-right: var(--pf-t--global--spacer--100);
   }
 }
 
@@ -32,25 +28,25 @@
 }
 
 .nb-data-consumption-card__chart-label {
-  margin-top: var(--pf-v5-global--spacer--md);
+  margin-top: var(--pf-t--global--spacer--300);
 }
 
 .nb-data-consumption-card__chart-skeleton {
-  margin-top: var(--pf-v5-global--spacer--md);
-  margin-bottom: var(--pf-v5-global--spacer--md);
+  margin-top: var(--pf-t--global--spacer--300);
+  margin-bottom: var(--pf-t--global--spacer--300);
   width: 50%;
 }
 
 .nb-data-consumption-card__chart-legend-skeleton {
-  margin-top: var(--pf-v5-global--spacer--md);
+  margin-top: var(--pf-t--global--spacer--300);
   width: 80%;
 }
 
 .nb-perf__graph {
   &--short {
-    margin-left: var(--pf-v5-global--spacer--xs);
+    margin-left: var(--pf-t--global--spacer--xs);
   }
   &--long {
-    margin-left: var(--pf-v5-global--spacer--xl);
+    margin-left: var(--pf-t--global--spacer--500);
   }
 }

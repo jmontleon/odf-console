@@ -25,9 +25,9 @@ import {
   GridItem,
   Pagination,
   PaginationVariant,
-  Text,
+  Content,
 } from '@patternfly/react-core';
-import { Td } from '@patternfly/react-table';
+import { Tbody, Td, Tr } from '@patternfly/react-table';
 import {
   MCO_CREATED_BY_LABEL_KEY,
   MCO_CREATED_BY_MC_CONTROLLER,
@@ -84,51 +84,53 @@ const ClusterRow: React.FC<RowComponentType<ManagedClusterInfoType>> = ({
         </Popover>
       ) */
   return (
-    <>
-      <Td
-        dataLabel={
-          getColumnHelper(ClusterListColumns.ManagedCluster, t).columnName
-        }
-      >
-        <Text>{getName(cluster)}</Text>
-      </Td>
-      <Td
-        dataLabel={
-          getColumnHelper(ClusterListColumns.AvailabilityStatus, t).columnName
-        }
-      >
-        {isManagedClusterAvailable ? (
-          <StatusIconAndText
-            icon={<GreenCheckCircleIcon />}
-            title={t('Online')}
-          />
-        ) : (
-          <StatusIconAndText
-            icon={<RedExclamationCircleIcon />}
-            title={t('Offline')}
-          />
-        )}
-      </Td>
-      <Td
-        dataLabel={
-          getColumnHelper(ClusterListColumns.DataFoundation, t).columnName
-        }
-      >
-        <Text className={cn({ 'text-muted': !odfVersion })}>
-          {odfVersion || t('Not Installed')}
-        </Text>
-      </Td>
+    <Tbody>
+      <Tr>
+        <Td
+          dataLabel={
+            getColumnHelper(ClusterListColumns.ManagedCluster, t).columnName
+          }
+        >
+          <Content>{getName(cluster)}</Content>
+        </Td>
+        <Td
+          dataLabel={
+            getColumnHelper(ClusterListColumns.AvailabilityStatus, t).columnName
+          }
+        >
+          {isManagedClusterAvailable ? (
+            <StatusIconAndText
+              icon={<GreenCheckCircleIcon />}
+              title={t('Online')}
+            />
+          ) : (
+            <StatusIconAndText
+              icon={<RedExclamationCircleIcon />}
+              title={t('Offline')}
+            />
+          )}
+        </Td>
+        <Td
+          dataLabel={
+            getColumnHelper(ClusterListColumns.DataFoundation, t).columnName
+          }
+        >
+          <Content className={cn({ 'text-muted': !odfVersion })}>
+            {odfVersion || t('Not Installed')}
+          </Content>
+        </Td>
 
-      <Td
-        dataLabel={
-          getColumnHelper(ClusterListColumns.StorageClients, t).columnName
-        }
-      >
-        <Text className={cn({ 'text-muted': !clientName })}>
-          {!!clientName ? clientName : t('Unavailable')}
-        </Text>
-      </Td>
-    </>
+        <Td
+          dataLabel={
+            getColumnHelper(ClusterListColumns.StorageClients, t).columnName
+          }
+        >
+          <Content className={cn({ 'text-muted': !clientName })}>
+            {!!clientName ? clientName : t('Unavailable')}
+          </Content>
+        </Td>
+      </Tr>
+    </Tbody>
   );
 };
 
@@ -171,7 +173,7 @@ const PaginatedClusterTable: React.FC<PaginatedClusterTableProps> = ({
   return (
     <>
       <Grid>
-        <GridItem md={8} sm={12} className="pf-v5-u-mt-md">
+        <GridItem md={8} sm={12} className="pf-v6-u-mt-md">
           <ListPageFilter
             data={data}
             loaded={isLoaded}
@@ -181,7 +183,7 @@ const PaginatedClusterTable: React.FC<PaginatedClusterTableProps> = ({
         </GridItem>
         <GridItem md={4} sm={12}>
           <Pagination
-            className="pf-v5-u-mt-md"
+            className="pf-v6-u-mt-md"
             itemCount={filteredData.length || 0}
             widgetId="paginated-list-page"
             perPage={perPage}

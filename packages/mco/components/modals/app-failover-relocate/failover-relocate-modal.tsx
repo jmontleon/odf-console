@@ -8,6 +8,7 @@ import { k8sPatch } from '@openshift-console/dynamic-plugin-sdk';
 import { TFunction } from 'react-i18next';
 import {
   Modal,
+  ModalHeader,
   Button,
   ModalVariant,
   ButtonType,
@@ -105,12 +106,11 @@ export const FailoverRelocateModal: React.FC<FailoverRelocateModalProps> = (
 
   return (
     <Modal
-      title={modalText.title}
-      description={modalText.description}
       isOpen={isOpen}
       onClose={close}
       variant={ModalVariant.medium}
     >
+      <ModalHeader title={modalText.title} description={modalText.description} />
       <ModalBody>
         {loaded && !loadError ? (
           <>

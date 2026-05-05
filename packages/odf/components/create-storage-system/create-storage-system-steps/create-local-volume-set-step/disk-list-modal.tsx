@@ -11,6 +11,9 @@ import classNames from 'classnames';
 import {
   Modal as PfModal,
   ModalProps as PfModalProps,
+  ModalBody,
+  ModalHeader,
+  ModalFooter,
 } from '@patternfly/react-core';
 import { Button } from '@patternfly/react-core';
 import { sortable } from '@patternfly/react-table';
@@ -127,25 +130,27 @@ export const DiskListModal: React.FC<DiskListModalProps> = ({
 
   return (
     <Modal
-      title={t('Selected Disks')}
       isOpen={showDiskList}
       onClose={onCancel}
       className="ceph-ocs-install__filtered-modal"
-      actions={[
+    >
+      <ModalHeader title={t('Selected Disks')} />
+      <ModalBody>
+        <VirtualizedTable
+          aria-label="Disk List"
+          data={disks}
+          columns={columns}
+          Row={DiskRow}
+          unfilteredData={disks}
+          loaded={!!disks}
+          loadError={false}
+        />
+      </ModalBody>
+      <ModalFooter>
         <Button key="confirm" variant="primary" onClick={onCancel}>
           {t('Close')}
-        </Button>,
-      ]}
-    >
-      <VirtualizedTable
-        aria-label="Disk List"
-        data={disks}
-        columns={columns}
-        Row={DiskRow}
-        unfilteredData={disks}
-        loaded={!!disks}
-        loadError={false}
-      />
+        </Button>
+      </ModalFooter>
     </Modal>
   );
 };

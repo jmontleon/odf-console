@@ -10,6 +10,9 @@ import {
   Flex,
   FlexItem,
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
 } from '@patternfly/react-core';
 
@@ -82,11 +85,24 @@ const UpdateAccessKeyModal: React.FC<
       variant={ModalVariant.medium}
       isOpen={isOpen}
       onClose={handleClose}
-      title={title}
-      description={<div className="text-muted">{descriptionText}</div>}
-      actions={[
+    >
+      <ModalHeader
+        title={title}
+        description={<div className="text-muted">{descriptionText}</div>}
+      />
+      <ModalBody>
+        <Flex direction={{ default: 'column' }}>
+          <FlexItem>
+            <label className="pf-v6-u-font-weight-bold">{t('Access key')}</label>
+          </FlexItem>
+          <FlexItem>
+            <div className="text-muted">{AccessKeyId}</div>
+          </FlexItem>
+        </Flex>
+      </ModalBody>
+      <ModalFooter>
         <ButtonBar
-          className="pf-v5-u-w-100"
+          className="pf-v6-u-w-100"
           inProgress={inProgress}
           errorMessage={error ? error?.message || JSON.stringify(error) : ''}
         >
@@ -111,17 +127,8 @@ const UpdateAccessKeyModal: React.FC<
               </Button>
             </FlexItem>
           </Flex>
-        </ButtonBar>,
-      ]}
-    >
-      <Flex direction={{ default: 'column' }}>
-        <FlexItem>
-          <label className="pf-v5-u-font-weight-bold">{t('Access key')}</label>
-        </FlexItem>
-        <FlexItem>
-          <div className="text-muted">{AccessKeyId}</div>
-        </FlexItem>
-      </Flex>
+        </ButtonBar>
+      </ModalFooter>
     </Modal>
   );
 };

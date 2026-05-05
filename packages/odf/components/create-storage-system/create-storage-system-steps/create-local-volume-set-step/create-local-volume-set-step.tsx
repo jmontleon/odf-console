@@ -34,6 +34,9 @@ import {
   Grid,
   GridItem,
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
 } from '@patternfly/react-core';
 import { ErrorHandler } from '../../error-handler';
 import { WizardDispatch, WizardNodeState, WizardState } from '../../reducer';
@@ -127,7 +130,7 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
       <span>
         {t("After the LocalVolumeSet is created you won't be able to edit it.")}
       </span>
-      <p className="pf-v5-u-pt-sm">
+      <p className="pf-v6-u-pt-sm">
         <strong>{t('Note:')} </strong>
         {arbiterText(t)}
       </p>
@@ -135,21 +138,22 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
   );
   return (
     <Modal
-      title={t('Create LocalVolumeSet')}
       isOpen={state.showConfirmModal}
       onClose={cancel}
       variant="small"
-      actions={[
+    >
+      <ModalHeader title={t('Create LocalVolumeSet')} description={description} />
+      <ModalBody>
+        <p>{t('Are you sure you want to continue?')}</p>
+      </ModalBody>
+      <ModalFooter>
         <Button key="confirm" variant="primary" onClick={makeLVSCall}>
           {t('Yes')}
-        </Button>,
+        </Button>
         <Button key="cancel" variant="link" onClick={cancel}>
           {t('Cancel')}
-        </Button>,
-      ]}
-      description={description}
-    >
-      <p>{t('Are you sure you want to continue?')}</p>
+        </Button>
+      </ModalFooter>
     </Modal>
   );
 };

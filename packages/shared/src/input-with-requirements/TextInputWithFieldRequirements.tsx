@@ -164,7 +164,7 @@ const TextInputWithFieldRequirements: React.FC<
                   {Object.keys(state.fieldRequirements).map((rule) => {
                     return (
                       <HelperTextItem
-                        isDynamic
+
                         variant={state.fieldRequirements[rule]}
                         component="li"
                         key={rule}

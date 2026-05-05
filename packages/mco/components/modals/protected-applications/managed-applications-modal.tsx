@@ -3,7 +3,6 @@ import { StepsCountBadge } from '@odf/shared/badges';
 import {
   CommonModalProps,
   ModalBody,
-  ModalHeader,
   ModalFooter,
 } from '@odf/shared/modals/Modal';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
@@ -12,6 +11,7 @@ import { useNavigate } from 'react-router-dom-v5-compat';
 import {
   Modal,
   ModalVariant,
+  ModalHeader,
   Button,
   ButtonVariant,
   Icon,
@@ -25,48 +25,47 @@ const ManagedApplicationsModal: React.FC<CommonModalProps> = (props) => {
   const { isOpen, closeModal } = props;
 
   const headerText = t('Enroll ACM managed application');
-  const Header = <ModalHeader>{headerText}</ModalHeader>;
   return (
     <Modal
       isOpen={isOpen}
       variant={ModalVariant.medium}
-      header={Header}
       onClose={closeModal}
       aria-label={headerText}
     >
+      <ModalHeader title={headerText} />
       <ModalBody>
-        <p className="co-break-word pf-v5-u-mb-md">
+        <p className="co-break-word pf-v6-u-mb-md">
           {t(
             'Follow the below steps to enroll your managed applications to disaster recovery:'
           )}
         </p>
         <Trans t={t}>
-          <p className="co-break-word pf-v5-u-mb-md">
-            <span className="pf-v5-u-mr-sm">
+          <p className="co-break-word pf-v6-u-mb-md">
+            <span className="pf-v6-u-mr-sm">
               <StepsCountBadge stepCount={1} />
             </span>{' '}
             Navigate to{' '}
-            <span className="pf-v5-u-font-weight-bold">Applications</span>{' '}
+            <span className="pf-v6-u-font-weight-bold">Applications</span>{' '}
             section and locate your application.
           </p>
 
-          <p className="co-break-word pf-v5-u-mb-md">
-            <span className="pf-v5-u-mr-sm">
+          <p className="co-break-word pf-v6-u-mb-md">
+            <span className="pf-v6-u-mr-sm">
               <StepsCountBadge stepCount={2} />
             </span>{' '}
             Select{' '}
-            <span className="pf-v5-u-font-weight-bold">
+            <span className="pf-v6-u-font-weight-bold">
               Manage disaster recovery
             </span>{' '}
             from inline actions.
           </p>
 
           <p className="co-break-word">
-            <span className="pf-v5-u-mr-sm">
+            <span className="pf-v6-u-mr-sm">
               <StepsCountBadge stepCount={3} />
             </span>{' '}
             In the Manage disaster recovery modal, click on{' '}
-            <span className="pf-v5-u-font-weight-bold">Enroll application</span>{' '}
+            <span className="pf-v6-u-font-weight-bold">Enroll application</span>{' '}
             to start the wizard process.
           </p>
         </Trans>
@@ -82,7 +81,7 @@ const ManagedApplicationsModal: React.FC<CommonModalProps> = (props) => {
         >
           {t('Continue to Applications page')}
           <Icon size="sm">
-            <ArrowRightIcon className="pf-v5-u-ml-sm" />
+            <ArrowRightIcon className="pf-v6-u-ml-sm" />
           </Icon>
         </Button>
       </ModalFooter>

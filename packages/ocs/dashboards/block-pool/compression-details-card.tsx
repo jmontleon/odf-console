@@ -20,6 +20,7 @@ import {
   CardHeader,
   CardTitle,
   DescriptionList,
+  DescriptionListGroup,
 } from '@patternfly/react-core';
 import { getPoolQuery, StorageDashboardQuery } from '../../queries';
 import { PoolMetrics } from '../../types';
@@ -136,21 +137,27 @@ export const CompressionDetailsCard: React.FC = () => {
       </CardHeader>
       <CardBody>
         <DescriptionList>
-          <DetailItem isLoading={!obj} title={t('Compression status')}>
-            {!compressionEnabled ? t('Disabled') : t('Enabled')}
-          </DetailItem>
+          <DescriptionListGroup>
+            <DetailItem isLoading={!obj} title={t('Compression status')}>
+              {!compressionEnabled ? t('Disabled') : t('Enabled')}
+            </DetailItem>
+          </DescriptionListGroup>
         </DescriptionList>
         {compressionEnabled && (
           <DescriptionList>
-            <div>
-              <DescriptionList>
-                <DetailItem isLoading={loading} title={t('Storage efficiency')}>
-                  <EfficiencyItemBody {...compressionEligibilityProps} />
-                  <EfficiencyItemBody {...compressionRatioProps} />
-                  <EfficiencyItemBody {...compressionSavingsProps} />
-                </DetailItem>
-              </DescriptionList>
-            </div>
+            <DescriptionListGroup>
+              <div>
+                <DescriptionList>
+                  <DescriptionListGroup>
+                    <DetailItem isLoading={loading} title={t('Storage efficiency')}>
+                      <EfficiencyItemBody {...compressionEligibilityProps} />
+                      <EfficiencyItemBody {...compressionRatioProps} />
+                      <EfficiencyItemBody {...compressionSavingsProps} />
+                    </DetailItem>
+                  </DescriptionListGroup>
+                </DescriptionList>
+              </div>
+            </DescriptionListGroup>
           </DescriptionList>
         )}
       </CardBody>

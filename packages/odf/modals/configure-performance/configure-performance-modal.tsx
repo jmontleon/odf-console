@@ -19,7 +19,7 @@ import {
 import { FieldLevelHelp } from '@odf/shared/generic';
 import { LoadingInline } from '@odf/shared/generic/Loading';
 import { StorageClusterActionModalProps } from '@odf/shared/modals/common';
-import { ModalBody, ModalFooter, ModalHeader } from '@odf/shared/modals/Modal';
+import { ModalBody, ModalFooter } from '@odf/shared/modals/Modal';
 import { StorageClusterModel } from '@odf/shared/models';
 import { getName, getNamespace } from '@odf/shared/selectors';
 import { DeviceSet, StorageClusterKind } from '@odf/shared/types';
@@ -35,10 +35,10 @@ import {
   AlertVariant,
   Button,
   ButtonVariant,
+  Content,
   Modal,
+  ModalHeader,
   ModalVariant,
-  Text,
-  TextContent,
 } from '@patternfly/react-core';
 import { SelectNodesTable } from '../../components/create-storage-system/select-nodes-table/select-nodes-table';
 import './configure-performance-modal.scss';
@@ -80,9 +80,9 @@ const ProfileRequirementsModalText: React.FC<
     architecture
   );
   return (
-    <TextContent>
-      <Text id="resource-requirements" className="pf-v5-u-font-size-md">
-        <span className="pf-v5-u-mr-sm">
+    <Content>
+      <Content component="p" id="resource-requirements" className="pf-v6-u-font-size-md">
+        <span className="pf-v6-u-mr-sm">
           {t(
             'The aggregate resource requirements for {{selectedProfile}} mode is',
             {
@@ -90,18 +90,18 @@ const ProfileRequirementsModalText: React.FC<
             }
           )}
         </span>
-        <span className="pf-v5-u-font-weight-bold pf-v5-u-font-size-md">
+        <span className="pf-v6-u-font-weight-bold pf-v6-u-font-size-md">
           {minCpu} {t('CPUs')}
         </span>{' '}
         {t('and')}{' '}
-        <span className="pf-v5-u-font-weight-bold pf-v5-u-font-size-md pf-v5-u-mr-xs">
+        <span className="pf-v6-u-font-weight-bold pf-v6-u-font-size-md pf-v6-u-mr-xs">
           {minMem} {t('GiB RAM')}
         </span>
         {selectedProfile === ResourceProfile.Performance && (
           <FieldLevelHelp>{resourceRequirementsTooltip(t)}</FieldLevelHelp>
         )}
-      </Text>
-    </TextContent>
+      </Content>
+    </Content>
   );
 };
 
@@ -182,19 +182,16 @@ const ConfigurePerformanceModal: React.FC<StorageClusterActionModalProps> = ({
       setResourceProfile(storageCluster.spec?.resourceProfile);
     }
   }, [resourceProfile, storageCluster]);
-  const Header = <ModalHeader>{t('Configure Performance')}</ModalHeader>;
   return (
     <Modal
-      header={Header}
       isOpen={isOpen}
       onClose={closeModal}
-      showClose={false}
-      hasNoBodyWrapper={true}
       variant={ModalVariant.small}
       className="configure-performance-modal--overflow"
       aria-label={t('Configure performance')}
       width={950}
     >
+      <ModalHeader title={t('Configure Performance')} />
       <ModalBody className="configure-performance-modal--overflow">
         <ConfigurePerformance
           onResourceProfileChange={onProfileChange}
@@ -215,13 +212,13 @@ const ConfigurePerformanceModal: React.FC<StorageClusterActionModalProps> = ({
             osdAmount={osdAmount}
             key={validation}
             validation={validation}
-            className="pf-v5-u-mt-md"
+            className="pf-v6-u-mt-md"
             architecture={architecture}
           />
         )}
         {errorMessage && (
           <Alert
-            className="pf-v5-u-mt-md"
+            className="pf-v6-u-mt-md"
             isInline
             variant={AlertVariant.danger}
             title={t('An error occurred')}

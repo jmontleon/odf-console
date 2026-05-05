@@ -9,6 +9,7 @@ import {
   CardTitle,
   CardBody,
   DescriptionList,
+  DescriptionListGroup,
 } from '@patternfly/react-core';
 import { CLIENT_OPERATOR } from '../../../constants';
 
@@ -30,21 +31,27 @@ export const DetailsCard: React.FC = () => {
       </CardHeader>
       <CardBody>
         <DescriptionList>
-          <DetailItem key="service_name" title={t('Service name')}>
-            {serviceName}
-          </DetailItem>
-          <DetailItem key="mode" title={t('Mode')}>
-            {t('Client')}
-          </DetailItem>
-          <DetailItem
-            key="version"
-            title={t('Version')}
-            isLoading={!csvLoaded}
-            error={csvError?.message}
-            data-test-id="cluster-subscription"
-          >
-            {subscriptionVersion}
-          </DetailItem>
+          <DescriptionListGroup>
+            <DetailItem key="service_name" title={t('Service name')}>
+              {serviceName}
+            </DetailItem>
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DetailItem key="mode" title={t('Mode')}>
+              {t('Client')}
+            </DetailItem>
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DetailItem
+              key="version"
+              title={t('Version')}
+              isLoading={!csvLoaded}
+              error={csvError?.message}
+              data-test-id="cluster-subscription"
+            >
+              {subscriptionVersion}
+            </DetailItem>
+          </DescriptionListGroup>
         </DescriptionList>
       </CardBody>
     </Card>

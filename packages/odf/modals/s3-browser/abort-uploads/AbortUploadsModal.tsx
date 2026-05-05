@@ -6,6 +6,9 @@ import {
   Button,
   ButtonVariant,
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
 } from '@patternfly/react-core';
 import { uploadStore } from '../../../components/s3-browser/upload-objects/store';
@@ -30,36 +33,41 @@ export const AbortUploadsModal: React.FC<AbortUploadsModalProps> = observer(
           {t('Cancel upload')}
         </Button>
         <Modal
-          title={t('Cancel all ongoing uploads?')}
-          titleIconVariant="warning"
           isOpen={isModalOpen}
           variant={ModalVariant.medium}
-          actions={[
+          onClose={() => setModalOpen(false)}
+        >
+          <ModalHeader
+            title={t('Cancel all ongoing uploads?')}
+            titleIconVariant="warning"
+          />
+          <ModalBody>
+            <Trans t={t}>
+              Are you sure you want to cancel the ongoing uploads? Any files
+              currently being uploaded will be stopped, and partially uploaded
+              files will not be saved.
+            </Trans>
+          </ModalBody>
+          <ModalFooter>
             <ButtonBar inProgress={false} errorMessage={null}>
               <span>
                 <Button
                   variant={ButtonVariant.primary}
                   onClick={onAbort}
-                  className="pf-v5-u-mr-xs"
+                  className="pf-v6-u-mr-xs"
                 >
                   {t('Yes, cancel')}
                 </Button>
                 <Button
                   variant={ButtonVariant.secondary}
                   onClick={() => setModalOpen(false)}
-                  className="pf-v5-u-ml-xs"
+                  className="pf-v6-u-ml-xs"
                 >
                   {t('No, continue uploads')}
                 </Button>
               </span>
-            </ButtonBar>,
-          ]}
-        >
-          <Trans t={t}>
-            Are you sure you want to cancel the ongoing uploads? Any files
-            currently being uploaded will be stopped, and partially uploaded
-            files will not be saved.
-          </Trans>
+            </ButtonBar>
+          </ModalFooter>
         </Modal>
       </>
     );

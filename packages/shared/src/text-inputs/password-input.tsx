@@ -47,22 +47,26 @@ const PasswordInput: React.FC<PasswordInputProps> = ({
 
   return (
     <InputGroup>
-      <TextInput
-        id={id}
-        type={showPassword ? 'text' : 'password'}
-        value={value}
-        onChange={(_event, newValue) => onChange(newValue)}
-        isRequired={isRequired}
-        placeholder={placeholder}
-      />
-      <Tooltip content={showPassword ? t('Hide password') : t('Show password')}>
-        <Button
-          variant="control"
-          onClick={() => setShowPassword(!showPassword)}
-        >
-          {showPassword ? <EyeSlashIcon /> : <EyeIcon />}
-        </Button>
-      </Tooltip>
+      <InputGroupItem isFill>
+        <TextInput
+          id={id}
+          type={showPassword ? 'text' : 'password'}
+          value={value}
+          onChange={(_event, newValue) => onChange(newValue)}
+          isRequired={isRequired}
+          placeholder={placeholder}
+        />
+      </InputGroupItem>
+      <InputGroupItem>
+        <Tooltip content={showPassword ? t('Hide password') : t('Show password')}>
+          <Button
+            variant="control"
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? <EyeSlashIcon /> : <EyeIcon />}
+          </Button>
+        </Tooltip>
+      </InputGroupItem>
     </InputGroup>
   );
 };
@@ -218,7 +222,7 @@ const ValidatedPasswordInput: React.FC<ValidatedPasswordInputProps> = ({
                   {Object.keys(state.fieldRequirements).map((rule) => {
                     return (
                       <HelperTextItem
-                        isDynamic
+
                         variant={state.fieldRequirements[rule]}
                         component="li"
                         key={rule}

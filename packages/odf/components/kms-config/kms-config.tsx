@@ -1,14 +1,14 @@
 import * as React from 'react';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import {
+  Content,
+  ContentVariants,
   FormGroup,
   MenuToggle,
   MenuToggleElement,
   Select,
+  SelectList,
   SelectOption,
-  TextContent,
-  Text,
-  TextVariants,
 } from '@patternfly/react-core';
 import { ProviderStateMap } from '../../constants';
 import { ProviderNames } from '../../types';
@@ -99,7 +99,7 @@ export const KMSConfigure: React.FC<KMSConfigureProps> = ({
       onClick={onToggleClick}
       isDisabled={isLengthUnity(allowedKMSProviders)}
       isExpanded={isOpen}
-      className="pf-v5-c-form-control"
+      className="pf-v6-c-form-control"
     >
       {selectedProvider.name}
     </MenuToggle>
@@ -108,11 +108,9 @@ export const KMSConfigure: React.FC<KMSConfigureProps> = ({
   return (
     <div className="ocs-storage-class-encryption__form-dropdown--padding">
       {!isWizardFlow && (
-        <TextContent className="ocs-install-kms__heading">
-          <Text component={TextVariants.h3}>
-            {t('Connect to a Key Management Service')}
-          </Text>
-        </TextContent>
+        <Content component={ContentVariants.h3} className="ocs-install-kms__heading">
+          {t('Connect to a Key Management Service')}
+        </Content>
       )}
       <FormGroup
         fieldId="kms-provider"
@@ -128,11 +126,13 @@ export const KMSConfigure: React.FC<KMSConfigureProps> = ({
           aria-label={t('kms-provider-name')}
           selected={kmsProvider}
         >
-          {allowedKMSProviders.map((provider) => (
-            <SelectOption key={provider.value} value={provider.value}>
-              {provider.name}
-            </SelectOption>
-          ))}
+          <SelectList>
+            {allowedKMSProviders.map((provider) => (
+              <SelectOption key={provider.value} value={provider.value}>
+                {provider.name}
+              </SelectOption>
+            ))}
+          </SelectList>
         </Select>
       </FormGroup>
       <Component

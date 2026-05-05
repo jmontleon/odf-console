@@ -29,6 +29,7 @@ import {
   ActionsColumn,
   IAction,
   TableVariant,
+  Tbody,
   Td,
   Tr,
 } from '@patternfly/react-table';
@@ -49,7 +50,7 @@ const getRowActions = (
     title: (
       <>
         {t('Empty bucket')}
-        <p className="text-muted pf-v5-u-font-size-xs">
+        <p className="text-muted pf-v6-u-font-size-xs">
           {t('Erase the contents of your bucket')}
         </p>
       </>
@@ -145,7 +146,7 @@ const NoBucketMessage: React.FC = () => {
 
 const EmptyRowMessage: React.FC = () => {
   const { t } = useCustomTranslation();
-  return <Bullseye className="pf-v5-u-mt-xl">{t('No buckets found')}</Bullseye>;
+  return <Bullseye className="pf-v6-u-mt-xl">{t('No buckets found')}</Bullseye>;
 };
 
 const BucketsTableRow: React.FC<RowComponentType<BucketCrFormat>> = ({
@@ -179,43 +180,45 @@ const BucketsTableRow: React.FC<RowComponentType<BucketCrFormat>> = ({
   const providerType = s3Client.providerType as S3ProviderType;
 
   return (
-    <Tr key={rowIndex}>
-      <Td
-        dataLabel={columnNames[0]}
-        favorites={{
-          isFavorited: favorites.includes(name),
-          onFavorite: (_event, isFavoriting) =>
-            onSetFavorite(name, isFavoriting),
-          rowIndex,
-        }}
-      />
-      <Td dataLabel={columnNames[1]}>
-        <Link to={`${getBucketOverviewBaseRoute(name, providerType)}/objects`}>
-          {name}
-        </Link>
-      </Td>
-      <Td dataLabel={columnNames[2]}>
-        <Label color="gold">{getProviderLabel(providerType)}</Label>
-      </Td>
-      <Td dataLabel={columnNames[3]}>
-        {<Timestamp timestamp={creationTimestamp} ignoreRelativeTime />}
-      </Td>
-      <Td dataLabel={columnNames[4]}>
-        <UserIcon /> <span data-test="owner">{owner}</span>
-      </Td>
-      <Td dataLabel={columnNames[5]} isActionCell>
-        <ActionsColumn
-          items={getRowActions(
-            t,
-            launcher,
-            name,
-            s3Client,
-            triggerRefresh,
-            setEmptyBucketResponse
-          )}
+    <Tbody key={rowIndex}>
+      <Tr>
+        <Td
+          dataLabel={columnNames[0]}
+          favorites={{
+            isFavorited: favorites.includes(name),
+            onFavorite: (_event, isFavoriting) =>
+              onSetFavorite(name, isFavoriting),
+            rowIndex,
+          }}
         />
-      </Td>
-    </Tr>
+        <Td dataLabel={columnNames[1]}>
+          <Link to={`${getBucketOverviewBaseRoute(name, providerType)}/objects`}>
+            {name}
+          </Link>
+        </Td>
+        <Td dataLabel={columnNames[2]}>
+          <Label color="yellow">{getProviderLabel(providerType)}</Label>
+        </Td>
+        <Td dataLabel={columnNames[3]}>
+          {<Timestamp timestamp={creationTimestamp} ignoreRelativeTime />}
+        </Td>
+        <Td dataLabel={columnNames[4]}>
+          <UserIcon /> <span data-test="owner">{owner}</span>
+        </Td>
+        <Td dataLabel={columnNames[5]} isActionCell>
+          <ActionsColumn
+            items={getRowActions(
+              t,
+              launcher,
+              name,
+              s3Client,
+              triggerRefresh,
+              setEmptyBucketResponse
+            )}
+          />
+        </Td>
+      </Tr>
+    </Tbody>
   );
 };
 

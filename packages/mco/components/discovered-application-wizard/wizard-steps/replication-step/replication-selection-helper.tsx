@@ -22,36 +22,40 @@ import {
   FormSection,
   HelperText,
   HelperTextItem,
-  Text,
-  TextVariants,
+  Content,
+  ContentVariants,
+  SelectList,
   SelectOption,
 } from '@patternfly/react-core';
 
 // Get Policy Dropdown Options
-const getPolicyOptions = (policies: PolicyInfo[], t: TFunction) =>
-  policies.map((policy) => (
-    <SelectOption
-      key={policy.name}
-      value={policy.name}
-      description={
-        policy.schedulingInterval !== '0m'
-          ? t(
-              'Replication type: {{type}}, Interval: {{interval}}, Clusters: {{clusters}}',
-              {
-                type: REPLICATION_DISPLAY_TEXT(t).async,
-                interval: policy.schedulingInterval,
+const getPolicyOptions = (policies: PolicyInfo[], t: TFunction) => (
+  <SelectList>
+    {policies.map((policy) => (
+      <SelectOption
+        key={policy.name}
+        value={policy.name}
+        description={
+          policy.schedulingInterval !== '0m'
+            ? t(
+                'Replication type: {{type}}, Interval: {{interval}}, Clusters: {{clusters}}',
+                {
+                  type: REPLICATION_DISPLAY_TEXT(t).async,
+                  interval: policy.schedulingInterval,
+                  clusters: policy.drClusters.join(', '),
+                }
+              )
+            : t('Replication type: {{type}}, Clusters: {{clusters}}', {
+                type: REPLICATION_DISPLAY_TEXT(t).sync,
                 clusters: policy.drClusters.join(', '),
-              }
-            )
-          : t('Replication type: {{type}}, Clusters: {{clusters}}', {
-              type: REPLICATION_DISPLAY_TEXT(t).sync,
-              clusters: policy.drClusters.join(', '),
-            })
-      }
-    >
-      {policy.name}
-    </SelectOption>
-  ));
+              })
+        }
+      >
+        {policy.name}
+      </SelectOption>
+    ))}
+  </SelectList>
+);
 
 // Policy Selection Component
 const PolicySelection: React.FC<PolicySelectionProps> = ({
@@ -77,10 +81,10 @@ const PolicySelection: React.FC<PolicySelectionProps> = ({
 
   return (
     <FormGroup
-      className="pf-v5-u-w-50"
+      className="pf-v6-u-w-50"
       fieldId="dr-policy-selection"
       label={t('Disaster recovery policy')}
-      labelIcon={
+      labelHelp={
         <FieldLevelHelp>
           {t('The policy sync interval is only applicable to volumes.')}
         </FieldLevelHelp>
@@ -132,11 +136,11 @@ export const ReplicationSelectionHelper: React.FC<
   return (
     <Form maxWidth="58rem">
       <FormSection title={t('Volume and Kubernetes object replication')}>
-        <Text component={TextVariants.small}>
+        <Content component={ContentVariants.small}>
           {t(
             'Define where to sync or replicate your application volumes and Kubernetes object using a disaster recovery policy.'
           )}
-        </Text>
+        </Content>
         <PolicySelection
           policy={policy}
           eligiblePolicies={eligiblePolicies}

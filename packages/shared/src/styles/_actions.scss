@@ -37,8 +37,8 @@
   }
 
   &--detail {
-    border-bottom: var(--pf-v5-global--BorderWidth--sm) solid
-      var(--pf-v5-global--BorderColor--100);
+    border-bottom: var(--pf-t--global--BorderWidth--sm) solid
+      var(--pf-t--global--border--color--default);
     flex-shrink: 0; // do not allow to shrink
   }
   // Positioned after --detail to take precedence, since they will be a siblings

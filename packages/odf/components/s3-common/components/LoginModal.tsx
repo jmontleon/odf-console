@@ -6,6 +6,9 @@ import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { k8sGet } from '@openshift-console/dynamic-plugin-sdk';
 import {
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
   Button,
   ButtonVariant,
@@ -81,57 +84,61 @@ const LoginModal: React.FC<CommonModalProps<LoginFormProps>> = ({
 
   return (
     <Modal
-      title={t('Sign in to another account')}
-      titleIconVariant={UserIcon}
       isOpen={isOpen}
       onClose={closeModal}
-      description={t('Log in to another account to access linked buckets.')}
       variant={ModalVariant.medium}
-      actions={[
+    >
+      <ModalHeader
+        title={t('Sign in to another account')}
+        titleIconVariant={UserIcon}
+        description={t('Log in to another account to access linked buckets.')}
+      />
+      <ModalBody>
+        <Alert
+          variant={AlertVariant.warning}
+          title={t('You will be signed out of your current account.')}
+        >
+          {t('To return, sign in again with your account credentials.')}
+        </Alert>
+        {error && (
+          <Alert
+            variant={AlertVariant.danger}
+            title={error}
+            isInline
+            className="pf-v6-u-my-md"
+          />
+        )}
+        <Label color="yellow" className="pf-v6-u-my-lg">
+          {getProviderLabel(providerType)}
+        </Label>
+        <LoginBody
+          secretRef={secretRef}
+          setSecretRef={setSecretRef}
+          storageType={storageType}
+          setStorageType={setStorageType}
+        />
+      </ModalBody>
+      <ModalFooter>
         <ButtonBar inProgress={isLoading} errorMessage={null}>
           <span>
             <Button
               variant={ButtonVariant.primary}
               onClick={storeCredentials}
               isDisabled={!secretRef.name || !secretRef.namespace || isLoading}
-              className="pf-v5-u-mr-xs"
+              className="pf-v6-u-mr-xs"
             >
               {t('Sign in')}
             </Button>
             <Button
               variant={ButtonVariant.link}
               onClick={closeModal}
-              className="pf-v5-u-ml-xs"
+              className="pf-v6-u-ml-xs"
             >
               {t('Cancel')}
             </Button>
           </span>
-        </ButtonBar>,
-      ]}
-    >
-      <Alert
-        variant={AlertVariant.warning}
-        title={t('You will be signed out of your current account.')}
-      >
-        {t('To return, sign in again with your account credentials.')}
-      </Alert>
-      {error && (
-        <Alert
-          variant={AlertVariant.danger}
-          title={error}
-          isInline
-          className="pf-v5-u-my-md"
-        />
-      )}
-      <Label color="gold" className="pf-v5-u-my-lg">
-        {getProviderLabel(providerType)}
-      </Label>
-      <LoginBody
-        secretRef={secretRef}
-        setSecretRef={setSecretRef}
-        storageType={storageType}
-        setStorageType={setStorageType}
-      />
+        </ButtonBar>
+      </ModalFooter>
     </Modal>
   );
 };

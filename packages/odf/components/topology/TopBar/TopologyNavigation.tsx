@@ -11,6 +11,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
 } from '@patternfly/react-core';
 import { AngleRightIcon } from '@patternfly/react-icons';
 import { useVisualizationController } from '@patternfly/react-topology';
@@ -37,8 +38,8 @@ const TopologyNavigationBar: React.FC<TopologyNavigationBarProps> = ({
   const controller = useVisualizationController();
 
   const onSelect = React.useCallback(
-    (event) => {
-      const id = event.currentTarget.id;
+    (_event, value: SelectOptionProps['value']) => {
+      const id = value as string;
       setSelected(id);
       updateCurrentNode(id);
       controller.fireEvent(STEP_INTO_EVENT, { label: id });
@@ -52,7 +53,7 @@ const TopologyNavigationBar: React.FC<TopologyNavigationBarProps> = ({
         const uid = getUID(node);
         const name = getName(node);
         return (
-          <SelectOption isSelected={selected === name} key={uid} id={name}>
+          <SelectOption isSelected={selected === name} key={uid} id={name} value={name}>
             <ResourceIcon
               groupVersionKind={{
                 group: NodeModel.apiGroup,

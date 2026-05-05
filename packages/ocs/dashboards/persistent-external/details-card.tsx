@@ -29,6 +29,7 @@ import {
   CardHeader,
   CardTitle,
   DescriptionList,
+  DescriptionListGroup,
 } from '@patternfly/react-core';
 import EncryptionPopover from '../common/details-card/encryption-popover';
 
@@ -94,45 +95,57 @@ export const DetailsCard: React.FC = () => {
       </CardHeader>
       <CardBody>
         <DescriptionList>
-          <DetailItem title={t('Service name')}>{serviceName}</DetailItem>
-          <DetailItem
-            title={t('Cluster name')}
-            error={resourcesObj['ocs'].loadError}
-            isLoading={!resourcesObj['ocs'].loaded}
-            data-test-id="cluster-name"
-          >
-            {ocsName}
-          </DetailItem>
-          <DetailItem
-            title={t('Provider')}
-            isLoading={
-              !resourcesObj['secret'].loaded &&
-              !resourcesObj['secret'].loadError
-            }
-          >
-            {cephLink ? (
-              <ExternalLink href={cephLink} text={CEPH_BRAND_NAME} />
-            ) : (
-              CEPH_BRAND_NAME
-            )}
-          </DetailItem>
-          <DetailItem title={t('Mode')}>External</DetailItem>
-          <DetailItem
-            title={t('Version')}
-            isLoading={!csvLoaded}
-            error={csvError}
-            data-test-id="cluster-subscription"
-          >
-            {subscriptionVersion}
-          </DetailItem>
-          <DetailItem
-            key="encryption"
-            title={t('Encryption')}
-            isLoading={!resourcesObj['ocs'].loaded}
-            error={resourcesObj['ocs'].loadError}
-          >
-            <EncryptionPopover cluster={ocsCluster} isObjectDashboard={false} />
-          </DetailItem>
+          <DescriptionListGroup>
+            <DetailItem title={t('Service name')}>{serviceName}</DetailItem>
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DetailItem
+              title={t('Cluster name')}
+              error={resourcesObj['ocs'].loadError}
+              isLoading={!resourcesObj['ocs'].loaded}
+              data-test-id="cluster-name"
+            >
+              {ocsName}
+            </DetailItem>
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DetailItem
+              title={t('Provider')}
+              isLoading={
+                !resourcesObj['secret'].loaded &&
+                !resourcesObj['secret'].loadError
+              }
+            >
+              {cephLink ? (
+                <ExternalLink href={cephLink} text={CEPH_BRAND_NAME} />
+              ) : (
+                CEPH_BRAND_NAME
+              )}
+            </DetailItem>
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DetailItem title={t('Mode')}>External</DetailItem>
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DetailItem
+              title={t('Version')}
+              isLoading={!csvLoaded}
+              error={csvError}
+              data-test-id="cluster-subscription"
+            >
+              {subscriptionVersion}
+            </DetailItem>
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DetailItem
+              key="encryption"
+              title={t('Encryption')}
+              isLoading={!resourcesObj['ocs'].loaded}
+              error={resourcesObj['ocs'].loadError}
+            >
+              <EncryptionPopover cluster={ocsCluster} isObjectDashboard={false} />
+            </DetailItem>
+          </DescriptionListGroup>
         </DescriptionList>
       </CardBody>
     </Card>

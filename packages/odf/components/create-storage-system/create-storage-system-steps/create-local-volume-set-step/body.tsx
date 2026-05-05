@@ -35,13 +35,14 @@ import {
   Radio,
   ExpandableSection,
   TextInputTypes,
-  Text,
-  TextVariants,
+  Content,
+  ContentVariants,
   Tooltip,
   FormHelperText,
   HelperText,
   HelperTextItem,
   SelectOption,
+  SelectList,
 } from '@patternfly/react-core';
 import { getValidatedDeviceTypes } from '../../../../utils';
 import { LocalVolumeSet, WizardDispatch, WizardState } from '../../reducer';
@@ -49,47 +50,55 @@ import { SelectNodesTable } from '../../select-nodes-table/select-nodes-table';
 import '../../../../style.scss';
 import './body.scss';
 
-const diskModeDropdownOptions: JSX.Element[] = _.map(
-  diskModeDropdownItems,
-  (v, _unused) => (
-    <SelectOption key={v} value={v}>
-      {v}
-    </SelectOption>
-  )
+const diskModeDropdownOptions: JSX.Element = (
+  <SelectList>
+    {_.map(diskModeDropdownItems, (v, _unused) => (
+      <SelectOption key={v} value={v}>
+        {v}
+      </SelectOption>
+    ))}
+  </SelectList>
 );
 
-const diskSizeUnitDropdownOptions: JSX.Element[] = _.map(
-  diskSizeUnitOptions,
-  (v, _unused) => (
-    <SelectOption key={v} value={v}>
-      {v}
-    </SelectOption>
-  )
+const diskSizeUnitDropdownOptions: JSX.Element = (
+  <SelectList>
+    {_.map(diskSizeUnitOptions, (v, _unused) => (
+      <SelectOption key={v} value={v}>
+        {v}
+      </SelectOption>
+    ))}
+  </SelectList>
 );
 
-const deviceTypeDropdownOptions: (t: TFunction) => JSX.Element[] = (t) =>
-  _.map(deviceTypeDropdownItems, (v) => (
-    <SelectOption
-      key={v}
-      value={v}
-      {...(v === deviceTypeDropdownItems.MPATH
-        ? {
-            description: t(
-              'This selection is exclusive and cannot be used with other device types.'
-            ),
-          }
-        : {})}
-    >
-      {v}
-    </SelectOption>
-  ));
+const deviceTypeDropdownOptions: (t: TFunction) => JSX.Element = (t) => (
+  <SelectList>
+    {_.map(deviceTypeDropdownItems, (v) => (
+      <SelectOption
+        key={v}
+        value={v}
+        {...(v === deviceTypeDropdownItems.MPATH
+          ? {
+              description: t(
+                'This selection is exclusive and cannot be used with other device types.'
+              ),
+            }
+          : {})}
+      >
+        {v}
+      </SelectOption>
+    ))}
+  </SelectList>
+);
 
-const diskTypeDropdownOptions: (t: TFunction) => JSX.Element[] = (t) =>
-  _.map(diskTypeDropdownItems(t), (v, _unused) => (
-    <SelectOption key={v} value={v}>
-      {v}
-    </SelectOption>
-  ));
+const diskTypeDropdownOptions: (t: TFunction) => JSX.Element = (t) => (
+  <SelectList>
+    {_.map(diskTypeDropdownItems(t), (v, _unused) => (
+      <SelectOption key={v} value={v}>
+        {v}
+      </SelectOption>
+    ))}
+  </SelectList>
+);
 
 export enum FilterDiskBy {
   ALL_NODES = 'all-nodes',
@@ -344,12 +353,12 @@ export const LocalVolumeSetBody: React.FC<LocalVolumeSetBodyProps> = ({
           'data-test': 'create-lvs-storage-class-name',
         }}
       />
-      <Text
-        component={TextVariants.h3}
+      <Content
+        component={ContentVariants.h3}
         className="odf-create-lvs__filter-volumes-text--margin"
       >
         {t('Filter disks by')}
-      </Text>
+      </Content>
       <Radio
         label={<AllNodesLabel count={allNodes?.length} />}
         description={t(
@@ -392,7 +401,7 @@ export const LocalVolumeSetBody: React.FC<LocalVolumeSetBodyProps> = ({
           isDisabled
         />
         <Alert
-          className="pf-v5-u-mt-md"
+          className="pf-v6-u-mt-md"
           variant={diskTypeValidationError.variant || AlertVariant.danger}
           title={diskTypeValidationError.title}
           isInline

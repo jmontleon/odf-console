@@ -6,13 +6,13 @@ import { useModal } from '@openshift-console/dynamic-plugin-sdk';
 import {
   Flex,
   FlexItem,
-  TextVariants,
+  ContentVariants,
   Button,
   ButtonVariant,
   Form,
   FormGroup,
   TextInput,
-  Text,
+  Content,
   Checkbox,
   Split,
   SplitItem,
@@ -176,7 +176,7 @@ export const ReplicationPolicyForm: React.FC<ReplicationFormProps> = ({
           alignItems={{ default: 'alignItemsCenter' }}
         >
           <FlexItem>
-            <Text component={TextVariants.h3}>{t('Replication rules ')}</Text>
+            <Content component={ContentVariants.h3}>{t('Replication rules ')}</Content>
           </FlexItem>
           <FlexItem>
             <Button

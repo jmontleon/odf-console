@@ -4,10 +4,8 @@ import {
   Button,
   EmptyState,
   EmptyStateVariant,
-  EmptyStateIcon,
   EmptyStateBody,
   Tooltip,
-  EmptyStateHeader,
   EmptyStateFooter,
 } from '@patternfly/react-core';
 import { CubesIcon } from '@patternfly/react-icons';
@@ -33,12 +31,12 @@ const EmptyPage: React.FC<EmptyPageProps> = (props) => {
       aria-label={t('Loading empty page')}
     />
   ) : (
-    <EmptyState variant={EmptyStateVariant.lg}>
-      <EmptyStateHeader
-        titleText={<>{title}</>}
-        icon={<EmptyStateIcon icon={EmptyIcon} />}
-        headingLevel="h4"
-      />
+    <EmptyState
+      variant={EmptyStateVariant.lg}
+      icon={EmptyIcon}
+      titleText={<>{title}</>}
+      headingLevel="h4"
+    >
       <EmptyStateBody>{children}</EmptyStateBody>
       <EmptyStateFooter>
         <Tooltip

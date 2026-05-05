@@ -28,10 +28,12 @@ import {
   ButtonVariant,
   Grid,
   GridItem,
+  Content,
   Modal,
+  ModalBody,
+  ModalHeader,
   ModalVariant,
   PopoverPosition,
-  Text,
   Tooltip,
 } from '@patternfly/react-core';
 import { OutlinedQuestionCircleIcon } from '@patternfly/react-icons';
@@ -91,7 +93,7 @@ export const EnrollApplicationButton: React.FC<{
           !isNoDataMessage,
       })}
     >
-      <div className="pf-v5-u-ml-md pf-v5-u-mt-md">
+      <div className="pf-v6-u-ml-md pf-v6-u-mt-md">
         <ActionDropdown
           id="enroll-application-types"
           aria-label={t('Enroll application')}
@@ -118,7 +120,7 @@ export const EnrollApplicationButton: React.FC<{
               'pf-v5-u-mt-md': isNoDataMessage,
             })}
           >
-            <OutlinedQuestionCircleIcon className="pf-v5-u-mr-sm" />
+            <OutlinedQuestionCircleIcon className="pf-v6-u-mr-sm" />
             {t('Application types and their enrollment processes')}
           </div>
         }
@@ -126,18 +128,18 @@ export const EnrollApplicationButton: React.FC<{
         popoverPosition={PopoverPosition.bottom}
       >
         <Trans t={t}>
-          <p className="co-break-word pf-v5-u-font-weight-bold">
+          <p className="co-break-word pf-v6-u-font-weight-bold">
             ACM discovered applications:
           </p>
-          <p className="co-break-word pf-v5-u-mb-sm">
+          <p className="co-break-word pf-v6-u-mb-sm">
             Based on modular and microservices architecture, uses operators for
             dynamically created kubernetes objects. Eg:{' '}
-            <span className="pf-v5-u-font-weight-bold">
+            <span className="pf-v6-u-font-weight-bold">
               CloudPak, Custom-created applications
             </span>
           </p>
-          <p className="co-break-word pf-v5-u-mb-md">
-            <span className="pf-v5-u-font-weight-bold">
+          <p className="co-break-word pf-v6-u-mb-md">
+            <span className="pf-v6-u-font-weight-bold">
               Enrollment process:
             </span>{' '}
             Discovered applications are enrolled under disaster recovery through
@@ -146,19 +148,19 @@ export const EnrollApplicationButton: React.FC<{
             or resource label.
           </p>
 
-          <p className="co-break-word pf-v5-u-font-weight-bold">
+          <p className="co-break-word pf-v6-u-font-weight-bold">
             ACM managed applications:
           </p>
-          <p className="co-break-word pf-v5-u-mb-sm">
+          <p className="co-break-word pf-v6-u-mb-sm">
             Based on subscribing to one or more Kubernetes resource repositories
             (channel resource) that contains resources that are deployed on
             managed clusters. Eg:{' '}
-            <span className="pf-v5-u-font-weight-bold">
+            <span className="pf-v6-u-font-weight-bold">
               ApplicationSet, Subscriptions
             </span>
           </p>
           <p className="co-break-word">
-            <span className="pf-v5-u-font-weight-bold">
+            <span className="pf-v6-u-font-weight-bold">
               Enrollment process:
             </span>{' '}
             Individually protect managed application with flexibility for
@@ -174,7 +176,7 @@ export const EnrollApplicationButton: React.FC<{
 export const EmptyRowMessage: React.FC = () => {
   const { t } = useCustomTranslation();
   return (
-    <Bullseye className="pf-v5-u-mt-xl">
+    <Bullseye className="pf-v6-u-mt-xl">
       {t('No protected applications found')}
     </Bullseye>
   );
@@ -236,7 +238,7 @@ export const AlertMessages: React.FC = () => {
           variant={message.variant}
           title={message.title}
           key={message.key}
-          className="pf-v5-u-mt-xs pf-v5-u-mb-xs"
+          className="pf-v6-u-mt-xs pf-v6-u-mb-xs"
           {...(message?.isInline ? { isInline: message.isInline } : {})}
           {...(message?.actionClose
             ? { actionClose: message.actionClose }
@@ -333,13 +335,13 @@ export const NamespacesDetails: React.FC<ExpandableComponentProps> = ({
   };
 
   if (!view) {
-    return <DataUnavailableError className="pf-v5-u-pt-xl pf-v5-u-pb-xl" />;
+    return <DataUnavailableError className="pf-v6-u-pt-xl pf-v6-u-pb-xl" />;
   }
 
   const hasData = applicationType && namespaces.length > 0;
 
   if (!hasData) {
-    return <DataUnavailableError className="pf-v5-u-pt-xl pf-v5-u-pb-xl" />;
+    return <DataUnavailableError className="pf-v6-u-pt-xl pf-v6-u-pb-xl" />;
   }
 
   const applicationName = getName(view);
@@ -355,33 +357,33 @@ export const NamespacesDetails: React.FC<ExpandableComponentProps> = ({
   return (
     <>
       <Grid hasGutter>
-        <GridItem span={3} className="pf-v5-u-text-align-center">
-          <Text component="h6" className="pf-v5-u-font-weight-bold">
+        <GridItem span={3} className="pf-v6-u-text-align-center">
+          <Content component="h6" className="pf-v6-u-font-weight-bold">
             {t('Application type')}
-          </Text>
+          </Content>
         </GridItem>
-        <GridItem span={6} className="pf-v5-u-text-align-center">
-          <Text component="h6" className="pf-v5-u-font-weight-bold">
+        <GridItem span={6} className="pf-v6-u-text-align-center">
+          <Content component="h6" className="pf-v6-u-font-weight-bold">
             {isDiscovered
               ? t('Protected namespaces')
               : t('Destination namespace')}
-          </Text>
+          </Content>
         </GridItem>
-        <GridItem span={3} className="pf-v5-u-text-align-center">
-          <Text component="h6" className="pf-v5-u-font-weight-bold">
+        <GridItem span={3} className="pf-v6-u-text-align-center">
+          <Content component="h6" className="pf-v6-u-font-weight-bold">
             {t('Volume Consistency groups')}
-          </Text>
+          </Content>
         </GridItem>
 
-        <GridItem span={3} className="pf-v5-u-text-align-center">
-          <Text>{applicationType}</Text>
+        <GridItem span={3} className="pf-v6-u-text-align-center">
+          <Content>{applicationType}</Content>
         </GridItem>
         <GridItem
           span={6}
-          className="pf-v5-u-text-align-center pf-v5-u-mx-auto"
+          className="pf-v6-u-text-align-center pf-v6-u-mx-auto"
         >
           {namespaces.map((namespace: string) => (
-            <div key={namespace} className="pf-v5-u-mb-sm">
+            <div key={namespace} className="pf-v6-u-mb-sm">
               <ResourceNameWIcon
                 resourceModel={NamespaceModel}
                 resourceName={namespace}
@@ -389,9 +391,9 @@ export const NamespacesDetails: React.FC<ExpandableComponentProps> = ({
             </div>
           ))}
         </GridItem>
-        <GridItem span={3} className="pf-v5-u-text-align-center">
+        <GridItem span={3} className="pf-v6-u-text-align-center">
           {namespaces.map((namespace: string) => (
-            <div key={namespace} className="pf-v5-u-mb-sm">
+            <div key={namespace} className="pf-v6-u-mb-sm">
               {consistencyGroupsCount?.[namespace] ? (
                 <Button
                   variant={ButtonVariant.link}
@@ -404,7 +406,7 @@ export const NamespacesDetails: React.FC<ExpandableComponentProps> = ({
                   {consistencyGroupsCount[namespace]}
                 </Button>
               ) : (
-                <Text className="pf-v5-u-color-200">-</Text>
+                <Content>-</Content>
               )}
             </div>
           ))}
@@ -449,17 +451,21 @@ const ConsistencyGroupsModal: React.FC<ConsistencyGroupsModalProps> = ({
   return (
     <Modal
       variant={ModalVariant.medium}
-      title={t('Volume consistency groups')}
-      description={description}
       isOpen={isOpen}
       onClose={onClose}
       aria-label={t('Volume consistency groups modal')}
     >
-      <ConsistencyGroupsContent
-        consistencyGroups={consistencyGroups}
-        loaded={loaded}
-        loadError={loadError}
+      <ModalHeader
+        title={t('Volume consistency groups')}
+        description={description}
       />
+      <ModalBody>
+        <ConsistencyGroupsContent
+          consistencyGroups={consistencyGroups}
+          loaded={loaded}
+          loadError={loadError}
+        />
+      </ModalBody>
     </Modal>
   );
 };

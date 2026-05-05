@@ -30,6 +30,7 @@ import {
   CardHeader,
   CardTitle,
   DescriptionList,
+  DescriptionListGroup,
 } from '@patternfly/react-core';
 import { PROVIDER_MODE } from '../../../odf/features';
 import EncryptionPopover from '../common/details-card/encryption-popover';
@@ -80,53 +81,65 @@ const DetailsCard: React.FC = () => {
       </CardHeader>
       <CardBody>
         <DescriptionList>
-          <DetailItem key="service_name" title={t('Service name')}>
-            {isNsSafe && csvLoaded && !csvError ? (
-              <Link data-test="ocs-link" to={servicePath}>
-                {serviceName}
-              </Link>
-            ) : (
-              serviceName
-            )}
-          </DetailItem>
-          <DetailItem
-            key="cluster_name"
-            title={t('Cluster name')}
-            error={ocsError as any}
-            isLoading={!ocsLoaded}
-          >
-            {ocsName}
-          </DetailItem>
-          <DetailItem
-            key="provider"
-            title={t('Provider')}
-            error={infrastructureError}
-            isLoading={!infrastructureLoaded}
-          >
-            {infrastructurePlatform}
-          </DetailItem>
-          <DetailItem title={t('Mode')}>
-            {isProviderMode ? t('Provider') : t('Internal')}
-          </DetailItem>
-          <DetailItem
-            key="version"
-            title={t('Version')}
-            isLoading={!csvLoaded}
-            error={csvError}
-          >
-            {serviceVersion}
-          </DetailItem>
-          <DetailItem
-            key="encryption"
-            title={t('Encryption')}
-            isLoading={!ocsLoaded}
-            error={ocsError}
-          >
-            <EncryptionPopover
-              cluster={storageCluster}
-              isObjectDashboard={false}
-            />
-          </DetailItem>
+          <DescriptionListGroup>
+            <DetailItem key="service_name" title={t('Service name')}>
+              {isNsSafe && csvLoaded && !csvError ? (
+                <Link data-test="ocs-link" to={servicePath}>
+                  {serviceName}
+                </Link>
+              ) : (
+                serviceName
+              )}
+            </DetailItem>
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DetailItem
+              key="cluster_name"
+              title={t('Cluster name')}
+              error={ocsError as any}
+              isLoading={!ocsLoaded}
+            >
+              {ocsName}
+            </DetailItem>
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DetailItem
+              key="provider"
+              title={t('Provider')}
+              error={infrastructureError}
+              isLoading={!infrastructureLoaded}
+            >
+              {infrastructurePlatform}
+            </DetailItem>
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DetailItem title={t('Mode')}>
+              {isProviderMode ? t('Provider') : t('Internal')}
+            </DetailItem>
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DetailItem
+              key="version"
+              title={t('Version')}
+              isLoading={!csvLoaded}
+              error={csvError}
+            >
+              {serviceVersion}
+            </DetailItem>
+          </DescriptionListGroup>
+          <DescriptionListGroup>
+            <DetailItem
+              key="encryption"
+              title={t('Encryption')}
+              isLoading={!ocsLoaded}
+              error={ocsError}
+            >
+              <EncryptionPopover
+                cluster={storageCluster}
+                isObjectDashboard={false}
+              />
+            </DetailItem>
+          </DescriptionListGroup>
         </DescriptionList>
       </CardBody>
     </Card>

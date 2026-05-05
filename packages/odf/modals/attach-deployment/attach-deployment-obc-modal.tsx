@@ -76,17 +76,13 @@ const AttachDeploymentToOBCModal: React.FC<AttachDeploymentToOBCModalProps> = (
       });
   };
 
-  const Header = <ModalHeader>{t('Attach OBC to a Deployment')}</ModalHeader>;
-
   return (
     <Modal
-      header={Header}
       isOpen={isOpen}
       onClose={closeModal}
-      showClose={false}
-      hasNoBodyWrapper
       variant={ModalVariant.small}
     >
+      <ModalHeader>{t('Attach OBC to a Deployment')}</ModalHeader>
       <ModalBody>
         <div>
           <label

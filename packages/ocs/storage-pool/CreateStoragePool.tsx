@@ -29,10 +29,12 @@ import {
 import { useParams, useNavigate } from 'react-router-dom-v5-compat';
 import {
   Button,
+  Content,
+  ContentVariants,
   Modal,
-  TextContent,
-  Text,
-  TextVariants,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
 } from '@patternfly/react-core';
 import {
   ADDITIONAL_FS_POOLS_CLUSTER_CR_PATH,
@@ -332,22 +334,23 @@ const CreateStoragePoolForm: React.FC<CreateStoragePoolFormProps> = ({
   if (isExternalStorageSystem) {
     return (
       <Modal
-        title={t('Create storage pool')}
-        titleIconVariant="warning"
         isOpen
         onClose={onClose}
         variant="small"
-        actions={[
+      >
+        <ModalHeader title={t('Create storage pool')} titleIconVariant="warning" />
+        <ModalBody>
+          <strong>
+            {t(
+              "Pool creation is not supported for Data Foundation's external RHCS storage system."
+            )}
+          </strong>
+        </ModalBody>
+        <ModalFooter>
           <Button key="confirm" variant="primary" onClick={onClose}>
             {t('Close')}
-          </Button>,
-        ]}
-      >
-        <strong>
-          {t(
-            "Pool creation is not supported for Data Foundation's external RHCS storage system."
-          )}
-        </strong>
+          </Button>
+        </ModalFooter>
       </Modal>
     );
   }
@@ -355,9 +358,9 @@ const CreateStoragePoolForm: React.FC<CreateStoragePoolFormProps> = ({
   return (
     <>
       <div className="odf-create-operand__header">
-        <TextContent className="odf-create-operand__header-text">
-          <Text component={TextVariants.h1}>{t('Create storage pool')}</Text>
-        </TextContent>
+        <Content component="div" className="odf-create-operand__header-text">
+          <Content component={ContentVariants.h1}>{t('Create storage pool')}</Content>
+        </Content>
         <StoragePoolDefinitionText />
       </div>
       <div className="create-storage-pool__form">

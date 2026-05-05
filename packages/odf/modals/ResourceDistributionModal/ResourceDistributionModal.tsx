@@ -22,15 +22,18 @@ import {
 import * as _ from 'lodash-es';
 import {
   Modal,
+  ModalBody,
+  ModalHeader,
   Flex,
   FlexItem,
   Button,
   Tabs,
   Tab,
   TabTitleText,
+  TabProps,
   Label,
 } from '@patternfly/react-core';
-import { Tr, Td } from '@patternfly/react-table';
+import { Tbody, Tr, Td } from '@patternfly/react-table';
 import {
   ResourceDistributionTable,
   RowGeneratorProps,
@@ -66,18 +69,20 @@ export const StorageClassRowGenerator: React.FC<
   RowGeneratorProps<StorageClassResourceKind>
 > = ({ resource: storageClass, onSelect, isSelected, rowIndex }) => {
   return (
-    <Tr key={getUID(storageClass)}>
-      <Td
-        select={{
-          rowIndex,
-          onSelect: (_event, isSelecting) => onSelect(isSelecting),
-          isSelected,
-        }}
-      />
-      <Td>{getName(storageClass)}</Td>
-      <Td>{getProvisioner(storageClass)}</Td>
-      <Td>{storageClass?.reclaimPolicy}</Td>
-    </Tr>
+    <Tbody key={getUID(storageClass)}>
+      <Tr>
+        <Td
+          select={{
+            rowIndex,
+            onSelect: (_event, isSelecting) => onSelect(isSelecting),
+            isSelected,
+          }}
+        />
+        <Td>{getName(storageClass)}</Td>
+        <Td>{getProvisioner(storageClass)}</Td>
+        <Td>{storageClass?.reclaimPolicy}</Td>
+      </Tr>
+    </Tbody>
   );
 };
 
@@ -88,18 +93,20 @@ const VolumeSnapshotClassRowGenerator: React.FC<RowGeneratorProps<any>> = ({
   rowIndex,
 }) => {
   return (
-    <Tr key={getUID(vsc)}>
-      <Td
-        select={{
-          rowIndex,
-          onSelect: (_event, isSelecting) => onSelect(isSelecting),
-          isSelected,
-        }}
-      />
-      <Td>{getName(vsc)}</Td>
-      <Td>{vsc?.driver}</Td>
-      <Td>{vsc?.deletionPolicy}</Td>
-    </Tr>
+    <Tbody key={getUID(vsc)}>
+      <Tr>
+        <Td
+          select={{
+            rowIndex,
+            onSelect: (_event, isSelecting) => onSelect(isSelecting),
+            isSelected,
+          }}
+        />
+        <Td>{getName(vsc)}</Td>
+        <Td>{vsc?.driver}</Td>
+        <Td>{vsc?.deletionPolicy}</Td>
+      </Tr>
+    </Tbody>
   );
 };
 
@@ -114,7 +121,7 @@ export const DistributeResourceModal: React.FC<
     });
   const [inProgress, setProgress] = React.useState(false);
   const [error, setError] = React.useState('');
-  const [activeTabKey, setActiveTabKey] = React.useState<string | number>(0);
+  const [activeTabKey, setActiveTabKey] = React.useState<TabProps['eventKey']>(0);
 
   const data = useK8sWatchResources<Resources>(resources);
   const filteredStorageClasses = data.storageClasses.data.filter((res) =>
@@ -127,7 +134,7 @@ export const DistributeResourceModal: React.FC<
   const isStorageClassDataLoaded = data?.storageClasses?.loaded;
   const isVolumeSnapshotClassDataLoaded = data?.volumeSnapshotClasses?.loaded;
 
-  const handleTabClick = (_event, tabIndex: string | number) => {
+  const handleTabClick = (_event, tabIndex: TabProps['eventKey']) => {
     setActiveTabKey(tabIndex);
   };
 
@@ -213,12 +220,13 @@ export const DistributeResourceModal: React.FC<
   };
   return (
     <Modal
-      title={t('Manage distribution of resources')}
       isOpen
       onClose={closeModal}
       open={isOpen}
       variant="medium"
     >
+      <ModalHeader title={t('Manage distribution of resources')} />
+      <ModalBody>
       <Tabs activeKey={activeTabKey} onSelect={handleTabClick}>
         <Tab
           eventKey={0}
@@ -259,6 +267,7 @@ export const DistributeResourceModal: React.FC<
           />
         </Tab>
       </Tabs>
+      </ModalBody>
       <ModalFooter inProgress={inProgress} errorMessage={error}>
         <Flex direction={{ default: 'row' }}>
           <FlexItem>

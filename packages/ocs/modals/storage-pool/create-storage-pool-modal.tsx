@@ -25,7 +25,7 @@ import {
   useK8sWatchResource,
 } from '@openshift-console/dynamic-plugin-sdk';
 import { ModalComponent } from '@openshift-console/dynamic-plugin-sdk/lib/app/modal-support/ModalProvider';
-import { Modal, ModalVariant } from '@patternfly/react-core';
+import { Modal, ModalHeader, ModalVariant } from '@patternfly/react-core';
 import { PoolState, PoolProgress, PoolType } from '../../constants';
 import { StoragePoolStatus, StoragePoolBody } from '../../storage-pool/body';
 import {
@@ -206,13 +206,11 @@ export const CreateStoragePoolModal = withHandlePromise(
           onClose={props.closeModal}
           className="modal-content storage-pool__modal"
           variant={ModalVariant.medium}
-          header={
-            <>
-              <ModalTitle>{MODAL_TITLE}</ModalTitle>
-              <StoragePoolDefinitionText className="pf-v5-u-ml-xl" />
-            </>
-          }
         >
+          <ModalHeader>
+            <ModalTitle>{MODAL_TITLE}</ModalTitle>
+            <StoragePoolDefinitionText className="pf-v6-u-ml-xl" />
+          </ModalHeader>
           <ModalBody>
             {state.poolStatus ? (
               <div key="progress-modal">

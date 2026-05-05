@@ -9,6 +9,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
   MenuToggle,
   MenuToggleElement,
   DatePicker,
@@ -142,8 +143,8 @@ export const HealthOverviewFilterToolbox: React.FC<
   ];
 
   const onSelect = React.useCallback(
-    (_event: React.MouseEvent | React.ChangeEvent, selection: string) => {
-      onCheckTypeFilterChange(selection);
+    (_event: React.MouseEvent | React.ChangeEvent, selection: SelectOptionProps['value']) => {
+      onCheckTypeFilterChange(selection as string);
       setIsCheckTypeOpen(false);
     },
     [onCheckTypeFilterChange]
