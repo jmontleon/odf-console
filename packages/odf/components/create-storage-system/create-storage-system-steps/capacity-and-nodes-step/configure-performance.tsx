@@ -24,7 +24,7 @@ import { TFunction } from 'react-i18next';
 import {
   Content,
   ContentVariants,
-  SelectList,
+
   SelectOption,
 } from '@patternfly/react-core';
 import './configure-performance.scss';
@@ -34,34 +34,31 @@ const selectOptions = (
   forceLean: boolean,
   osdAmount: number,
   architecture?: string
-) => (
-  <SelectList>
-    {Object.entries(ResourceProfile).map((value: [string, ResourceProfile]) => {
-      const displayName = t('{{mode}} mode', { mode: value[0] });
-      let profile = value[1];
-      const { minCpu, minMem } = getResourceProfileRequirements(
-        profile,
-        osdAmount,
-        architecture
-      );
-      const description = `CPUs required: ${minCpu}, Memory required: ${minMem} GiB`;
-      const isDisabled =
-        forceLean &&
-        [ResourceProfile.Balanced, ResourceProfile.Performance].includes(profile);
-      return (
-        <SelectOption
-          key={profile}
-          value={profile}
-          description={description}
-          data-test-id={`${value[0]} mode`}
-          isDisabled={isDisabled}
-        >
-          {displayName}
-        </SelectOption>
-      );
-    })}
-  </SelectList>
-);
+) =>
+  Object.entries(ResourceProfile).map((value: [string, ResourceProfile]) => {
+    const displayName = t('{{mode}} mode', { mode: value[0] });
+    let profile = value[1];
+    const { minCpu, minMem } = getResourceProfileRequirements(
+      profile,
+      osdAmount,
+      architecture
+    );
+    const description = `CPUs required: ${minCpu}, Memory required: ${minMem} GiB`;
+    const isDisabled =
+      forceLean &&
+      [ResourceProfile.Balanced, ResourceProfile.Performance].includes(profile);
+    return (
+      <SelectOption
+        key={profile}
+        value={profile}
+        description={description}
+        data-test-id={`${value[0]} mode`}
+        isDisabled={isDisabled}
+      >
+        {displayName}
+      </SelectOption>
+    );
+  });
 
 export const PerformanceHeaderText: React.FC = () => {
   const { t } = useCustomTranslation();

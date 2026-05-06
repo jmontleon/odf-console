@@ -42,7 +42,6 @@ import {
   HelperText,
   HelperTextItem,
   SelectOption,
-  SelectList,
 } from '@patternfly/react-core';
 import { getValidatedDeviceTypes } from '../../../../utils';
 import { LocalVolumeSet, WizardDispatch, WizardState } from '../../reducer';
@@ -50,55 +49,43 @@ import { SelectNodesTable } from '../../select-nodes-table/select-nodes-table';
 import '../../../../style.scss';
 import './body.scss';
 
-const diskModeDropdownOptions: JSX.Element = (
-  <SelectList>
-    {_.map(diskModeDropdownItems, (v, _unused) => (
-      <SelectOption key={v} value={v}>
-        {v}
-      </SelectOption>
-    ))}
-  </SelectList>
-);
+const diskModeDropdownOptions: JSX.Element[] =
+  _.map(diskModeDropdownItems, (v, _unused) => (
+    <SelectOption key={v} value={v}>
+      {v}
+    </SelectOption>
+  ));
 
-const diskSizeUnitDropdownOptions: JSX.Element = (
-  <SelectList>
-    {_.map(diskSizeUnitOptions, (v, _unused) => (
-      <SelectOption key={v} value={v}>
-        {v}
-      </SelectOption>
-    ))}
-  </SelectList>
-);
+const diskSizeUnitDropdownOptions: JSX.Element[] =
+  _.map(diskSizeUnitOptions, (v, _unused) => (
+    <SelectOption key={v} value={v}>
+      {v}
+    </SelectOption>
+  ));
 
-const deviceTypeDropdownOptions: (t: TFunction) => JSX.Element = (t) => (
-  <SelectList>
-    {_.map(deviceTypeDropdownItems, (v) => (
-      <SelectOption
-        key={v}
-        value={v}
-        {...(v === deviceTypeDropdownItems.MPATH
-          ? {
-              description: t(
-                'This selection is exclusive and cannot be used with other device types.'
-              ),
-            }
-          : {})}
-      >
-        {v}
-      </SelectOption>
-    ))}
-  </SelectList>
-);
+const deviceTypeDropdownOptions: (t: TFunction) => JSX.Element[] = (t) =>
+  _.map(deviceTypeDropdownItems, (v) => (
+    <SelectOption
+      key={v}
+      value={v}
+      {...(v === deviceTypeDropdownItems.MPATH
+        ? {
+            description: t(
+              'This selection is exclusive and cannot be used with other device types.'
+            ),
+          }
+        : {})}
+    >
+      {v}
+    </SelectOption>
+  ));
 
-const diskTypeDropdownOptions: (t: TFunction) => JSX.Element = (t) => (
-  <SelectList>
-    {_.map(diskTypeDropdownItems(t), (v, _unused) => (
-      <SelectOption key={v} value={v}>
-        {v}
-      </SelectOption>
-    ))}
-  </SelectList>
-);
+const diskTypeDropdownOptions: (t: TFunction) => JSX.Element[] = (t) =>
+  _.map(diskTypeDropdownItems(t), (v, _unused) => (
+    <SelectOption key={v} value={v}>
+      {v}
+    </SelectOption>
+  ));
 
 export enum FilterDiskBy {
   ALL_NODES = 'all-nodes',

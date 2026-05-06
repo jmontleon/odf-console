@@ -358,9 +358,9 @@ const CreateStoragePoolForm: React.FC<CreateStoragePoolFormProps> = ({
   return (
     <>
       <div className="odf-create-operand__header">
-        <Content component="div" className="odf-create-operand__header-text">
+        <div className="odf-create-operand__header-text">
           <Content component={ContentVariants.h1}>{t('Create storage pool')}</Content>
-        </Content>
+        </div>
         <StoragePoolDefinitionText />
       </div>
       <div className="create-storage-pool__form">

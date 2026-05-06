@@ -22,7 +22,7 @@ import {
   ChartThemeColor,
   Chart,
   ChartAxis,
-} from '@patternfly/react-charts/victory';
+} from '@patternfly/react-charts';
 
 export const AreaChart: React.FC<AreaChartProps> = ({
   data = [],

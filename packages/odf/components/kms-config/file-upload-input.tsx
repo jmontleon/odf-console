@@ -18,7 +18,7 @@ export const FileUploadInput: React.FC<
   id,
   inputName,
   helperText,
-  labelIcon,
+  labelIcon: labelHelp,
   className,
   kmsState,
   kmsStateClone,

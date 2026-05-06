@@ -11,7 +11,7 @@ import {
   ChartStack,
   ChartThemeColor,
   ChartTooltip,
-} from '@patternfly/react-charts/victory';
+} from '@patternfly/react-charts';
 import { Tooltip } from '@patternfly/react-core';
 import { BUCKETCLASSKIND, CLUSTERWIDE, OTHER } from './consts';
 import { getBarRadius, StackDataPoint } from './utils';

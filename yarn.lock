@@ -2584,23 +2584,26 @@
 "@odf/shared@file:packages/shared":
   version "0.0.0-beta17"
   dependencies:
-    "@patternfly/patternfly" "5.4.2"
+    "@patternfly/patternfly" "^6.4.0"
     "@patternfly/react-charts" "7.4.8"
-    "@patternfly/react-core" "5.4.8"
-    "@patternfly/react-icons" "5.4.2"
-    "@patternfly/react-table" "5.4.16"
-    "@patternfly/react-tokens" "5.4.1"
+    "@patternfly/react-core" "^6.4.1"
+    "@patternfly/react-icons" "^6.4.0"
+    "@patternfly/react-table" "^6.4.1"
+    "@patternfly/react-tokens" "^6.4.0"
     "@patternfly/react-topology" "5.4.1"
     classnames "^2.5.1"
+    echarts "^5.6.0 || ^6.0.0"
     fuzzysearch "^1.0.3"
     i18next-parser "9.3.0"
     js-base64 "^3.7.7"
     js-yaml "^4.1.1"
     lodash-es "^4.17.23"
     murmurhash-js "^1.0.0"
+    react "^17 || ^18 || ^19"
     react-copy-to-clipboard "5.x"
     react-dnd "^15.1.1"
     react-dnd-html5-backend "^15.1.2"
+    react-dom "^17 || ^18 || ^19"
     react-helmet "^6.1.0"
     react-hook-form "^7.56.4"
     react-linkify "^0.2.2"
@@ -2608,7 +2611,23 @@
     resolve-url-loader "^5.0.0"
     sass "^1.89.0"
     typescript "^5.8.3"
+    victory-area "^37.3.6"
+    victory-axis "^37.3.6"
+    victory-bar "^37.3.6"
+    victory-box-plot "^37.3.6"
+    victory-chart "^37.3.6"
     victory-core "^37.3.6"
+    victory-create-container "^37.3.6"
+    victory-cursor-container "^37.3.6"
+    victory-group "^37.3.6"
+    victory-legend "^37.3.6"
+    victory-line "^37.3.6"
+    victory-pie "^37.3.6"
+    victory-scatter "^37.3.6"
+    victory-stack "^37.3.6"
+    victory-tooltip "^37.3.6"
+    victory-voronoi-container "^37.3.6"
+    victory-zoom-container "^37.3.6"
     yup "^1.6.1"
 
 "@openshift-console/dynamic-plugin-sdk-internal@1.0.0":
@@ -2760,10 +2779,10 @@
     "@parcel/watcher-win32-ia32" "2.5.0"
     "@parcel/watcher-win32-x64" "2.5.0"
 
-"@patternfly/patternfly@5.4.2":
-  version "5.4.2"
-  resolved "https://registry.yarnpkg.com/@patternfly/patternfly/-/patternfly-5.4.2.tgz#4a87d6a5fb2ffd526b4b9597b651f13ecf8ddd4f"
-  integrity sha512-+BaokNR8/AmTYMESxby9UtQXPGACg449BXQd0KejAvW/uGxlgO6mY1X1205DeBEHoK3e/vXkYXjvZPpv/tcxSA==
+"@patternfly/patternfly@^6.4.0":
+  version "6.4.0"
+  resolved "https://registry.yarnpkg.com/@patternfly/patternfly/-/patternfly-6.4.0.tgz#8ccc792573a525440f828ca1fb11eade864afb4d"
+  integrity sha512-4drFhg74sEc/fftark5wZevODIog17qR4pwLCdB3j5iK3Uu5oMA2SdLhsEeEQggalfnFzve/Km87MdVR0ghhvQ==
 
 "@patternfly/react-charts@7.4.8":
   version "7.4.8"
@@ -2793,29 +2812,17 @@
     victory-voronoi-container "^37.3.4"
     victory-zoom-container "^37.3.4"
 
-"@patternfly/react-code-editor@5.4.15":
-  version "5.4.15"
-  resolved "https://registry.yarnpkg.com/@patternfly/react-code-editor/-/react-code-editor-5.4.15.tgz#aabedcfbb2f56a69973badbe03db9a6c824c1ea3"
-  integrity sha512-BtuwV5Plq80HMaKc8ZsvxtrjfPMZyxjEnIFFtx1jEuQzUgWu6jlW/086UzknKKkyGrxXD2cRs8XDFKMtryLeBg==
+"@patternfly/react-code-editor@^6.4.1":
+  version "6.4.3"
+  resolved "https://registry.yarnpkg.com/@patternfly/react-code-editor/-/react-code-editor-6.4.3.tgz#0ebbc1f39b11e6797214bbed3b9ab423a16c949f"
+  integrity sha512-1HKlm73jNu8rP8DJfJZxTEjJAM2YP2Q4EsOH3oXAF4OQia6a4wo6IzzpGlrrvmlDTXPsFa+zz08xu8ESa+rSOA==
   dependencies:
     "@monaco-editor/react" "^4.6.0"
-    "@patternfly/react-core" "^5.4.12"
-    "@patternfly/react-icons" "^5.4.2"
-    "@patternfly/react-styles" "^5.4.1"
-    react-dropzone "14.2.3"
-    tslib "^2.7.0"
-
-"@patternfly/react-core@5.4.8":
-  version "5.4.8"
-  resolved "https://registry.yarnpkg.com/@patternfly/react-core/-/react-core-5.4.8.tgz#2faaec52e9af615870df6bbb8a953c2ce323d78c"
-  integrity sha512-4KRsQsH39VmTiFPLdN34QqNZg6gKrTamJxKtWEPO1VKA0TpoRMwpFEGk9BDyxipxYST6WzXznAaLCidGkCDlWw==
-  dependencies:
-    "@patternfly/react-icons" "^5.4.2"
-    "@patternfly/react-styles" "^5.4.1"
-    "@patternfly/react-tokens" "^5.4.1"
-    focus-trap "7.6.0"
-    react-dropzone "^14.2.3"
-    tslib "^2.7.0"
+    "@patternfly/react-core" "^6.4.3"
+    "@patternfly/react-icons" "^6.4.0"
+    "@patternfly/react-styles" "^6.4.0"
+    react-dropzone "14.3.5"
+    tslib "^2.8.1"
 
 "@patternfly/react-core@^5.1.1":
   version "5.4.2"
@@ -2829,61 +2836,59 @@
     react-dropzone "^14.2.3"
     tslib "^2.6.3"
 
-"@patternfly/react-core@^5.4.12":
-  version "5.4.12"
-  resolved "https://registry.yarnpkg.com/@patternfly/react-core/-/react-core-5.4.12.tgz#8531a5c15e49e87d6d88782d9dffbb8b4c27da69"
-  integrity sha512-RI1xS1JGJdE/FvpkMzawaE21oeTc/e+WbxvFXqZfLhTz60P8RzVG1nYWXDL747Onkz3SYtY79PhQ8nsLeO5sJQ==
+"@patternfly/react-core@^6.4.1", "@patternfly/react-core@^6.4.3":
+  version "6.4.3"
+  resolved "https://registry.yarnpkg.com/@patternfly/react-core/-/react-core-6.4.3.tgz#ce08ce1685a646eead45678b1728458f31578d08"
+  integrity sha512-CYf+DFmcV5LCTQh7ZNBhHgqaEbDKwKOxBB/3Si6xFn8fIH8h/Wj3ZHSm6rYslQS7dJUusqyv5gJ2dR9LixT3TA==
   dependencies:
-    "@patternfly/react-icons" "^5.4.2"
-    "@patternfly/react-styles" "^5.4.1"
-    "@patternfly/react-tokens" "^5.4.1"
-    focus-trap "7.6.2"
-    react-dropzone "^14.2.3"
-    tslib "^2.7.0"
-
-"@patternfly/react-core@^5.4.14":
-  version "5.4.14"
-  resolved "https://registry.yarnpkg.com/@patternfly/react-core/-/react-core-5.4.14.tgz#d41d28c81884f6a45dc3c364dc5ae2c933c72e89"
-  integrity sha512-oXVMzLs9Pa+xmdc39L2u05zbXfY3mWuOFi4GDv44GPdDexZUFy5W69+Nv5P8cwfMim55Nf5kKYpcqmatD2bBXw==
-  dependencies:
-    "@patternfly/react-icons" "^5.4.2"
-    "@patternfly/react-styles" "^5.4.1"
-    "@patternfly/react-tokens" "^5.4.1"
-    focus-trap "7.6.2"
-    react-dropzone "^14.2.3"
-    tslib "^2.7.0"
-
-"@patternfly/react-icons@5.4.2", "@patternfly/react-icons@^5.4.2":
-  version "5.4.2"
-  resolved "https://registry.yarnpkg.com/@patternfly/react-icons/-/react-icons-5.4.2.tgz#8937a7167a0b3abdc3c179524f456b4cbd8f0c39"
-  integrity sha512-CMQ5oHYzW6TPVTs2jpNJmP2vGCAKR/YeTPwHGO9dLkAUej1IcIxtCCWK2Fdo2UJsnBjuZihasyw2b6ehvbUm9Q==
+    "@patternfly/react-icons" "^6.4.0"
+    "@patternfly/react-styles" "^6.4.0"
+    "@patternfly/react-tokens" "^6.4.0"
+    focus-trap "7.6.4"
+    react-dropzone "^14.3.5"
+    tslib "^2.8.1"
 
 "@patternfly/react-icons@^5.1.1", "@patternfly/react-icons@^5.4.0":
   version "5.4.0"
   resolved "https://registry.yarnpkg.com/@patternfly/react-icons/-/react-icons-5.4.0.tgz#bc6aebfdce79a2fb1b50ffdc7fd7d171c719c25b"
   integrity sha512-2M3qN/naultvRHeG2laJMmoIroFCGAyfwTVrnCjSkG6/KnRoXV0+dqd+Xrh7xzpzvIJB1klvifC0oX42cEkDrA==
 
+"@patternfly/react-icons@^6.4.0":
+  version "6.4.0"
+  resolved "https://registry.yarnpkg.com/@patternfly/react-icons/-/react-icons-6.4.0.tgz#563d5a51e76084dea8c752b587fc479dfe10fc31"
+  integrity sha512-SPjzatm73NUYv/BL6A/cjRA5sFQ15NkiyPAcT8gmklI7HY+ptd6/eg49uBDFmxTQcSwbb5ISW/R6wwCQBY2M+Q==
+
 "@patternfly/react-styles@^5.1.1", "@patternfly/react-styles@^5.4.0", "@patternfly/react-styles@^5.4.1":
   version "5.4.1"
   resolved "https://registry.yarnpkg.com/@patternfly/react-styles/-/react-styles-5.4.1.tgz#c101419917bcf309dfa7469820cd7320dd0c5120"
   integrity sha512-XA8PXksD8uiA3RTwxdUwJXOCf+V6sVd+2HKapWAdRLvtSV+Sdk7NgCvalb4IAQncsddLopjPQD8gAHA298+N8w==
 
-"@patternfly/react-table@5.4.16":
-  version "5.4.16"
-  resolved "https://registry.yarnpkg.com/@patternfly/react-table/-/react-table-5.4.16.tgz#3197db7cf7cc3a2f721bbb8adb0fb7ca9182f5fc"
-  integrity sha512-K/xNdTvFKFyD6WhuBU/GCq/3LTrSaObdXSTmzefWWcPcN0gcf/J3ouiuapj951JIsP13CMmwJBNtEa3aHR8igg==
-  dependencies:
-    "@patternfly/react-core" "^5.4.14"
-    "@patternfly/react-icons" "^5.4.2"
-    "@patternfly/react-styles" "^5.4.1"
-    "@patternfly/react-tokens" "^5.4.1"
-    lodash "^4.17.21"
-    tslib "^2.7.0"
+"@patternfly/react-styles@^6.4.0":
+  version "6.4.0"
+  resolved "https://registry.yarnpkg.com/@patternfly/react-styles/-/react-styles-6.4.0.tgz#2e29d59a4e3df737e742de58dc1525a27287415d"
+  integrity sha512-EXmHA67s5sy+Wy/0uxWoUQ52jr9lsH2wV3QcgtvVc5zxpyBX89gShpqv4jfVqaowznHGDoL6fVBBrSe9BYOliQ==
 
-"@patternfly/react-tokens@5.4.1", "@patternfly/react-tokens@^5.4.0", "@patternfly/react-tokens@^5.4.1":
+"@patternfly/react-table@^6.4.1":
+  version "6.4.3"
+  resolved "https://registry.yarnpkg.com/@patternfly/react-table/-/react-table-6.4.3.tgz#1b99673c3f1c2cf92262f8b2d59e1ae80e95ccfc"
+  integrity sha512-lPHjVOEkJpCtXMtE48pLGwMmLsCgYJvoiZpuW2/Vlg0y0pmg0nfYUVDBBTXfQ3dgskn/zb5SAgZr158VQQoBtw==
+  dependencies:
+    "@patternfly/react-core" "^6.4.3"
+    "@patternfly/react-icons" "^6.4.0"
+    "@patternfly/react-styles" "^6.4.0"
+    "@patternfly/react-tokens" "^6.4.0"
+    lodash "^4.17.23"
+    tslib "^2.8.1"
+
+"@patternfly/react-tokens@^5.4.0", "@patternfly/react-tokens@^5.4.1":
   version "5.4.1"
   resolved "https://registry.yarnpkg.com/@patternfly/react-tokens/-/react-tokens-5.4.1.tgz#03104c5b73ef438076141f897a53d16507d8a115"
   integrity sha512-eygdHE7Krta1mijAv/E8RHiKIgysD0eeNTo8EXUYC8/M4e5K6sqpr2p6rQBF8QiRMN8FnbXvZT3K2OQ28pYt9Q==
+
+"@patternfly/react-tokens@^6.4.0":
+  version "6.4.0"
+  resolved "https://registry.yarnpkg.com/@patternfly/react-tokens/-/react-tokens-6.4.0.tgz#15e0deb5205db8322bed064958162fb98046966f"
+  integrity sha512-iZthBoXSGQ/+PfGTdPFJVulaJZI3rwE+7A/whOXPGp3Jyq3k6X52pr1+5nlO6WHasbZ9FyeZGqXf4fazUZNjbw==
 
 "@patternfly/react-topology@5.4.1":
   version "5.4.1"
@@ -7231,6 +7236,14 @@ ecc-jsbn@~0.1.1:
     jsbn "~0.1.0"
     safer-buffer "^2.1.0"
 
+"echarts@^5.6.0 || ^6.0.0":
+  version "6.0.0"
+  resolved "https://registry.yarnpkg.com/echarts/-/echarts-6.0.0.tgz#2935aa7751c282d1abbbf7d719d397199a15b9e7"
+  integrity sha512-Tte/grDQRiETQP4xz3iZWSvoHrkCQtwqd6hs+mifXcjrCuo2iKWbajFObuLJVBlDIJlOzgQPd1hsaKt/3+OMkQ==
+  dependencies:
+    tslib "2.3.0"
+    zrender "6.0.0"
+
 ee-first@1.1.1:
   version "1.1.1"
   resolved "https://registry.yarnpkg.com/ee-first/-/ee-first-1.1.1.tgz#590c61156b0ae2f4f0255732a158b266bc56b21d"
@@ -8382,17 +8395,10 @@ focus-trap@7.5.4:
   dependencies:
     tabbable "^6.2.0"
 
-focus-trap@7.6.0:
-  version "7.6.0"
-  resolved "https://registry.yarnpkg.com/focus-trap/-/focus-trap-7.6.0.tgz#7f3edab8135eaca92ab59b6e963eb5cc42ded715"
-  integrity sha512-1td0l3pMkWJLFipobUcGaf+5DTY4PLDDrcqoSaKP8ediO/CoWCCYk/fT/Y2A4e6TNB+Sh6clRJCjOPPnKoNHnQ==
-  dependencies:
-    tabbable "^6.2.0"
-
-focus-trap@7.6.2:
-  version "7.6.2"
-  resolved "https://registry.yarnpkg.com/focus-trap/-/focus-trap-7.6.2.tgz#a501988821ca23d0150a7229eb7a20a3695bdf0e"
-  integrity sha512-9FhUxK1hVju2+AiQIDJ5Dd//9R2n2RAfJ0qfhF4IHGHgcoEUTMpbTeG/zbEuwaiYXfuAH6XE0/aCyxDdRM+W5w==
+focus-trap@7.6.4:
+  version "7.6.4"
+  resolved "https://registry.yarnpkg.com/focus-trap/-/focus-trap-7.6.4.tgz#455ec5c51fee5ae99604ca15142409ffbbf84db9"
+  integrity sha512-xx560wGBk7seZ6y933idtjJQc1l+ck+pI3sKvhKozdBV1dRZoKhkW5xoCaFv9tQiX5RH1xfSxjuNu6g+lmN/gw==
   dependencies:
     tabbable "^6.2.0"
 
@@ -10927,7 +10933,7 @@ lodash.truncate@^4.4.2:
   resolved "https://registry.yarnpkg.com/lodash.truncate/-/lodash.truncate-4.4.2.tgz#5a350da0b1113b837ecfffd5812cbe58d6eae193"
   integrity sha1-WjUNoLERO4N+z//VgSy+WNbq4ZM=
 
-lodash@4.17.23, lodash@^4.17.14, lodash@^4.17.19, lodash@^4.17.20, lodash@^4.17.21:
+lodash@4.17.23, lodash@^4.17.14, lodash@^4.17.19, lodash@^4.17.20, lodash@^4.17.21, lodash@^4.17.23:
   version "4.17.23"
   resolved "https://registry.yarnpkg.com/lodash/-/lodash-4.17.23.tgz#f113b0378386103be4f6893388c73d0bde7f2c5a"
   integrity sha512-LgVTMpQtIopCi79SJeDiP0TfWi5CNEc/L/aRdTh3yIvmZXTnheWpKjSZhnvMl8iXbC1tFg9gdHHDMLoV7CnG+w==
@@ -12209,6 +12215,13 @@ react-dnd@^15.1.1:
     fast-deep-equal "^3.1.3"
     hoist-non-react-statics "^3.3.2"
 
+"react-dom@^17 || ^18 || ^19":
+  version "19.2.5"
+  resolved "https://registry.yarnpkg.com/react-dom/-/react-dom-19.2.5.tgz#b8768b10837d0b8e9ca5b9e2d58dff3d880ea25e"
+  integrity sha512-J5bAZz+DXMMwW/wV3xzKke59Af6CHY7G4uYLN1OvBcKEsWOs4pQExj86BBKamxl/Ik5bx9whOrvBlSDfWzgSag==
+  dependencies:
+    scheduler "^0.27.0"
+
 react-dom@^17.0.1:
   version "17.0.2"
   resolved "https://registry.yarnpkg.com/react-dom/-/react-dom-17.0.2.tgz#ecffb6845e3ad8dbfcdc498f0d0a939736502c23"
@@ -12218,13 +12231,31 @@ react-dom@^17.0.1:
     object-assign "^4.1.1"
     scheduler "^0.20.2"
 
-react-dropzone@14.2.3, react-dropzone@^14.2.3:
+react-dropzone@14.3.5:
+  version "14.3.5"
+  resolved "https://registry.yarnpkg.com/react-dropzone/-/react-dropzone-14.3.5.tgz#1a8bd312c8a353ec78ef402842ccb3589c225add"
+  integrity sha512-9nDUaEEpqZLOz5v5SUcFA0CjM4vq8YbqO0WRls+EYT7+DvxUdzDPKNCPLqGfj3YL9MsniCLCD4RFA6M95V6KMQ==
+  dependencies:
+    attr-accept "^2.2.4"
+    file-selector "^2.1.0"
+    prop-types "^15.8.1"
+
+react-dropzone@^14.2.3:
   version "14.2.3"
   resolved "https://registry.yarnpkg.com/react-dropzone/-/react-dropzone-14.2.3.tgz#0acab68308fda2d54d1273a1e626264e13d4e84b"
   integrity sha512-O3om8I+PkFKbxCukfIR3QAGftYXDZfOE2N1mr/7qebQJHs7U+/RSL/9xomJNpRg9kM5h9soQSdf0Gc7OHF5Fug==
   dependencies:
     attr-accept "^2.2.2"
     file-selector "^0.6.0"
+    prop-types "^15.8.1"
+
+react-dropzone@^14.3.5:
+  version "14.4.1"
+  resolved "https://registry.yarnpkg.com/react-dropzone/-/react-dropzone-14.4.1.tgz#a33b5c348365bfc73d5fec69c91cb32c350cb9d4"
+  integrity sha512-QDuV76v3uKbHiH34SpwifZ+gOLi1+RdsCO1kl5vxMT4wW8R82+sthjvBw4th3NHF/XX6FBsqDYZVNN+pnhaw0g==
+  dependencies:
+    attr-accept "^2.2.4"
+    file-selector "^2.1.0"
     prop-types "^15.8.1"
 
 react-dropzone@^14.3.8:
@@ -12393,6 +12424,11 @@ react-window@^1.8.11:
   dependencies:
     "@babel/runtime" "^7.0.0"
     memoize-one ">=3.1.1 <6"
+
+"react@^17 || ^18 || ^19":
+  version "19.2.5"
+  resolved "https://registry.yarnpkg.com/react/-/react-19.2.5.tgz#c888ab8b8ef33e2597fae8bdb2d77edbdb42858b"
+  integrity sha512-llUJLzz1zTUBrskt2pwZgLq59AemifIftw4aB7JxOqf1HY2FDaGDxgwpAPVzHU1kdWabH7FauP4i1oEeer2WCA==
 
 react@^17.0.1:
   version "17.0.2"
@@ -12854,6 +12890,11 @@ scheduler@^0.20.2:
   dependencies:
     loose-envify "^1.1.0"
     object-assign "^4.1.1"
+
+scheduler@^0.27.0:
+  version "0.27.0"
+  resolved "https://registry.yarnpkg.com/scheduler/-/scheduler-0.27.0.tgz#0c4ef82d67d1e5c1e359e8fc76d3a87f045fe5bd"
+  integrity sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q==
 
 schema-utils@^3.1.1:
   version "3.1.1"
@@ -14069,6 +14110,11 @@ tsconfig-paths@^3.15.0:
     minimist "^1.2.6"
     strip-bom "^3.0.0"
 
+tslib@2.3.0:
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/tslib/-/tslib-2.3.0.tgz#803b8cdab3e12ba581a4ca41c8839bbb0dacb09e"
+  integrity sha512-N82ooyxVNm6h1riLCoyS9e3fuJ3AMG2zIZs2Gd1ATcSFjSA23Q0fzjjZeh0jbJvWVDZ0cJT8yaNNaaXHzueNjg==
+
 tslib@^1.9.0:
   version "1.14.1"
   resolved "https://registry.yarnpkg.com/tslib/-/tslib-1.14.1.tgz#cf2d38bdc34a134bcaf1091c41f6619e2f672d00"
@@ -14093,6 +14139,11 @@ tslib@^2.6.3, tslib@^2.7.0:
   version "2.8.0"
   resolved "https://registry.yarnpkg.com/tslib/-/tslib-2.8.0.tgz#d124c86c3c05a40a91e6fdea4021bd31d377971b"
   integrity sha512-jWVzBLplnCmoaTr13V9dYbiQ99wvZRd0vNWaDRg+aVYRcjDF3nDksxFDE/+fkXnKhpnUUkmx5pK/v8mCtLVqZA==
+
+tslib@^2.8.1:
+  version "2.8.1"
+  resolved "https://registry.yarnpkg.com/tslib/-/tslib-2.8.1.tgz#612efe4ed235d567e8aba5f2a5fab70280ade83f"
+  integrity sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==
 
 tsx@^4.19.4:
   version "4.20.3"
@@ -14464,7 +14515,7 @@ verror@1.10.0:
     core-util-is "1.0.2"
     extsprintf "^1.2.0"
 
-victory-area@^37.3.4:
+victory-area@^37.3.4, victory-area@^37.3.6:
   version "37.3.6"
   resolved "https://registry.yarnpkg.com/victory-area/-/victory-area-37.3.6.tgz#968f1ae2e402c5afa426ec743b4045068b53be75"
   integrity sha512-wVC8LKrZJLiSySNuJLRCB449qZTsPiRyzLlNoJwe21y+XA/a2HJbmJSeywmo8P153aX8viKe1H8ygDsTFXQhHw==
@@ -14473,7 +14524,7 @@ victory-area@^37.3.4:
     victory-core "37.3.6"
     victory-vendor "37.3.6"
 
-victory-axis@37.3.6, victory-axis@^37.3.4:
+victory-axis@37.3.6, victory-axis@^37.3.4, victory-axis@^37.3.6:
   version "37.3.6"
   resolved "https://registry.yarnpkg.com/victory-axis/-/victory-axis-37.3.6.tgz#29eee1a82d896507bfdf9f63fa1c6eecabc46e80"
   integrity sha512-Vi0dZvgmXmnCdoqc49WckeG5cMXnl7FTtqVhXu9JweA9cgCnkZabBd5mRvAjblb3Lo4j0HZCSPKHYWUPW70qZg==
@@ -14481,7 +14532,7 @@ victory-axis@37.3.6, victory-axis@^37.3.4:
     lodash "^4.17.19"
     victory-core "37.3.6"
 
-victory-bar@^37.3.4:
+victory-bar@^37.3.4, victory-bar@^37.3.6:
   version "37.3.6"
   resolved "https://registry.yarnpkg.com/victory-bar/-/victory-bar-37.3.6.tgz#7adacc1c629d1355ab70fdfb91019e4c3a580ca4"
   integrity sha512-jdATFRWL1LUW/yEpKWx/aId2BiU2o1pPF9+Kh1TFISBduJoI4ZqvZD90H1QK4f/z50PikqiqiDECaKoKM1jfOQ==
@@ -14490,7 +14541,7 @@ victory-bar@^37.3.4:
     victory-core "37.3.6"
     victory-vendor "37.3.6"
 
-victory-box-plot@^37.3.4:
+victory-box-plot@^37.3.4, victory-box-plot@^37.3.6:
   version "37.3.6"
   resolved "https://registry.yarnpkg.com/victory-box-plot/-/victory-box-plot-37.3.6.tgz#7f9632e7db69117f81d9ca199f4d3c5a29c61326"
   integrity sha512-GOucnD63h14ScBuISC/nd1GBTEx6gIZfLE+0P0gyeH1poBKq0trTTvpQDvAMuGR8zICfEETG3ltmUMCwRrFyUg==
@@ -14508,7 +14559,7 @@ victory-brush-container@37.3.6:
     react-fast-compare "^3.2.0"
     victory-core "37.3.6"
 
-victory-chart@^37.3.4:
+victory-chart@^37.3.4, victory-chart@^37.3.6:
   version "37.3.6"
   resolved "https://registry.yarnpkg.com/victory-chart/-/victory-chart-37.3.6.tgz#66d67fbbf810f14e9873b19d8e067b23d85a139b"
   integrity sha512-IkPo/W4AJ7bPu902TGER09OseR9ODm+FQAKfOBw4JsdEhZZ7BiG9zgd/25+x0r5EsTLu81CYGQVkBa+ZazcOlA==
@@ -14529,7 +14580,7 @@ victory-core@37.3.6, victory-core@^37.3.4, victory-core@^37.3.6:
     react-fast-compare "^3.2.0"
     victory-vendor "37.3.6"
 
-victory-create-container@^37.3.4:
+victory-create-container@^37.3.4, victory-create-container@^37.3.6:
   version "37.3.6"
   resolved "https://registry.yarnpkg.com/victory-create-container/-/victory-create-container-37.3.6.tgz#80b1d3f0c5bac213e3f0f9dd06014a5c9a0bee3b"
   integrity sha512-Uf5bFQvqUsXCjqpvBW4LhrdrHkM6dBqxYgub6FCsBb86f84xZQ3vY7jFkg/JfvF0oGKMoWXYYrYLC1sk+fcWVA==
@@ -14542,7 +14593,7 @@ victory-create-container@^37.3.4:
     victory-voronoi-container "37.3.6"
     victory-zoom-container "37.3.6"
 
-victory-cursor-container@37.3.6, victory-cursor-container@^37.3.4:
+victory-cursor-container@37.3.6, victory-cursor-container@^37.3.4, victory-cursor-container@^37.3.6:
   version "37.3.6"
   resolved "https://registry.yarnpkg.com/victory-cursor-container/-/victory-cursor-container-37.3.6.tgz#c84dbf1bda427f28a3fc04fb3afc69df5699df7c"
   integrity sha512-+Oiw57d5nE+iq8As8RvepknzmNtKq1Gsc50u1X3IRd4jXtX8zqZrgXGlVZ+BP/tkLsWnGYVjKulwKBf2oaEUuw==
@@ -14550,7 +14601,7 @@ victory-cursor-container@37.3.6, victory-cursor-container@^37.3.4:
     lodash "^4.17.19"
     victory-core "37.3.6"
 
-victory-group@^37.3.4:
+victory-group@^37.3.4, victory-group@^37.3.6:
   version "37.3.6"
   resolved "https://registry.yarnpkg.com/victory-group/-/victory-group-37.3.6.tgz#d4b086d33e3a5a71476062d2b7d76edd571caefc"
   integrity sha512-kgy/Azl5BxwlJAV0KDPGypv35TMrOD1J2ZxnJW2Wyyq+e8i0GGBIv5MoBzou64BRsDlS9V0CYRIjnkHgrBpB5w==
@@ -14560,7 +14611,7 @@ victory-group@^37.3.4:
     victory-core "37.3.6"
     victory-shared-events "37.3.6"
 
-victory-legend@^37.3.4:
+victory-legend@^37.3.4, victory-legend@^37.3.6:
   version "37.3.6"
   resolved "https://registry.yarnpkg.com/victory-legend/-/victory-legend-37.3.6.tgz#95a3d16b80309aad27fb7d802418d9349be98ab4"
   integrity sha512-vRRrhj3/ENqKVLdaBMzEmR83N6BOjox1bthYT1eJjN2H5SIK35bxn30IkiV/Pz3y627EqZe4TAWaxc0jiJlCiA==
@@ -14568,7 +14619,7 @@ victory-legend@^37.3.4:
     lodash "^4.17.19"
     victory-core "37.3.6"
 
-victory-line@^37.3.4:
+victory-line@^37.3.4, victory-line@^37.3.6:
   version "37.3.6"
   resolved "https://registry.yarnpkg.com/victory-line/-/victory-line-37.3.6.tgz#4228144e07362e8b6ccc0b1fbd45e84e95d32537"
   integrity sha512-Ke817uf/qFbN9jU7Dba7CrcHXYO5wAZuKKnyeHJmLDeQeFST0773xejnIuC+dBgZipjFr4KIbSd+VcUafFNE1g==
@@ -14577,7 +14628,7 @@ victory-line@^37.3.4:
     victory-core "37.3.6"
     victory-vendor "37.3.6"
 
-victory-pie@^37.3.4:
+victory-pie@^37.3.4, victory-pie@^37.3.6:
   version "37.3.6"
   resolved "https://registry.yarnpkg.com/victory-pie/-/victory-pie-37.3.6.tgz#17a4ca211c1694e6eb922d042a49ec7ed07a81a2"
   integrity sha512-tvdgAZ/HQWlo3KDDe0XAVbizHuaNMbgkkiF7zfA7Ww+3bHSs+0P9dsDtK2xP365D8gBCOv8pWmuzvKRhzNbqeA==
@@ -14594,7 +14645,7 @@ victory-polar-axis@37.3.6:
     lodash "^4.17.19"
     victory-core "37.3.6"
 
-victory-scatter@^37.3.4:
+victory-scatter@^37.3.4, victory-scatter@^37.3.6:
   version "37.3.6"
   resolved "https://registry.yarnpkg.com/victory-scatter/-/victory-scatter-37.3.6.tgz#226e6e4b8242bc3af1c7207da970d02886b94dfd"
   integrity sha512-fp95zMTPXgW1cmTowzDXhn+KxePMVDrzU0lotsHQMdBV7eB+ioXdu9hORlx4VHmMYg2ihsGwRTF+VAZ7rGxphA==
@@ -14620,7 +14671,7 @@ victory-shared-events@37.3.6:
     react-fast-compare "^3.2.0"
     victory-core "37.3.6"
 
-victory-stack@^37.3.4:
+victory-stack@^37.3.4, victory-stack@^37.3.6:
   version "37.3.6"
   resolved "https://registry.yarnpkg.com/victory-stack/-/victory-stack-37.3.6.tgz#7a242f863a6a92bb8499cbd5f2f45aa73069bdbd"
   integrity sha512-ldod04RdqGJGH5p5eWXCofdTkbhZqIp3iwW7NpxSbMDLs8zPQIVvDFVtuJgMwQiC5vnIpbhMmxVeFbr8m64ZKA==
@@ -14630,7 +14681,7 @@ victory-stack@^37.3.4:
     victory-core "37.3.6"
     victory-shared-events "37.3.6"
 
-victory-tooltip@37.3.6, victory-tooltip@^37.3.4:
+victory-tooltip@37.3.6, victory-tooltip@^37.3.4, victory-tooltip@^37.3.6:
   version "37.3.6"
   resolved "https://registry.yarnpkg.com/victory-tooltip/-/victory-tooltip-37.3.6.tgz#ef1ef2d4d221e6ce14ee989d68898c99ef46d927"
   integrity sha512-vqaJS9noauOqDDBBAV9Ln9duOY/i17h1DCfCPAqhwPFyvFbwKvAub9zPTeYWAm/14VvWX5O/0yekFCVbcC7hjg==
@@ -14658,7 +14709,7 @@ victory-vendor@37.3.6:
     d3-time "^3.0.0"
     d3-timer "^3.0.1"
 
-victory-voronoi-container@37.3.6, victory-voronoi-container@^37.3.4:
+victory-voronoi-container@37.3.6, victory-voronoi-container@^37.3.4, victory-voronoi-container@^37.3.6:
   version "37.3.6"
   resolved "https://registry.yarnpkg.com/victory-voronoi-container/-/victory-voronoi-container-37.3.6.tgz#19073ea19035fb0a9d5a5cfc34011a60e1069816"
   integrity sha512-qAAG0rMuK7A4EoJ4cyUk5wNdOW+HuCXNKPOko+hYK6wWOYXJvFhiglYyA85a695YyAXECc6JyJS/crm4IOEFag==
@@ -14669,7 +14720,7 @@ victory-voronoi-container@37.3.6, victory-voronoi-container@^37.3.4:
     victory-core "37.3.6"
     victory-tooltip "37.3.6"
 
-victory-zoom-container@37.3.6, victory-zoom-container@^37.3.4:
+victory-zoom-container@37.3.6, victory-zoom-container@^37.3.4, victory-zoom-container@^37.3.6:
   version "37.3.6"
   resolved "https://registry.yarnpkg.com/victory-zoom-container/-/victory-zoom-container-37.3.6.tgz#49a43b3a086d030b333265758e234babb01066f5"
   integrity sha512-AGL+k20mI44OL5b0VgIxlmnNSefIoFmbbim5NraPmIxbtns9qQW/56ivIncJcYomBungIx99gUpsEpcQaMNHgQ==
@@ -15294,3 +15345,10 @@ yup@^1.6.1:
     tiny-case "^1.0.3"
     toposort "^2.0.2"
     type-fest "^2.19.0"
+
+zrender@6.0.0:
+  version "6.0.0"
+  resolved "https://registry.yarnpkg.com/zrender/-/zrender-6.0.0.tgz#947077bc69cdea744134984927f132f3727f8079"
+  integrity sha512-41dFXEEXuJpNecuUQq6JlbybmnHaqqpGlbH1yxnA5V9MMP4SbohSVZsJIwz+zdjQXSSlR1Vc34EgH1zxyTDvhg==
+  dependencies:
+    tslib "2.3.0"

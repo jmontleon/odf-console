@@ -196,7 +196,7 @@ export const Kebab: React.FC<KebabProps> & KebabStaticProperties = ({
     [customKebabItems]
   );
 
-  const onClick = (event?: React.SyntheticEvent<HTMLDivElement>) => {
+  const onClick = (event?: React.MouseEvent<Element, MouseEvent>, _value?: any) => {
     setOpen(false);
     const modalComponentProps = { extraProps, isOpen: true };
     const actionKey = event.currentTarget.id;

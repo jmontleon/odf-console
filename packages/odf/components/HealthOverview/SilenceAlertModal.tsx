@@ -183,6 +183,7 @@ export const SilenceAlertModal: React.FC<SilenceAlertModalProps> = ({
       ref={toggleRef}
       onClick={() => setIsUnitSelectOpen((prev) => !prev)}
       isExpanded={isUnitSelectOpen}
+      isDisabled={isSubmitting}
       style={{ minWidth: '120px' }}
     >
       {durationUnitOptions.find((opt) => opt.value === durationUnit)?.label ||
@@ -260,7 +261,6 @@ export const SilenceAlertModal: React.FC<SilenceAlertModalProps> = ({
                   onSelect={handleUnitSelect}
                   onOpenChange={setIsUnitSelectOpen}
                   toggle={unitToggle}
-                  isDisabled={isSubmitting}
                   shouldFocusFirstItemOnOpen
                   shouldFocusToggleOnSelect
                 >

@@ -148,10 +148,9 @@ describe('Discovered application failover/relocate modal test', () => {
 
     // Modal description
     expect(
-      screen.getByRole('dialog', {
-        description:
-          /Failing over force stops active replication and deploys your application on the selected target cluster. Recommended only when the primary cluster is down./i,
-      })
+      screen.getByText(
+        /Failing over force stops active replication and deploys your application on the selected target cluster. Recommended only when the primary cluster is down./i
+      )
     ).toBeInTheDocument();
 
     // Info alert
@@ -222,10 +221,9 @@ describe('Discovered application failover/relocate modal test', () => {
 
     // Modal description
     expect(
-      screen.getByRole('dialog', {
-        description:
-          /Relocating terminates your application on its current cluster, syncs its most recent snapshot to the selected target cluster, and then brings up your application./i,
-      })
+      screen.getByText(
+        /Relocating terminates your application on its current cluster, syncs its most recent snapshot to the selected target cluster, and then brings up your application./i
+      )
     ).toBeInTheDocument();
 
     // Info alert

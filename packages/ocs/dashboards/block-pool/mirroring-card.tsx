@@ -15,7 +15,7 @@ import {
 import * as _ from 'lodash-es';
 import { TFunction } from 'react-i18next';
 import { Trans } from 'react-i18next';
-import { ChartPie, ChartThemeColor } from '@patternfly/react-charts/victory';
+import { ChartPie, ChartThemeColor } from '@patternfly/react-charts';
 import {
   ExpandableSection,
   Popover,

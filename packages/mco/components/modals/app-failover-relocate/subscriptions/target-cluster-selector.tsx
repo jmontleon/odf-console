@@ -9,7 +9,6 @@ import {
 import {
   Dropdown,
   DropdownItem,
-  DropdownItemProps,
   DropdownList,
   MenuToggle,
   MenuToggleElement,

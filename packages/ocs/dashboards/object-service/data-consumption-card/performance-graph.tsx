@@ -16,7 +16,7 @@ import {
   ChartGroup,
   ChartLine,
   ChartLegend,
-} from '@patternfly/react-charts/victory';
+} from '@patternfly/react-charts';
 import { Metrics, CHART_LABELS } from '../../../constants';
 import { convertNaNToNull, getLatestValue } from '../../../utils';
 import './data-consumption-card.scss';

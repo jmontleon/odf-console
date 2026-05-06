@@ -400,7 +400,7 @@ const ObjectDetailsSidebarContent: React.FC<
   if (Array.isArray(actionItems)) {
     actionItems.forEach((action: IAction) =>
       dropdownItems.push(
-        <DropdownItem onClick={action.onClick} isDisabled={action?.isDisabled}>
+        <DropdownItem onClick={(event) => action.onClick?.(event, 0, undefined, undefined)} isDisabled={action?.isDisabled}>
           {action.title}
         </DropdownItem>
       )

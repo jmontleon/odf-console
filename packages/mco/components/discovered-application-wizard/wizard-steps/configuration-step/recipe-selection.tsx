@@ -14,7 +14,6 @@ import {
   FormHelperText,
   HelperText,
   HelperTextItem,
-  SelectList,
   SelectOption,
 } from '@patternfly/react-core';
 import {

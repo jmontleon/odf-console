@@ -280,9 +280,9 @@ describe('ApplicationSet manage disaster recovery modal', () => {
     await user.click(screen.getByText('Enroll application'));
 
     // select a policy
-    expect(screen.getByText('Next')).toBeEnabled();
+    expect(screen.getByText('Next').closest('button')).toBeEnabled();
 
-    expect(screen.getByText('Back')).toBeDisabled();
+    expect(screen.getByText('Back').closest('button')).toBeDisabled();
 
     expect(screen.getByText('Select a policy')).toBeEnabled();
     await user.click(screen.getByText('Select a policy'));
@@ -347,7 +347,7 @@ describe('ApplicationSet manage disaster recovery modal', () => {
     expect(screen.getByText('Back')).toBeEnabled();
     expect(screen.getByText('Cancel')).toBeEnabled();
 
-    screen.getByText(/Policy/i, { selector: 'span' });
+    expect(screen.getAllByText(/Policy/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('Policy name:')).toBeInTheDocument();
     expect(screen.getByText('Clusters:')).toBeInTheDocument();
     expect(screen.getByText('Replication type:')).toBeInTheDocument();

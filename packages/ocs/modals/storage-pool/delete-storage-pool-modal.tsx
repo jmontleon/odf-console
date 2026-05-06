@@ -282,10 +282,10 @@ const DeleteStoragePoolModalBase: React.FC<DeleteStoragePoolModalBaseProps> = (
   return (
     <Modal
       isOpen={isOpen}
-      header={MODAL_TITLE}
       variant={ModalVariant.small}
       onClose={closeModal}
     >
+      {MODAL_TITLE}
       {isLoaded && !loadError ? (
         <>
           <ModalBody>

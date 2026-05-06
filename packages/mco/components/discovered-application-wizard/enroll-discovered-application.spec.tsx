@@ -356,7 +356,7 @@ describe('Test namespace step', () => {
 
     // Footer
     expect(screen.getByText('Next')).toBeInTheDocument();
-    expect(screen.getByText('Back')).toBeDisabled();
+    expect(screen.getByText('Back').closest('button')).toBeDisabled();
     expect(screen.getByText('Cancel')).toBeInTheDocument();
 
     // Validation message
@@ -489,7 +489,7 @@ describe('Test configure step', () => {
 
     // Footer
     expect(screen.getByText('Next')).toBeInTheDocument();
-    expect(screen.getByText('Back')).toBeEnabled();
+    expect(screen.getByText('Back').closest('button')).toBeEnabled();
     expect(screen.getByText('Cancel')).toBeInTheDocument();
 
     // Validation message
@@ -561,7 +561,7 @@ describe('Test replication step', () => {
 
     // Footer
     expect(screen.getByText('Next')).toBeInTheDocument();
-    expect(screen.getByText('Back')).toBeEnabled();
+    expect(screen.getByText('Back').closest('button')).toBeEnabled();
     expect(screen.getByText('Cancel')).toBeInTheDocument();
 
     // Validation message
@@ -637,7 +637,7 @@ describe('Test review step', () => {
 
     // Footer
     expect(screen.getByText('Save')).toBeInTheDocument();
-    expect(screen.getByText('Back')).toBeEnabled();
+    expect(screen.getByText('Back').closest('button')).toBeEnabled();
     expect(screen.getByText('Cancel')).toBeInTheDocument();
 
     // Click save

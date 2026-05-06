@@ -6,7 +6,7 @@ import {
   ChartGroup,
   ChartLine,
   ChartVoronoiContainer,
-} from '@patternfly/react-charts/victory';
+} from '@patternfly/react-charts';
 import { Title } from '@patternfly/react-core';
 import { HumanizeResult } from '../../types';
 import { useCustomTranslation } from '../../useCustomTranslationHook';

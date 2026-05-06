@@ -369,7 +369,7 @@ export const SubscriptionDetailsTable: React.FC<
 
   return (
     <div className="mco-dashboard__contentColumn">
-      <Text component={ContentVariants.h3}>{t('Subscription details')}</Text>
+      <Content component={ContentVariants.h3}>{t('Subscription details')}</Content>
       <div className="mco-cluster-app__subs-table--width">
         <VirtualizedTable
           data={subscriptionRows}

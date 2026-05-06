@@ -41,7 +41,7 @@ export const TypeaheadDropdown: React.FC<TypeaheadDropdownProps> = ({
   const [isUserSelection, setIsUserSelection] = React.useState(false);
   const selectedItem = items.find((item) => item.value === selected);
   const [inputValue, setInputValue] = React.useState<string>(
-    selectedItem ? selectedItem.children : ''
+    selectedItem ? String(selectedItem.children) : ''
   );
   const [filterValue, setFilterValue] = React.useState<string>('');
   const [focusedItemIndex, setFocusedItemIndex] = React.useState<number | null>(

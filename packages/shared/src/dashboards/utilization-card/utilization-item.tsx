@@ -14,7 +14,7 @@ import {
 import { ByteDataTypes } from '@openshift-console/dynamic-plugin-sdk/lib/api/internal-types';
 import { t_global_color_status_danger_default as dangerColor } from '@patternfly/react-tokens/dist/js/t_global_color_status_danger_default';
 import { t_global_color_status_warning_default as warningColor } from '@patternfly/react-tokens/dist/js/t_global_color_status_warning_default';
-import { ChartThemeColor, ChartLegend } from '@patternfly/react-charts/victory';
+import { ChartThemeColor, ChartLegend } from '@patternfly/react-charts';
 import { useCustomTranslation } from '../../useCustomTranslationHook';
 
 enum AreaChartStatus {

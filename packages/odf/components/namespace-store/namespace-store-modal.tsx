@@ -3,7 +3,7 @@ import { useODFNamespaceSelector } from '@odf/core/redux';
 import { CommonModalProps } from '@odf/shared/modals/common';
 import { ModalBody } from '@odf/shared/modals/Modal';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
-import { Modal, ModalVariant } from '@patternfly/react-core';
+import { Modal, ModalVariant, ModalHeader } from '@patternfly/react-core';
 import NamespaceStoreForm from './namespace-store-form';
 import '../mcg-endpoints/noobaa-provider-endpoints.scss';
 
@@ -18,9 +18,8 @@ const NamespaceStoreModal: React.FC<NamespaceStoreModalProps> = (props) => {
       isOpen={isOpen}
       onClose={closeModal}
       variant={ModalVariant.small}
-      title={t('Create new NamespaceStore')}
-      hasNoBodyWrapper={true}
     >
+      <ModalHeader title={t('Create new NamespaceStore')} />
       <div className="nb-endpoints__modal">
         <ModalBody>
           <p>

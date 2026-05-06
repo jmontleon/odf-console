@@ -256,20 +256,21 @@ const RuleRow: React.FC<RowProps<CORSRule, CustomData>> = ({
       <TableData
         id={tableColumnInfo[6]}
         activeColumnIDs={activeColumnIDs}
-        style={{ textAlign: 'right' }}
       >
-        <ActionsColumn
-          items={getRowActions(
-            t,
-            navigate,
-            launcher,
-            mutate,
-            s3Client,
-            bucketName,
-            ruleName,
-            ruleHash
-          )}
-        />
+        <div style={{ textAlign: 'right' }}>
+          <ActionsColumn
+            items={getRowActions(
+              t,
+              navigate,
+              launcher,
+              mutate,
+              s3Client,
+              bucketName,
+              ruleName,
+              ruleHash
+            )}
+          />
+        </div>
       </TableData>
     </>
   );

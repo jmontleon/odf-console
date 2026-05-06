@@ -1,10 +1,10 @@
 import * as React from 'react';
 import classNames from 'classnames';
 import {
-  ModalBoxBody,
-  ModalBoxBodyProps,
-  ModalBoxFooter,
-  ModalBoxFooterProps,
+  ModalBody as PFModalBody,
+  ModalBodyProps,
+  ModalFooter as PFModalFooter,
+  ModalFooterProps,
   Title,
   TitleSizes,
 } from '@patternfly/react-core';
@@ -16,17 +16,17 @@ export type CommonModalProps<T = {}> = {
   extraProps: T;
 };
 
-export const ModalBody: React.FC<ModalBoxBodyProps> = ({
+export const ModalBody: React.FC<ModalBodyProps> = ({
   children,
   className,
   ...props
 }) => (
-  <ModalBoxBody
+  <PFModalBody
     className={classNames('modal--padding', 'modal--overflow', className)}
     {...props}
   >
     {children}
-  </ModalBoxBody>
+  </PFModalBody>
 );
 
 type ModalHeaderProps = {
@@ -42,15 +42,15 @@ export const ModalHeader: React.FC<ModalHeaderProps> = ({
   </Title>
 );
 
-export const ModalFooter: React.FC<ModalBoxFooterProps> = ({
+export const ModalFooter: React.FC<ModalFooterProps> = ({
   children,
   className,
   ...props
 }) => (
-  <ModalBoxFooter
+  <PFModalFooter
     className={classNames('modalFooter--justifyEnd', className)}
     {...props}
   >
     {children}
-  </ModalBoxFooter>
+  </PFModalFooter>
 );

@@ -1,4 +1,4 @@
-@use '@patternfly/patternfly/sass-utilities/colors' as colors;
+
 
 .nb-resource-providers-card__not-available {
   display: flex;
@@ -24,7 +24,7 @@
 }
 
 .nb-resource-providers-card__row-status-item-text {
-  color: colors.$pf-v5-color-blue-300;
+  color: var(--pf-t--global--color--brand--default);
   margin-left: 0.25em;
 }
 
@@ -33,5 +33,5 @@
 }
 
 .nb-resource-providers-card__status-icon {
-  color: colors.$pf-v5-color-black-700;
+  color: var(--pf-t--global--text--color--subtle);
 }

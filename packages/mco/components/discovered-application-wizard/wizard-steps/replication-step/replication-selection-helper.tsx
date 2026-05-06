@@ -24,38 +24,35 @@ import {
   HelperTextItem,
   Content,
   ContentVariants,
-  SelectList,
+
   SelectOption,
 } from '@patternfly/react-core';
 
 // Get Policy Dropdown Options
-const getPolicyOptions = (policies: PolicyInfo[], t: TFunction) => (
-  <SelectList>
-    {policies.map((policy) => (
-      <SelectOption
-        key={policy.name}
-        value={policy.name}
-        description={
-          policy.schedulingInterval !== '0m'
-            ? t(
-                'Replication type: {{type}}, Interval: {{interval}}, Clusters: {{clusters}}',
-                {
-                  type: REPLICATION_DISPLAY_TEXT(t).async,
-                  interval: policy.schedulingInterval,
-                  clusters: policy.drClusters.join(', '),
-                }
-              )
-            : t('Replication type: {{type}}, Clusters: {{clusters}}', {
-                type: REPLICATION_DISPLAY_TEXT(t).sync,
+const getPolicyOptions = (policies: PolicyInfo[], t: TFunction) =>
+  policies.map((policy) => (
+    <SelectOption
+      key={policy.name}
+      value={policy.name}
+      description={
+        policy.schedulingInterval !== '0m'
+          ? t(
+              'Replication type: {{type}}, Interval: {{interval}}, Clusters: {{clusters}}',
+              {
+                type: REPLICATION_DISPLAY_TEXT(t).async,
+                interval: policy.schedulingInterval,
                 clusters: policy.drClusters.join(', '),
-              })
-        }
-      >
-        {policy.name}
-      </SelectOption>
-    ))}
-  </SelectList>
-);
+              }
+            )
+          : t('Replication type: {{type}}, Clusters: {{clusters}}', {
+              type: REPLICATION_DISPLAY_TEXT(t).sync,
+              clusters: policy.drClusters.join(', '),
+            })
+      }
+    >
+      {policy.name}
+    </SelectOption>
+  ));
 
 // Policy Selection Component
 const PolicySelection: React.FC<PolicySelectionProps> = ({
