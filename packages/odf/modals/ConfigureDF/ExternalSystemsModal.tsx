@@ -85,7 +85,7 @@ const ConfigureExternalSystems: React.FC<ConfigureDFSelectionsProps> = ({
           isDisabled={!isRHCSSupported || hasExternalStorageClusters}
         >
           <CardHeader
-            selectableActions={{onClickAction: () =>
+            selectableActions={{selectableActionId: 'ceph-action', onClickAction: () =>
                 setSelectedOption(ExternalSystemOption.RedHatCeph)}}
           >
             <CardTitle>{t('Red Hat/IBM Ceph Cluster')}</CardTitle>
@@ -119,7 +119,7 @@ const ConfigureExternalSystems: React.FC<ConfigureDFSelectionsProps> = ({
       <FlexItem>
         <Card isClickable id="connect-flash-system">
           <CardHeader
-            selectableActions={{onClickAction: () =>
+            selectableActions={{selectableActionId: 'flash-action', onClickAction: () =>
                 setSelectedOption(ExternalSystemOption.IBMFlash)}}
           >
             <CardTitle>{t('IBM FlashSystem')}</CardTitle>
@@ -158,7 +158,7 @@ const ConfigureExternalSystems: React.FC<ConfigureDFSelectionsProps> = ({
               isDisabled={shouldDisableScale}
             >
               <CardHeader
-                selectableActions={{onClickAction: () =>
+                selectableActions={{selectableActionId: 'scale-action', onClickAction: () =>
                     setSelectedOption(ExternalSystemOption.Scale)}}
               >
                 <CardTitle>{t('IBM Scale')}</CardTitle>
@@ -196,7 +196,7 @@ const ConfigureExternalSystems: React.FC<ConfigureDFSelectionsProps> = ({
               isDisabled={shouldDisableSAN}
             >
               <CardHeader
-                selectableActions={{onClickAction: () =>
+                selectableActions={{selectableActionId: 'san-action', onClickAction: () =>
                     setSelectedOption(ExternalSystemOption.SAN)}}
               >
                 <CardTitle>{t('Storage Area Network')}</CardTitle>

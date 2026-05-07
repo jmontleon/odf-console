@@ -1,11 +1,11 @@
 import * as React from 'react';
-import { t_temp_dev_tbd as dangerColor /* CODEMODS: you should update this color token, original v5 token was global_danger_color_100 */ } from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd";
-import { t_temp_dev_tbd as disabledColor /* CODEMODS: you should update this color token, original v5 token was global_disabled_color_100 */ } from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd";
-import { t_temp_dev_tbd as blueDefaultColor /* CODEMODS: you should update this color token, original v5 token was global_info_color_100 */ } from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd";
-import { t_temp_dev_tbd as GrayInfoColor /* CODEMODS: you should update this color token, original v5 token was global_palette_black_600 */ } from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd";
-import { t_temp_dev_tbd as blueInfoColor /* CODEMODS: you should update this color token, original v5 token was global_palette_blue_300 */ } from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd";
-import { t_temp_dev_tbd as okColor /* CODEMODS: you should update this color token, original v5 token was global_palette_green_500 */ } from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd";
-import { t_temp_dev_tbd as warningColor /* CODEMODS: you should update this color token, original v5 token was global_warning_color_100 */ } from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd";
+import { t_global_color_status_danger_default as dangerColor } from "@patternfly/react-tokens/dist/js/t_global_color_status_danger_default";
+import { t_global_icon_color_disabled as disabledColor } from "@patternfly/react-tokens/dist/js/t_global_icon_color_disabled";
+import { t_global_color_status_info_default as blueDefaultColor } from "@patternfly/react-tokens/dist/js/t_global_color_status_info_default";
+import { t_global_color_nonstatus_gray_300 as GrayInfoColor } from "@patternfly/react-tokens/dist/js/t_global_color_nonstatus_gray_300";
+import { t_global_color_nonstatus_blue_300 as blueInfoColor } from "@patternfly/react-tokens/dist/js/t_global_color_nonstatus_blue_300";
+import { t_global_color_status_success_default as okColor } from "@patternfly/react-tokens/dist/js/t_global_color_status_success_default";
+import { t_global_color_status_warning_default as warningColor } from "@patternfly/react-tokens/dist/js/t_global_color_status_warning_default";
 import {
   CheckCircleIcon,
   InfoCircleIcon,

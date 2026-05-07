@@ -61,7 +61,8 @@ const getOptions = (
   <SelectOption
     key={getUID(drPolicyControlState?.drPlacementControl)}
     value={getName(drPolicyControlState?.drPlacementControl)}
-    isChecked={isValid}
+    hasCheckbox
+    isSelected={isValid}
     isDisabled={!isValid}
     data-test={`option-${getName(drPolicyControlState?.drPlacementControl)}`}
   >

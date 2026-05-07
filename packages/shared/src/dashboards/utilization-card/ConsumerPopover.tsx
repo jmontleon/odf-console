@@ -208,12 +208,12 @@ export const PopoverBody: React.FC<PopoverBodyProps> = React.memo(
     );
 
     const onDropdownChange = React.useCallback(
-      (event: React.SyntheticEvent<HTMLDivElement>) => {
-        event.preventDefault();
-        event.stopPropagation();
+      (event?: React.MouseEvent<Element, MouseEvent>, _value?: any) => {
+        event?.preventDefault();
+        event?.stopPropagation();
         setCurrentConsumer(
           consumers.find(
-            (c) => referenceForModel(c.model) === event?.currentTarget?.id
+            (c) => referenceForModel(c.model) === (event?.currentTarget as HTMLElement)?.id
           )
         );
         setDropdownOpen((o) => !o);

@@ -41,8 +41,8 @@ const StaticDropdown: React.FC<StaticDropdownProps> = ({
   const [selectedItem, setSelectedItem] = React.useState(defaultSelection);
   const [isOpen, setOpen] = React.useState(false);
 
-  const onChange = (event?: React.SyntheticEvent<HTMLDivElement>) => {
-    const key = event?.currentTarget?.id;
+  const onChange = (event?: React.MouseEvent<Element, MouseEvent>, _value?: any) => {
+    const key = (event?.currentTarget as HTMLElement)?.id;
     if (key) {
       setSelectedItem(key);
       onSelect(key);

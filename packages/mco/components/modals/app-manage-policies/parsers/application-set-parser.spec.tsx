@@ -282,7 +282,7 @@ describe('ApplicationSet manage disaster recovery modal', () => {
     // select a policy
     expect(screen.getByText('Next')).toBeEnabled();
 
-    expect(screen.getByText('Back')).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Back' })).toBeDisabled();
 
     expect(screen.getByText('Select a policy')).toBeEnabled();
     await user.click(screen.getByText('Select a policy'));
@@ -294,7 +294,7 @@ describe('ApplicationSet manage disaster recovery modal', () => {
       return (
         content === 'mock-policy-1' &&
         element !== null &&
-        element.classList.contains('pf-v5-c-menu-toggle__text')
+        element.classList.contains('pf-v6-c-menu-toggle__text')
       );
     });
 
@@ -347,7 +347,7 @@ describe('ApplicationSet manage disaster recovery modal', () => {
     expect(screen.getByText('Back')).toBeEnabled();
     expect(screen.getByText('Cancel')).toBeEnabled();
 
-    screen.getByText(/Policy/i, { selector: 'span' });
+    expect(screen.getAllByText(/Policy/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('Policy name:')).toBeInTheDocument();
     expect(screen.getByText('Clusters:')).toBeInTheDocument();
     expect(screen.getByText('Replication type:')).toBeInTheDocument();

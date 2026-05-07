@@ -274,7 +274,6 @@ export const SilenceAlertModal: React.FC<SilenceAlertModalProps> = ({
                 onSelect={handleUnitSelect}
                 onOpenChange={setIsUnitSelectOpen}
                 toggle={unitToggle}
-                isDisabled={isSubmitting}
                 shouldFocusFirstItemOnOpen
                 shouldFocusToggleOnSelect
               >

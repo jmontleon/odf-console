@@ -1,12 +1,10 @@
-@use '@patternfly/patternfly/sass-utilities/colors' as colors;
-
 .nb-buckets-card__buckets-failure-status {
   display: flex;
   flex-shrink: 0;
 }
 
 .nb-buckets-card__buckets-failure-status-count {
-  color: colors.$pf-v5-color-blue-300;
+  color: #2b9af3;
   margin-left: var(--pf-v5-global--spacer--xs);
 }
 

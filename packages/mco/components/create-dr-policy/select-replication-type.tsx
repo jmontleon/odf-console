@@ -75,14 +75,14 @@ export const SelectReplicationType: React.FC<SelectReplicationTypeProps> = ({
 
   const replicationDropdownItems = Object.entries(
     REPLICATION_DISPLAY_TEXT(t)
-  ).map((key, value) => (
+  ).map(([entryKey, entryValue]) => (
     <SelectOption
-      key={key}
-      id={key}
+      key={entryKey}
+      id={entryKey}
       data-test="replication-dropdown-item"
-      value={value}
+      value={entryKey}
     >
-      {value}
+      {entryValue}
     </SelectOption>
   ));
 

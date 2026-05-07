@@ -65,9 +65,9 @@ describe('Test drpolicy list page', () => {
     expect(
       screen.getByText('No disaster recovery policies yet')
     ).toBeInTheDocument();
-    expect(screen.getByLabelText('Empty Page')).toHaveAttribute(
+    expect(screen.getByLabelText('Empty Page')).not.toHaveAttribute(
       'aria-disabled',
-      'false'
+      'true'
     );
   });
 

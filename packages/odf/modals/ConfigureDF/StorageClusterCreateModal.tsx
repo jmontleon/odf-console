@@ -62,7 +62,7 @@ export const ConfigureDFSelections: React.FC<ConfigureDFSelectionsProps> = ({
           data-test="create-storage-cluster"
         >
           <CardHeader
-            selectableActions={{onClickAction: redirectTo(StartingPoint.STORAGE_CLUSTER)}}
+            selectableActions={{selectableActionId: 'storage-cluster', onClickAction: redirectTo(StartingPoint.STORAGE_CLUSTER)}}
           >
             <CardTitle>{t('Create Storage Cluster')}</CardTitle>
           </CardHeader>
@@ -85,7 +85,7 @@ export const ConfigureDFSelections: React.FC<ConfigureDFSelectionsProps> = ({
             className="odf-storage-cluster-create-modal__setup-card"
           >
             <CardHeader
-              selectableActions={{onClickAction: showExternalSystems}}
+              selectableActions={{selectableActionId: 'external-system', onClickAction: showExternalSystems}}
             >
               <CardTitle>{t('Connect to an external system')}</CardTitle>
             </CardHeader>
@@ -108,7 +108,7 @@ export const ConfigureDFSelections: React.FC<ConfigureDFSelectionsProps> = ({
           isClickable
         >
           <CardHeader
-            selectableActions={{onClickAction: redirectTo(StartingPoint.OBJECT_STORAGE)}}
+            selectableActions={{selectableActionId: 'object-storage', onClickAction: redirectTo(StartingPoint.OBJECT_STORAGE)}}
           >
             <CardTitle>{t('Setup Multicloud Object Gateway')}</CardTitle>
           </CardHeader>

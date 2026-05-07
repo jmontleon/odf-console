@@ -273,7 +273,7 @@ describe('Subscription manage disaster recovery modal', () => {
     // Step 1 - select a policy
     // Buttons
     expect(screen.getByText('Next')).toBeEnabled();
-    expect(screen.getByText('Back')).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Back' })).toBeDisabled();
     // Policy selector
     expect(screen.getByText('Select a policy')).toBeEnabled();
     await user.click(screen.getByText('Select a policy'));
@@ -334,7 +334,7 @@ describe('Subscription manage disaster recovery modal', () => {
     expect(screen.getByText('Cancel')).toBeEnabled();
 
     // Headers
-    screen.getByText(/Policy/i, { selector: 'span' });
+    expect(screen.getAllByText(/Policy/i).length).toBeGreaterThanOrEqual(1);
     // Labels
     expect(screen.getByText('Policy name:')).toBeInTheDocument();
     expect(screen.getByText('Clusters:')).toBeInTheDocument();

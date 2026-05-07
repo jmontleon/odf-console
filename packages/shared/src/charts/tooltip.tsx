@@ -1,21 +1,19 @@
 // Mostly just a copy-paste from patternfly.
 import * as React from 'react';
-import { ChartLegendTooltipStyles } from '@patternfly/react-charts/dist/js/components/ChartTheme/ChartStyles';
+import { ChartLegendTooltipStyles } from '@patternfly/react-charts/dist/js/victory/components/ChartTheme/ChartStyles';
 import {
   getLegendTooltipSize,
   getLegendTooltipDataProps,
   getLegendTooltipVisibleData,
   getLegendTooltipVisibleText,
-} from '@patternfly/react-charts/dist/js/components/ChartUtils/chart-tooltip';
+} from '@patternfly/react-charts/dist/js/victory/components/ChartUtils/chart-tooltip';
 import { defaults } from 'lodash-es';
 //@ts-ignore
 import { Helpers } from 'victory-core';
 import {
 	ChartLegendTooltipContentProps,
 	ChartLegendTooltipProps,
-	ChartLegendTooltipLabelProps
-} from '@patternfly/react-charts';
-import {
+	ChartLegendTooltipLabelProps,
 	ChartLegend,
 	ChartLabel,
 	getTheme,
