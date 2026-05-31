@@ -115,7 +115,7 @@ const VolumeSnapshotClassRowGenerator: React.FC<RowGeneratorProps<any>> = ({
 
 export const DistributeResourceModal: React.FC<
   CommonModalProps<{ resource: StorageConsumerKind }>
-> = ({ closeModal, isOpen, extraProps: { resource } }) => {
+> = ({ closeModal, extraProps: { resource } }) => {
   const { t } = useCustomTranslation();
   const [selectedResources, setSelectedResources] =
     React.useState<SelectedResources>({

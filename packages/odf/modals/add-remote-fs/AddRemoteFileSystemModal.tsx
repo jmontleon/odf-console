@@ -26,6 +26,7 @@ import {
   FlexItem,
   Form,
 } from '@patternfly/react-core';
+import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
 
 const FILESYSTEM_NAME_MAX_LENGTH = 63;
 const FILESYSTEM_NAME_MIN_LENGTH = 3;

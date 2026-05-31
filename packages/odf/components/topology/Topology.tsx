@@ -444,11 +444,11 @@ type TopologyProps = {
 };
 
 const Topology: React.FC<TopologyProps> = ({
-  application,
-  model,
-  namespace,
-  onSelect,
-  setVisualization,
+  application: _application,
+  model: _model,
+  namespace: _namespace,
+  onSelect: _onSelect,
+  setVisualization: _setVisualization,
 }) => {
   const { odfNamespace, isODFNsLoaded, odfNsLoadError } =
     useODFNamespaceSelector();
@@ -685,12 +685,12 @@ const TopologyWithErrorHandler: React.FC = () => {
   const { systemFlags } = useODFSystemFlagsSelector();
   const { odfNamespace } = useODFNamespaceSelector();
 
-  const [topologyModel, setTopologyModel] = React.useState<Model>({});
-  const [visualization, setVisualization] =
+  const [topologyModel, _setTopologyModel] = React.useState<Model>({});
+  const [_visualization, setVisualization] =
     React.useState<Visualization | null>(null);
 
   const handleSelect = React.useCallback(
-    (entity?: GraphElement) => {
+    (_entity?: GraphElement) => {
       // no-op: selection is handled internally by Topology
     },
     []

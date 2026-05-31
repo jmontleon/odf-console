@@ -24,6 +24,12 @@ jest.mock('@odf/shared', () => ({
   }),
 }));
 
+// Mock @openshift-console/dynamic-plugin-sdk
+jest.mock('@openshift-console/dynamic-plugin-sdk', () => ({
+  ...jest.requireActual('@openshift-console/dynamic-plugin-sdk'),
+  useModal: jest.fn(() => jest.fn()),
+}));
+
 // Mock console.log to verify redirect logging
 const mockConsoleLog = jest.spyOn(console, 'log').mockImplementation(jest.fn());
 

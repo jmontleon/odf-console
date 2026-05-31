@@ -34,7 +34,7 @@ export const LinkableLegend: React.FC<LinkableLegendProps> = React.memo(
      */
     const customLegend = (
       <>
-        <Tooltip content={datum.link} triggerRef={legendRef} appendTo="inline" />
+        <Tooltip content={datum.link} triggerRef={legendRef} />
         <g ref={legendRef}>
           <ChartLabel
             {...props}

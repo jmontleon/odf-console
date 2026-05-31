@@ -137,7 +137,7 @@ const config: webpack.Configuration & DevServerConfiguration = {
     ],
   },
   plugins: [
-    new ConsoleRemotePlugin(),
+    new ConsoleRemotePlugin({ validateSharedModules: false }),
     new CopyPlugin({
       patterns: [...resolveLocale(__dirname, process.env.I8N_NS || '')],
     }),

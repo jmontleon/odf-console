@@ -9,7 +9,7 @@ import { ListCommandOutput } from '@odf/shared/s3';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import * as _ from 'lodash-es';
-import { TriggerWithOptionsArgs } from 'swr/dist/mutation';
+import { TriggerWithOptionsArgs } from 'swr/mutation';
 import { Button, ButtonVariant } from '@patternfly/react-core';
 import { AngleLeftIcon, AngleRightIcon } from '@patternfly/react-icons';
 

@@ -64,7 +64,7 @@ export const DecoratorWithTooltip: React.FC<{
 
   return (
     <>
-      <Tooltip content={tooltip} triggerRef={decoratorRef} popperProps={{ appendTo: 'inline' }} />
+      <Tooltip content={tooltip} triggerRef={decoratorRef} />
       <Decorator
         innerRef={decoratorRef}
         x={x}

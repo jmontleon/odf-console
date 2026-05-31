@@ -307,7 +307,6 @@ export const Kebab: React.FC<KebabProps> & KebabStaticProperties = ({
           ? 'mouseenter'
           : 'manual'
       }
-      appendTo="inline"
     >
       <Dropdown
         data-test={dataTestId || 'kebab-button'}

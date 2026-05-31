@@ -9,7 +9,6 @@ import {
   Select,
   SelectList,
   SelectOption,
-  SelectOptionProps,
   SelectProps,
 } from '@patternfly/react-core';
 import { WizardDispatch, WizardState } from '../../reducer';

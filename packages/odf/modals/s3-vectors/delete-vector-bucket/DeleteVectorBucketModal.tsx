@@ -24,12 +24,8 @@ import {
   Spinner,
   AlertVariant,
   ButtonVariant,
-  Modal,
-  ModalBody,
-  ModalHeader,
-  ModalFooter,
-  ModalVariant,
 } from '@patternfly/react-core';
+import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
 import { getTextInputLabel } from '../../s3-browser/delete-and-empty-bucket/EmptyBucketModal';
 
 export type VectorBucketsDeleteResponse = {

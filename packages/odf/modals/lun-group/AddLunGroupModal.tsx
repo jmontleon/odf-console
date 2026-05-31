@@ -1,22 +1,15 @@
 import * as React from 'react';
 import { useExistingFileSystemNames } from '@odf/core/components/create-storage-system/external-systems/common/useResourceNameValidation';
 import { LUNsTable } from '@odf/core/components/create-storage-system/external-systems/CreateSANSystem/LUNsTable';
-import {
-  createLocalDisks,
-  createLocalFileSystem,
-  createStorageClass,
-} from '@odf/core/components/create-storage-system/external-systems/CreateSANSystem/payload';
 import { useDeviceFinder } from '@odf/core/components/create-storage-system/external-systems/CreateSANSystem/useDeviceFinder';
 import useSANSystemFormValidation from '@odf/core/components/create-storage-system/external-systems/CreateSANSystem/useFormValidation';
 import { filterUsedDiscoveredDevices } from '@odf/core/components/utils';
-import { DiscoveredDevice, LocalDiskKind } from '@odf/core/types/scale';
-import { ButtonBar } from '@odf/shared/generic/ButtonBar';
+import { LocalDiskKind } from '@odf/core/types/scale';
 import { TextInputWithFieldRequirements } from '@odf/shared/input-with-requirements';
 import { LocalDiskModel } from '@odf/shared/models/scale';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { useK8sWatchResource } from '@openshift-console/dynamic-plugin-sdk';
-import * as _ from 'lodash-es';
-import { Button, ButtonVariant, Form, FormGroup, Modal, ModalBody, ModalFooter, ModalHeader, ModalVariant } from '@patternfly/react-core';
+import { Form, FormGroup, Modal, ModalBody, ModalHeader, ModalVariant } from '@patternfly/react-core';
 
 type AddLunGroupModalProps = {
   isOpen: boolean;
@@ -34,8 +27,6 @@ const AddLunGroupModal: React.FC<AddLunGroupModalProps> = ({
   const [selectedLUNs, setSelectedLUNs] = React.useState<Set<string>>(
     new Set()
   );
-  const [inProgress, setInProgress] = React.useState(false);
-  const [error, setError] = React.useState<Error>(undefined);
   const { deviceFinderLoading, sharedDevices } = useDeviceFinder();
 
   const [disks] = useK8sWatchResource<LocalDiskKind[]>({
@@ -54,35 +45,12 @@ const AddLunGroupModal: React.FC<AddLunGroupModalProps> = ({
   );
 
   // Watch form field
-  const lunGroupName = watch('lunGroupName');
+  void watch('lunGroupName');
 
   const filteredDevices = React.useMemo(
     () => filterUsedDiscoveredDevices(sharedDevices, disks),
     [sharedDevices, disks]
   );
-
-  const createLunGroup = async () => {
-    setInProgress(true);
-    setError(undefined);
-    const selectedLUNsWWNArray = Array.from(selectedLUNs);
-    const selectedLUNsData: DiscoveredDevice[] = filteredDevices.filter(
-      (device) => selectedLUNsWWNArray.includes(device.WWN)
-    );
-    try {
-      const localDisks = await createLocalDisks(selectedLUNsData, t);
-      const fileSystem = await createLocalFileSystem(
-        lunGroupName,
-        localDisks,
-        t
-      );
-      await createStorageClass(fileSystem, t);
-      setInProgress(false);
-      onClose();
-    } catch (err) {
-      setError(err);
-      setInProgress(false);
-    }
-  };
 
   return (
     <Modal
@@ -126,6 +94,7 @@ const AddLunGroupModal: React.FC<AddLunGroupModalProps> = ({
           />
         </FormGroup>
       </Form>
+      </ModalBody>
     </Modal>
   );
 };

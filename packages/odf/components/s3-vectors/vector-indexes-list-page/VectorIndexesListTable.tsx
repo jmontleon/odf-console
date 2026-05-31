@@ -27,7 +27,6 @@ import {
   ActionsColumn,
   IAction,
   TableVariant,
-  Tbody,
   Td,
   Tr,
 } from '@patternfly/react-table';
