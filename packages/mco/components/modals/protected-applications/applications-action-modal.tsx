@@ -5,8 +5,7 @@ import { ArgoApplicationSetKind } from '@odf/mco/types';
 import { ProtectedApplicationViewKind } from '@odf/mco/types/pav';
 import { ApplicationKind, useCustomTranslation } from '@odf/shared';
 import { CommonModalProps } from '@odf/shared/modals';
-import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
-import { Bullseye, Spinner, Alert } from '@patternfly/react-core';
+import { Bullseye, Spinner, Alert, Modal, ModalVariant, ModalBody, ModalHeader } from '@patternfly/react-core';
 import { ArogoApplicationSetParser } from '../app-failover-relocate/parser/argo-application-set-parser';
 import { SubscriptionFailoverRelocateModal } from '../app-failover-relocate/subscriptions/failover-relocate-modal';
 
@@ -27,17 +26,19 @@ export const ApplicationActionModal: React.FC<
         variant={ModalVariant.small}
         isOpen={isOpen}
         onClose={closeModal}
-        title={action}
       >
-        {!loaded ? (
-          <Bullseye>
-            <Spinner size="lg" />
-          </Bullseye>
-        ) : (
-          <Alert variant="danger" title={t('Failed to fetch application')}>
-            {error?.message}
-          </Alert>
-        )}
+        <ModalHeader title={action} />
+        <ModalBody>
+          {!loaded ? (
+            <Bullseye>
+              <Spinner size="lg" />
+            </Bullseye>
+          ) : (
+            <Alert variant="danger" title={t('Failed to fetch application')}>
+              {error?.message}
+            </Alert>
+          )}
+        </ModalBody>
       </Modal>
     );
   }

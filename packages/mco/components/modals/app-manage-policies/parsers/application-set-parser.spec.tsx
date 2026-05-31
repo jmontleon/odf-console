@@ -323,19 +323,14 @@ describe('ApplicationSet manage disaster recovery modal', () => {
       expect(screen.getByText('mock-placement-2')).toBeInTheDocument();
     });
 
-    // Find all dropdown buttons and look for the PVC label selector
-    const allButtons = screen.getAllByRole('button');
-    const labelButtons = allButtons.filter(
-      (btn) =>
-        btn.getAttribute('aria-expanded') !== null &&
-        !btn.textContent?.includes('Next') &&
-        !btn.textContent?.includes('Back') &&
-        !btn.textContent?.includes('Close') &&
-        !btn.textContent?.includes('mock-placement')
+    // Find the PVC label selector dropdown toggle by its input ID
+    const labelInput = document.getElementById(
+      'labels-selection-dropdown-input'
     );
+    const labelToggle = labelInput?.closest('button');
 
-    if (labelButtons.length > 0) {
-      await user.click(labelButtons[labelButtons.length - 1]);
+    if (labelToggle) {
+      await user.click(labelToggle);
       const appLabel = await screen.findByText('app=mock-appset-2');
       await user.click(appLabel);
     }

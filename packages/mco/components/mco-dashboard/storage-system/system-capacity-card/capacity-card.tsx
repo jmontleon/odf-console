@@ -40,8 +40,6 @@ import {
   CardHeader,
   CardBody,
   CardTitle,
-  Flex,
-  FlexItem,
 } from '@patternfly/react-core';
 import { SortByDirection } from '@patternfly/react-table';
 import {
@@ -370,34 +368,34 @@ const SystemCapacityCard: React.FC = () => {
 
   return (
     <Card data-test="capacity-card">
-      <CardHeader>
-        <Flex
-          justifyContent={{ default: 'justifyContentSpaceBetween' }}
-          className="odf-capacityCard__header--width"
-        >
-          <FlexItem>
-            <CardTitle data-test="capacity-card-title">
-              {t('Storage system capacity')}
-            </CardTitle>
-          </FlexItem>
-          <FlexItem>
-            <TextInput
-              data-test="cluster-name-text"
-              placeholder={t('Search by cluster name...')}
-              name="clusterNameText"
-              id="clusterNameText"
-              type="text"
-              className="odf-capacityCard__filter--width"
-              aria-label={t('cluster name search')}
-              onChange={(_event, searchValue: string) => onChange(searchValue)}
-            />
-            <Button
-              icon={<SearchIcon />}
-              variant={ButtonVariant.control}
-              aria-label={t('cluster name search button')}
-            />
-          </FlexItem>
-        </Flex>
+      <CardHeader
+        actions={{
+          actions: (
+            <>
+              <TextInput
+                data-test="cluster-name-text"
+                placeholder={t('Search by cluster name...')}
+                name="clusterNameText"
+                id="clusterNameText"
+                type="text"
+                className="odf-capacityCard__filter--width"
+                aria-label={t('cluster name search')}
+                onChange={(_event, searchValue: string) => onChange(searchValue)}
+              />
+              <Button
+                icon={<SearchIcon />}
+                variant={ButtonVariant.control}
+                aria-label={t('cluster name search button')}
+              />
+            </>
+          ),
+          hasNoOffset: false,
+          className: undefined,
+        }}
+      >
+        <CardTitle data-test="capacity-card-title">
+          {t('Storage system capacity')}
+        </CardTitle>
       </CardHeader>
       <CardBody className="odf-capacityCard__table--overflow">
         {!error && !isLoading && (

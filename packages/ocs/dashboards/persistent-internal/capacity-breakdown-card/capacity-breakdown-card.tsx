@@ -233,10 +233,10 @@ const BreakdownCard: React.FC = () => {
   return (
     <Card>
       <CardHeader>
+        <CardTitle id="breakdown-card-title">
+          <TitleWithHelp />
+        </CardTitle>
         <div className="ceph-capacity-breakdown-card__header">
-          <CardTitle id="breakdown-card-title">
-            <TitleWithHelp />
-          </CardTitle>
           <Select
             id="breakdown-card-metrics-dropdown"
             onSelect={handleMetricsChange}

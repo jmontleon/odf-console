@@ -5,6 +5,7 @@ import {
   MenuToggle,
   MenuToggleElement,
   Select,
+  SelectList,
   SelectOption,
   Content,
   ContentVariants,
@@ -126,12 +127,15 @@ export const KMSConfigure: React.FC<KMSConfigureProps> = ({
           id="kms-provider"
           aria-label={t('kms-provider-name')}
           selected={kmsProvider}
+          popperProps={{ appendTo: 'inline' }}
         >
-          {allowedKMSProviders.map((provider) => (
-            <SelectOption key={provider.value} value={provider.value}>
-              {provider.name}
-            </SelectOption>
-          ))}
+          <SelectList>
+            {allowedKMSProviders.map((provider) => (
+              <SelectOption key={provider.value} value={provider.value}>
+                {provider.name}
+              </SelectOption>
+            ))}
+          </SelectList>
         </Select>
       </FormGroup>
       <Component

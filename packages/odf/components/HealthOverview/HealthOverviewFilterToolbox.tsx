@@ -15,6 +15,7 @@ import {
   TimePicker,
   Tooltip,
 } from '@patternfly/react-core';
+import type { SelectOptionProps } from '@patternfly/react-core';
 import { getTodayDate } from './utils';
 import './health-overview-filter-toolbox.scss';
 
@@ -142,8 +143,8 @@ export const HealthOverviewFilterToolbox: React.FC<
   ];
 
   const onSelect = React.useCallback(
-    (_event: React.MouseEvent | React.ChangeEvent, selection: string) => {
-      onCheckTypeFilterChange(selection);
+    (_event: React.MouseEvent | React.ChangeEvent, selection: SelectOptionProps['value']) => {
+      onCheckTypeFilterChange(selection as string);
       setIsCheckTypeOpen(false);
     },
     [onCheckTypeFilterChange]

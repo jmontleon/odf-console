@@ -39,7 +39,7 @@ describe('Select Nodes Table', () => {
       </BrowserRouter>
     );
 
-    const selectAll = screen.getByRole('checkbox', {
+    const selectAll = screen.getByRole('switch', {
       name: /select all rows/i,
     });
     expect(selectAll).toBeVisible();
@@ -60,7 +60,7 @@ describe('Select Nodes Table', () => {
       </BrowserRouter>
     );
 
-    const selectAll = screen.queryByRole('checkbox', {
+    const selectAll = screen.queryByRole('switch', {
       name: /select all rows/i,
     });
     expect(selectAll).not.toBeInTheDocument();

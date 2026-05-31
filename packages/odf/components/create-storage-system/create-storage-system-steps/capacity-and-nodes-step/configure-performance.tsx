@@ -98,7 +98,7 @@ export const ProfileRequirementsText: React.FC<
         className="pf-v6-u-font-size-sm"
       >
         <div className="pf-v6-u-mb-sm">
-          <span className="pf-v6-u-disabled-color-100">
+          <span className="pf-v6-u-text-color-subtle">
             {t('CPUs required')}:
           </span>{' '}
           <span className="pf-v6-u-font-size-md">
@@ -106,7 +106,7 @@ export const ProfileRequirementsText: React.FC<
           </span>
         </div>
         <div>
-          <span className="pf-v6-u-disabled-color-100">
+          <span className="pf-v6-u-text-color-subtle">
             {t('Memory required')}:
           </span>{' '}
           <span className="pf-v6-u-font-size-md">
@@ -187,7 +187,7 @@ const ConfigurePerformance: React.FC<ConfigurePerformanceProps> = ({
         <Content
           component="p"
           id="configure-performance-desc"
-          className="pf-v6-u-font-size-sm pf-v6-u-disabled-color-100"
+          className="pf-v6-u-font-size-sm pf-v6-u-text-color-subtle"
         >
           {t(
             'Select a profile to customise the performance of the Data Foundation cluster to meet your requirements.'

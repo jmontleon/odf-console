@@ -3,7 +3,6 @@ import { ButtonBar } from '@odf/shared/generic/ButtonBar';
 import { CommonModalProps } from '@odf/shared/modals';
 import { S3VectorsCommands } from '@odf/shared/s3-vectors';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
-import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
 import { Trans } from 'react-i18next';
 import {
   Button,
@@ -11,6 +10,11 @@ import {
   Content,
   ContentVariants,
   FormGroup,
+  Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
+  ModalVariant,
   TextInput,
   TextInputTypes,
   ValidatedOptions,
@@ -70,12 +74,52 @@ const DeleteVectorIndexModal: React.FC<
 
   return (
     <Modal
-      title={t('Delete index permanently?')}
-      titleIconVariant="warning"
       isOpen={isOpen}
       onClose={closeModal}
       variant={ModalVariant.medium}
-      actions={[
+    >
+      <ModalHeader
+        title={t('Delete index permanently?')}
+        titleIconVariant="warning"
+      />
+      <ModalBody>
+        <Content className="text-muted">
+          <Content component={ContentVariants.p}>
+            {t('Deleting a vector index cannot be undone.')}
+          </Content>
+          <Content component={ContentVariants.p}>
+            {t(
+              'All vectors in the index will be permanently removed. If you delete this index, you can create another index with the same name later.'
+            )}
+          </Content>
+        </Content>
+
+        <FormGroup
+          label={
+            <Trans t={t}>
+              <b>
+                To confirm deletion, type <i>{{ indexName }}</i>:
+              </b>
+            </Trans>
+          }
+          className="pf-v6-u-mt-2xl pf-v6-u-mb-sm"
+          fieldId="delete-vector-index-confirm"
+        >
+          <TextInput
+            value={inputValue}
+            type={TextInputTypes.text}
+            onChange={(_event, value) => setInputValue(value)}
+            aria-label={t('Index name input')}
+            validated={
+              inputValue === indexName
+                ? ValidatedOptions.success
+                : ValidatedOptions.default
+            }
+            placeholder={indexName}
+          />
+        </FormGroup>
+      </ModalBody>
+      <ModalFooter>
         <ButtonBar
           key="delete-vector-index-button-bar"
           inProgress={inProgress}
@@ -98,44 +142,8 @@ const DeleteVectorIndexModal: React.FC<
               {t('Cancel')}
             </Button>
           </span>
-        </ButtonBar>,
-      ]}
-    >
-      <Content className="text-muted">
-        <Content component={ContentVariants.p}>
-          {t('Deleting a vector index cannot be undone.')}
-        </Content>
-        <Content component={ContentVariants.p}>
-          {t(
-            'All vectors in the index will be permanently removed. If you delete this index, you can create another index with the same name later.'
-          )}
-        </Content>
-      </Content>
-
-      <FormGroup
-        label={
-          <Trans t={t}>
-            <b>
-              To confirm deletion, type <i>{{ indexName }}</i>:
-            </b>
-          </Trans>
-        }
-        className="pf-v6-u-mt-2xl pf-v6-u-mb-sm"
-        fieldId="delete-vector-index-confirm"
-      >
-        <TextInput
-          value={inputValue}
-          type={TextInputTypes.text}
-          onChange={(_event, value) => setInputValue(value)}
-          aria-label={t('Index name input')}
-          validated={
-            inputValue === indexName
-              ? ValidatedOptions.success
-              : ValidatedOptions.default
-          }
-          placeholder={indexName}
-        />
-      </FormGroup>
+        </ButtonBar>
+      </ModalFooter>
     </Modal>
   );
 };

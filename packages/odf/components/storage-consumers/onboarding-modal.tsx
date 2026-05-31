@@ -388,7 +388,7 @@ const TokenViewBody: React.FC<TokenViewBodyProps> = ({
             </FieldLevelHelp>
           </LevelItem>
           <LevelItem>
-            <span className="pf-v6-u-font-size-sm pf-v6-u-color-200">
+            <span className="pf-v6-u-font-size-sm">
               {t('Generated on')}: {tokenGenerationTimestamp}
             </span>
             <span className="pf-v6-u-ml-sm odf-onboarding-modal__timestamp-icon">

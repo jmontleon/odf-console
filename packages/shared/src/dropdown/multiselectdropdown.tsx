@@ -5,6 +5,7 @@ import {
   LabelGroup,
   Select,
   SelectOption,
+  SelectOptionProps,
   SelectList,
   MenuToggle,
   MenuToggleElement,
@@ -140,7 +141,7 @@ export const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
 
   const onSelect = (
     _event: React.MouseEvent | React.ChangeEvent,
-    value: string
+    value: SelectOptionProps['value']
   ) => {
     let newSelections = [...selections];
     const createVal = newOptionVal;

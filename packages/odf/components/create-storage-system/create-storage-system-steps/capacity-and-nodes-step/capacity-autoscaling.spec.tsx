@@ -3,7 +3,7 @@ import {
   StorageSizeUnit,
   StorageSizeUnitName,
 } from '@odf/shared/types/storage';
-import { Screen, render, screen } from '@testing-library/react';
+import { Screen, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { CapacityAutoScaling } from './capacity-autoscaling';
 
@@ -87,7 +87,7 @@ describe('Capacity Autoscaling', () => {
     });
     await user.click(link);
 
-    expect(getPopover(screen)).toBeVisible();
+    await waitFor(() => expect(getPopover(screen)).toBeVisible());
   });
 
   it('shows enabled checkbox (and required elements) on check', async () => {

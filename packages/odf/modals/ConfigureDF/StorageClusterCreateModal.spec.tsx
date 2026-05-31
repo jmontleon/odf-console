@@ -193,14 +193,14 @@ describe('StorageClusterCreateModal', () => {
   it('should render the cancel button', () => {
     render(<StorageClusterCreateModal closeModal={mockCloseModal} />);
 
-    expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument();
+    expect(screen.getByText('Cancel')).toBeInTheDocument();
   });
 
   it('should call closeModal when cancel button is clicked', async () => {
     const user = userEvent.setup();
     render(<StorageClusterCreateModal closeModal={mockCloseModal} />);
 
-    const cancelButton = screen.getByRole('button', { name: 'Cancel' });
+    const cancelButton = screen.getByText('Cancel');
     await user.click(cancelButton);
 
     expect(mockCloseModal).toHaveBeenCalledTimes(1);

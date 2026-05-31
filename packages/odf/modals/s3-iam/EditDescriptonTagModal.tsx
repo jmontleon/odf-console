@@ -3,7 +3,6 @@ import { useCustomTranslation } from '@odf/shared';
 import { ButtonBar } from '@odf/shared/generic/ButtonBar';
 import { IamCommands } from '@odf/shared/iam';
 import { CommonModalProps } from '@odf/shared/modals';
-import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
 import {
   Button,
   ButtonVariant,
@@ -14,6 +13,11 @@ import {
   FormHelperText,
   HelperText,
   HelperTextItem,
+  Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
+  ModalVariant,
   TextInput,
   TextInputTypes,
   ValidatedOptions,
@@ -88,15 +92,42 @@ const EditDescriptionTagModal: React.FC<
       variant={ModalVariant.medium}
       isOpen={isOpen}
       onClose={handleClose}
-      title={t('Edit description tag')}
-      description={
-        <div className="text-muted">
-          {t(
-            'Description tag will be attached to the access key for this user'
-          )}
-        </div>
-      }
-      actions={[
+    >
+      <ModalHeader
+        title={t('Edit description tag')}
+        description={
+          <div className="text-muted">
+            {t(
+              'Description tag will be attached to the access key for this user'
+            )}
+          </div>
+        }
+      />
+      <ModalBody>
+        <Form>
+          <FormGroup label={t('Description tag')}>
+            <TextInput
+              type={TextInputTypes.text}
+              placeholder={t('Input field')}
+              value={descriptionTagValue}
+              className="pf-v6-u-w-50"
+              validated={validationVariant}
+              onChange={(_event, value) => {
+                setDescriptionTagValue(value);
+              }}
+            />
+
+            <FormHelperText>
+              <HelperText>
+                <HelperTextItem variant={validationVariant}>
+                  {helperText}
+                </HelperTextItem>
+              </HelperText>
+            </FormHelperText>
+          </FormGroup>
+        </Form>
+      </ModalBody>
+      <ModalFooter>
         <ButtonBar
           className="pf-v6-u-w-100"
           inProgress={inProgress}
@@ -124,31 +155,8 @@ const EditDescriptionTagModal: React.FC<
               />
             </FlexItem>
           </Flex>
-        </ButtonBar>,
-      ]}
-    >
-      <Form>
-        <FormGroup label={t('Description tag')}>
-          <TextInput
-            type={TextInputTypes.text}
-            placeholder={t('Input field')}
-            value={descriptionTagValue}
-            className="pf-v6-u-w-50"
-            validated={validationVariant}
-            onChange={(_event, value) => {
-              setDescriptionTagValue(value);
-            }}
-          />
-
-          <FormHelperText>
-            <HelperText>
-              <HelperTextItem variant={validationVariant}>
-                {helperText}
-              </HelperTextItem>
-            </HelperText>
-          </FormHelperText>
-        </FormGroup>
-      </Form>
+        </ButtonBar>
+      </ModalFooter>
     </Modal>
   );
 };

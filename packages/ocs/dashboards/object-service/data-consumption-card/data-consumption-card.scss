@@ -21,10 +21,6 @@
   &--margin {
     margin-right: var(--pf-t--global--spacer--xs);
   }
-  /* Override Options Menu item style to make it similar to Select Menu */
-  .pf-v6-c-options-menu {
-    --pf-v6-c-menu__item--PaddingInlineStart: 0;
-  }
 }
 
 .nb-data-consumption-card__options-menu > button {

@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { GreenCheckCircleIcon, useCustomTranslation } from '@odf/shared';
 import { CommonModalProps } from '@odf/shared/modals';
-import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
 import { useNavigate } from 'react-router-dom-v5-compat';
 import {
   Form,
@@ -15,6 +14,11 @@ import {
   Label,
   Flex,
   FlexItem,
+  Modal,
+  ModalBody,
+  ModalHeader,
+  ModalFooter,
+  ModalVariant,
 } from '@patternfly/react-core';
 import { CopyIcon, EyeIcon, EyeSlashIcon } from '@patternfly/react-icons';
 
@@ -65,85 +69,89 @@ export const AccessKeySecretKeyDisplayModal: React.FC<
       variant={ModalVariant.medium}
       isOpen={isOpen}
       onClose={handleClose}
-      title={
-        <Title headingLevel="h2">
-          <GreenCheckCircleIcon className="pf-v6-u-mr-sm" />
-          {t(title)}
-        </Title>
-      }
-      actions={[
+    >
+      <ModalHeader
+        title={
+          <Title headingLevel="h2">
+            <GreenCheckCircleIcon className="pf-v6-u-mr-sm" />
+            {t(title)}
+          </Title>
+        }
+      />
+      <ModalBody>
+        <Form>
+          <Alert
+            variant="warning"
+            title={t(
+              'Important: Download or copy the Secret key as it will be not be displayed again.'
+            )}
+            actionLinks={
+              <Button variant="link" onClick={handleDownload}>
+                <span style={{ textDecoration: 'underline' }}>
+                  {t('Download secret key')}
+                </span>
+              </Button>
+            }
+          />
+          <FormSection title={t('Access key information')} titleElement="div">
+            <FormGroup
+              label={
+                <>
+                  {t('Access key ')}
+                  <Label
+                    className="pf-v6-u-ml-xs"
+                    icon={<GreenCheckCircleIcon />}
+                    color="green"
+                  >
+                    {t('Active')}
+                  </Label>
+                  <Label className="pf-v6-u-ml-sm" color="teal">
+                    {t('Primary')}
+                  </Label>
+                </>
+              }
+            >
+              <TextInput readOnly readOnlyVariant="plain" value={AccessKeyId} />
+            </FormGroup>
+            <FormGroup label={t('Secret key')}>
+              <Flex spaceItems={{ default: 'spaceItemsNone' }}>
+                <FlexItem>
+                  <TextInput
+                    readOnly
+                    readOnlyVariant="plain"
+                    value={!hide ? SecretKey : '*'.repeat(SecretKey.length)}
+                  />
+                </FlexItem>
+                <FlexItem>
+                  <Button
+                    icon={hide ? <EyeIcon /> : <EyeSlashIcon />}
+                    variant="plain"
+                    onClick={() => {
+                      setHide(!hide);
+                    }}
+                  />
+                </FlexItem>
+                <FlexItem>
+                  <Button
+                    icon={<CopyIcon />}
+                    variant="plain"
+                    onClick={handleCopy}
+                  />
+                </FlexItem>
+              </Flex>
+            </FormGroup>
+          </FormSection>
+        </Form>
+      </ModalBody>
+      <ModalFooter>
         <Button
           key="close"
           variant={ButtonVariant.secondary}
           onClick={handleClose}
         >
           {t(buttonText)}
-        </Button>,
-      ]}
-    >
-      <Form>
-        <Alert
-          variant="warning"
-          title={t(
-            'Important: Download or copy the Secret key as it will be not be displayed again.'
-          )}
-          actionLinks={
-            <Button variant="link" onClick={handleDownload}>
-              <span style={{ textDecoration: 'underline' }}>
-                {t('Download secret key')}
-              </span>
-            </Button>
-          }
-        />
-        <FormSection title={t('Access key information')} titleElement="div">
-          <FormGroup
-            label={
-              <>
-                {t('Access key ')}
-                <Label
-                  className="pf-v6-u-ml-xs"
-                  icon={<GreenCheckCircleIcon />}
-                  color="green"
-                >
-                  {t('Active')}
-                </Label>
-                <Label className="pf-v6-u-ml-sm" color="teal">
-                  {t('Primary')}
-                </Label>
-              </>
-            }
-          >
-            <TextInput readOnly readOnlyVariant="plain" value={AccessKeyId} />
-          </FormGroup>
-          <FormGroup label={t('Secret key')}>
-            <Flex spaceItems={{ default: 'spaceItemsNone' }}>
-              <FlexItem>
-                <TextInput
-                  readOnly
-                  readOnlyVariant="plain"
-                  value={!hide ? SecretKey : '*'.repeat(SecretKey.length)}
-                />
-              </FlexItem>
-              <FlexItem>
-                <Button
-                  icon={hide ? <EyeIcon /> : <EyeSlashIcon />}
-                  variant="plain"
-                  onClick={() => {
-                    setHide(!hide);
-                  }}
-                />
-              </FlexItem>
-              <FlexItem>
-                <Button
-                  icon={<CopyIcon />}
-                  variant="plain"
-                  onClick={handleCopy}
-                />
-              </FlexItem>
-            </Flex>
-          </FormGroup>
-        </FormSection>
-      </Form>
+        </Button>
+      </ModalFooter>
     </Modal>
   );
 };

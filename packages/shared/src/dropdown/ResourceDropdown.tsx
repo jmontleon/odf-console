@@ -277,15 +277,17 @@ const ResourceDropdown: ResourceDropdown = <T extends unknown>({
         toggle={toggle}
         isOpen={isOpen}
         onOpenChange={(open: boolean) => setOpen(open)}
-        popperProps={{ width: 'trigger' }}
+        popperProps={{ width: 'trigger', appendTo: 'inline' }}
       >
         <DropdownList>
-          <TextInput
-            id="search-bar"
-            value={searchText}
-            onChange={(_event, val) => setSearchText(val)}
-            autoComplete="off"
-          />
+          <DropdownItem isAriaDisabled>
+            <TextInput
+              id="search-bar"
+              value={searchText}
+              onChange={(_event, val) => setSearchText(val)}
+              autoComplete="off"
+            />
+          </DropdownItem>
           {dropdownItems}
         </DropdownList>
       </Dropdown>
@@ -469,15 +471,17 @@ export const ResourcesDropdown: ResourcesDropdown = <T extends unknown>({
         toggle={toggle}
         isOpen={isOpen}
         onOpenChange={(open: boolean) => setOpen(open)}
-        popperProps={{ width: 'trigger' }}
+        popperProps={{ width: 'trigger', appendTo: 'inline' }}
       >
         <DropdownList>
-          <TextInput
-            id="search-bar"
-            value={searchText}
-            onChange={(_event, val) => setSearchText(val)}
-            autoComplete="off"
-          />
+          <DropdownItem isAriaDisabled>
+            <TextInput
+              id="search-bar"
+              value={searchText}
+              onChange={(_event, val) => setSearchText(val)}
+              autoComplete="off"
+            />
+          </DropdownItem>
           {dropdownItems}
         </DropdownList>
       </Dropdown>

@@ -9,7 +9,7 @@ import { CommonModalProps } from '@odf/shared/modals';
 import { S3Commands } from '@odf/shared/s3';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { LaunchModal } from '@openshift-console/dynamic-plugin-sdk/lib/app/modal-support/ModalProvider';
-import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
+
 import { Trans } from 'react-i18next';
 import { useNavigate } from 'react-router-dom-v5-compat';
 import useSWR from 'swr';
@@ -26,6 +26,11 @@ import {
   AlertVariant,
   AlertActionLink,
   ButtonVariant,
+  Modal,
+  ModalBody,
+  ModalHeader,
+  ModalFooter,
+  ModalVariant,
 } from '@patternfly/react-core';
 import { BUCKETS_BASE_ROUTE } from '../../../constants';
 import { EmptyBucketResponse, getTextInputLabel } from './EmptyBucketModal';
@@ -103,12 +108,105 @@ const DeleteBucketModal: React.FC<CommonModalProps<DeleteBucketModalProps>> = ({
 
   return (
     <Modal
-      title={t('Delete bucket permanently?')}
-      titleIconVariant="warning"
       isOpen={isOpen}
       onClose={closeModal}
       variant={ModalVariant.medium}
-      actions={[
+    >
+      <ModalHeader
+        title={t('Delete bucket permanently?')}
+        titleIconVariant="warning"
+      />
+      <ModalBody>
+        {isChecking ? (
+          <Spinner size="md" className="pf-v6-u-mb-md" />
+        ) : (
+          hasObjects && (
+            <Alert
+              variant={AlertVariant.danger}
+              isInline
+              title={t('Cannot delete this bucket: it is not empty')}
+              className="co-alert pf-v6-u-mb-md"
+              actionLinks={
+                <AlertActionLink
+                  onClick={() =>
+                    launcher(LazyEmptyBucketModal, {
+                      isOpen: true,
+                      extraProps: {
+                        bucketName,
+                        s3Client,
+                        refreshTokens,
+                        setEmptyBucketResponse,
+                      },
+                    })
+                  }
+                >
+                  {t('Empty bucket')}
+                </AlertActionLink>
+              }
+            >
+              <p>
+                <Trans t={t}>
+                  Bucket must be empty before it can be deleted. Use the{' '}
+                  <b>Empty bucket</b> configuration to erase all the contents
+                  i.e. <i>objects</i> of the bucket and try again.
+                </Trans>
+              </p>
+            </Alert>
+          )
+        )}
+        <Content className="text-muted">
+          <Content component={ContentVariants.p}>
+            {t('Deleting a bucket cannot be undone.')}
+          </Content>
+          <Content component={ContentVariants.p}>
+            {t(
+              'Bucket names are unique. If you delete a bucket, another S3 user can use the name.'
+            )}
+          </Content>
+        </Content>
+        {isCreatedByOBC && (
+          <Alert
+            title={t('Delete OBC')}
+            variant={AlertVariant.warning}
+            className="pf-v6-u-mt-md"
+            isInline
+          >
+            {t(
+              'NooBaa does not automatically delete the OBC if a bucket is deleted. Make sure you delete the corresponding OBC'
+            )}
+          </Alert>
+        )}
+
+        <FormGroup
+          label={getTextInputLabel(t, bucketName)}
+          className="pf-v6-u-mt-2xl pf-v6-u-mb-sm"
+          fieldId="delete-bucket"
+        >
+          <TextInput
+            value={inputValue}
+            type={TextInputTypes.text}
+            onChange={(_event, value) => setInputValue(value)}
+            aria-label={t('Bucket name input')}
+            validated={
+              inputValue === bucketName
+                ? ValidatedOptions.success
+                : ValidatedOptions.default
+            }
+            placeholder={bucketName}
+          />
+        </FormGroup>
+        {(error || deleteError) && (
+          <Alert
+            variant={AlertVariant.danger}
+            isInline
+            title={t('Error')}
+            className="pf-v6-u-mt-md"
+          >
+            {error?.message || deleteError?.message}
+          </Alert>
+        )}
+      </ModalBody>
+      <ModalFooter>
         <div>
           {inProgress && (
             <Content component="p" className="text-muted pf-v6-u-mb-sm">
@@ -134,97 +232,8 @@ const DeleteBucketModal: React.FC<CommonModalProps<DeleteBucketModalProps>> = ({
           >
             {t('Cancel')}
           </Button>
-        </div>,
-      ]}
-    >
-      {isChecking ? (
-        <Spinner size="md" className="pf-v6-u-mb-md" />
-      ) : (
-        hasObjects && (
-          <Alert
-            variant={AlertVariant.danger}
-            isInline
-            title={t('Cannot delete this bucket: it is not empty')}
-            className="co-alert pf-v6-u-mb-md"
-            actionLinks={
-              <AlertActionLink
-                onClick={() =>
-                  launcher(LazyEmptyBucketModal, {
-                    isOpen: true,
-                    extraProps: {
-                      bucketName,
-                      s3Client,
-                      refreshTokens,
-                      setEmptyBucketResponse,
-                    },
-                  })
-                }
-              >
-                {t('Empty bucket')}
-              </AlertActionLink>
-            }
-          >
-            <p>
-              <Trans t={t}>
-                Bucket must be empty before it can be deleted. Use the{' '}
-                <b>Empty bucket</b> configuration to erase all the contents i.e.{' '}
-                <i>objects</i> of the bucket and try again.
-              </Trans>
-            </p>
-          </Alert>
-        )
-      )}
-      <Content className="text-muted">
-        <Content component={ContentVariants.p}>
-          {t('Deleting a bucket cannot be undone.')}
-        </Content>
-        <Content component={ContentVariants.p}>
-          {t(
-            'Bucket names are unique. If you delete a bucket, another S3 user can use the name.'
-          )}
-        </Content>
-      </Content>
-      {isCreatedByOBC && (
-        <Alert
-          title={t('Delete OBC')}
-          variant={AlertVariant.warning}
-          className="pf-v6-u-mt-md"
-          isInline
-        >
-          {t(
-            'NooBaa does not automatically delete the OBC if a bucket is deleted. Make sure you delete the corresponding OBC'
-          )}
-        </Alert>
-      )}
-
-      <FormGroup
-        label={getTextInputLabel(t, bucketName)}
-        className="pf-v6-u-mt-2xl pf-v6-u-mb-sm"
-        fieldId="delete-bucket"
-      >
-        <TextInput
-          value={inputValue}
-          type={TextInputTypes.text}
-          onChange={(_event, value) => setInputValue(value)}
-          aria-label={t('Bucket name input')}
-          validated={
-            inputValue === bucketName
-              ? ValidatedOptions.success
-              : ValidatedOptions.default
-          }
-          placeholder={bucketName}
-        />
-      </FormGroup>
-      {(error || deleteError) && (
-        <Alert
-          variant={AlertVariant.danger}
-          isInline
-          title={t('Error')}
-          className="pf-v6-u-mt-md"
-        >
-          {error?.message || deleteError?.message}
-        </Alert>
-      )}
+        </div>
+      </ModalFooter>
     </Modal>
   );
 };

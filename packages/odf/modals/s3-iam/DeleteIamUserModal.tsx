@@ -9,7 +9,6 @@ import { ButtonBar } from '@odf/shared/generic/ButtonBar';
 import { IamCommands } from '@odf/shared/iam';
 import { CommonModalProps } from '@odf/shared/modals';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
-import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
 import * as _ from 'lodash-es';
 import { Trans } from 'react-i18next';
 import { TFunction } from 'react-i18next';
@@ -28,6 +27,11 @@ import {
   List,
   ListItem,
   AlertActionLink,
+  Modal,
+  ModalVariant,
+  ModalBody,
+  ModalHeader,
+  ModalFooter,
 } from '@patternfly/react-core';
 import { Table, Thead, Tr, Th, Tbody, Td } from '@patternfly/react-table';
 import { useUserAccessKeys } from '../../components/s3-iam/hooks/useUserAccessKeys';
@@ -177,15 +181,103 @@ export const DeleteIamUserModal: React.FC<
   };
   return (
     <Modal
-      title={t('Delete user?')}
-      titleIconVariant="danger"
       isOpen={isOpen}
       onClose={closeModal}
-      description={getDescription(t)}
       variant={ModalVariant.medium}
-      actions={[
+    >
+      <ModalHeader
+        title={t('Delete user?')}
+        titleIconVariant="danger"
+        description={getDescription(t)}
+      />
+      <ModalBody>
+        <Table variant="compact" borders={true} className="pf-v6-u-mb-md">
+          <Thead>
+            <Tr>
+              <Th>{t('User name')}</Th>
+              <Th>{t('Creation date')}</Th>
+              <Th>{t('Last activity')}</Th>
+            </Tr>
+          </Thead>
+          <Tbody>
+            <Tr>
+              <Td dataLabel={t('User name')}>{userName || DASH}</Td>
+              <Td dataLabel={t('Creation date')}>{creationDate}</Td>
+              <Td dataLabel={t('Last activity')}>{lastUsed}</Td>
+            </Tr>
+          </Tbody>
+        </Table>
+        {isChecking ? (
+          <Spinner size="md" className="pf-v6-u-mb-md" />
+        ) : (
+          hasAccessKeys &&
+          !deleteSuccess && (
+            <FlexItem>
+              <Alert
+                variant="warning"
+                isInline
+                title={t('User has one or more access keys')}
+                actionLinks={
+                  <AlertActionLink
+                    onClick={onDeleteAccessKeys}
+                    isDisabled={inProgress}
+                  >
+                    {t('Delete access keys')}
+                  </AlertActionLink>
+                }
+              >
+                <Content component="p">
+                  {t('IAM user has {{count}} access keys', {
+                    count: iamAccessKeys.length,
+                  })}
+                </Content>
+                <List component="ol" className="pf-v6-u-mt-sm">
+                  {iamAccessKeys.map(
+                    (accessKey) =>
+                      accessKey.Status === AccessKeyStatus.ACTIVE && (
+                        <ListItem key={accessKey.AccessKeyId}>
+                          {accessKey.AccessKeyId}
+                        </ListItem>
+                      )
+                  )}
+                </List>
+                <Content component="p" className="pf-v6-u-mt-md">
+                  <b>
+                    {t(
+                      'You must delete the access keys before deleting this user'
+                    )}
+                  </b>
+                </Content>
+              </Alert>
+            </FlexItem>
+          )
+        )}
+        {deleteSuccess && (
+          <Alert
+            variant={AlertVariant.success}
+            isInline
+            title={t('Access keys deleted successfully')}
+            className="co-alert pf-v6-u-mb-md"
+          >
+            <p>{t('All access keys assigned to the user have been deleted')}</p>
+          </Alert>
+        )}
+        <FormGroup
+          label={getTextInputLabel(t)}
+          className="pf-v6-u-mt-lg pf-v6-u-mb-sm"
+          fieldId="delete-user"
+        >
+          <TextInput
+            value={deleteText}
+            id="delete-user"
+            onChange={(_event, value) => setDeleteText(value)}
+            type={TextInputTypes.text}
+            placeholder={t('delete')}
+          />
+        </FormGroup>
+      </ModalBody>
+      <ModalFooter>
         <ButtonBar
-          key="actions"
           inProgress={inProgress}
           errorMessage={error?.message || fetchError?.message}
         >
@@ -207,93 +299,8 @@ export const DeleteIamUserModal: React.FC<
               {t('Cancel')}
             </Button>
           </span>
-        </ButtonBar>,
-      ]}
-    >
-      <Table variant="compact" borders={true} className="pf-v6-u-mb-md">
-        <Thead>
-          <Tr>
-            <Th>{t('User name')}</Th>
-            <Th>{t('Creation date')}</Th>
-            <Th>{t('Last activity')}</Th>
-          </Tr>
-        </Thead>
-        <Tbody>
-          <Tr>
-            <Td dataLabel={t('User name')}>{userName || DASH}</Td>
-            <Td dataLabel={t('Creation date')}>{creationDate}</Td>
-            <Td dataLabel={t('Last activity')}>{lastUsed}</Td>
-          </Tr>
-        </Tbody>
-      </Table>
-      {isChecking ? (
-        <Spinner size="md" className="pf-v6-u-mb-md" />
-      ) : (
-        hasAccessKeys &&
-        !deleteSuccess && (
-          <FlexItem>
-            <Alert
-              variant="warning"
-              isInline
-              title={t('User has one or more access keys')}
-              actionLinks={
-                <AlertActionLink
-                  onClick={onDeleteAccessKeys}
-                  isDisabled={inProgress}
-                >
-                  {t('Delete access keys')}
-                </AlertActionLink>
-              }
-            >
-              <Content component="p">
-                {t('IAM user has {{count}} access keys', {
-                  count: iamAccessKeys.length,
-                })}
-              </Content>
-              <List component="ol" className="pf-v6-u-mt-sm">
-                {iamAccessKeys.map(
-                  (accessKey) =>
-                    accessKey.Status === AccessKeyStatus.ACTIVE && (
-                      <ListItem key={accessKey.AccessKeyId}>
-                        {accessKey.AccessKeyId}
-                      </ListItem>
-                    )
-                )}
-              </List>
-              <Content component="p" className="pf-v6-u-mt-md">
-                <b>
-                  {t(
-                    'You must delete the access keys before deleting this user'
-                  )}
-                </b>
-              </Content>
-            </Alert>
-          </FlexItem>
-        )
-      )}
-      {deleteSuccess && (
-        <Alert
-          variant={AlertVariant.success}
-          isInline
-          title={t('Access keys deleted successfully')}
-          className="co-alert pf-v6-u-mb-md"
-        >
-          <p>{t('All access keys assigned to the user have been deleted')}</p>
-        </Alert>
-      )}
-      <FormGroup
-        label={getTextInputLabel(t)}
-        className="pf-v6-u-mt-lg pf-v6-u-mb-sm"
-        fieldId="delete-user"
-      >
-        <TextInput
-          value={deleteText}
-          id="delete-user"
-          onChange={(_event, value) => setDeleteText(value)}
-          type={TextInputTypes.text}
-          placeholder={t('delete')}
-        />
-      </FormGroup>
+        </ButtonBar>
+      </ModalFooter>
     </Modal>
   );
 };

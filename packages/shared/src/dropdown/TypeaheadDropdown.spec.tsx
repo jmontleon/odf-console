@@ -5,7 +5,7 @@ import { SelectOptionProps } from '@patternfly/react-core';
 import { TypeaheadDropdown } from './TypeaheadDropdown';
 
 const getOption = (rtlScreen: Screen, name: ReactNode) =>
-  rtlScreen.queryByRole('option', {
+  rtlScreen.queryByRole('menuitem', {
     name: new RegExp(name as string, 'i'),
   });
 const getTypeaheadDropdown = (rtlScreen: Screen) =>

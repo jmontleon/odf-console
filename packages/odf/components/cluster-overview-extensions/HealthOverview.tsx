@@ -75,22 +75,24 @@ export const StoragePopover: React.FC<PrometheusHealthPopupProps> = ({
 
   return (
     <Stack hasGutter>
-      <StackItem>
-        {t(
+      <StackItem
+        component={t(
           "Storage status represents the health status of Data Foundation's StorageCluster."
         )}
-      </StackItem>
-      <StackItem>
-        <StatusPopupSection
-          firstColumn={t('Provider')}
-          secondColumn={t('Health')}
-        >
-          <div className="odf-status-popup__row">
-            <Link to="/odf/overview">{operatorName}</Link>
-            {healthStateMapping[healthStatus]?.icon}
-          </div>
-        </StatusPopupSection>
-      </StackItem>
+      />
+      <StackItem
+        component={
+          <StatusPopupSection
+            firstColumn={t('Provider')}
+            secondColumn={t('Health')}
+          >
+            <div className="odf-status-popup__row">
+              <Link to="/odf/overview">{operatorName}</Link>
+              {healthStateMapping[healthStatus]?.icon}
+            </div>
+          </StatusPopupSection>
+        }
+      />
     </Stack>
   );
 };

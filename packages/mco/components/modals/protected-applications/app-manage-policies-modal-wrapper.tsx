@@ -2,8 +2,7 @@ import * as React from 'react';
 import { useApplicationFromPAV } from '@odf/mco/hooks/use-application-pav';
 import { ProtectedApplicationViewKind } from '@odf/mco/types/pav';
 import { CommonModalProps } from '@odf/shared/modals';
-import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
-import { Bullseye, Spinner, Alert } from '@patternfly/react-core';
+import { Bullseye, Spinner, Alert, Modal, ModalVariant, ModalBody, ModalHeader } from '@patternfly/react-core';
 import { AppManagePoliciesModal } from '../app-manage-policies/app-manage-policies-modal';
 
 type AppManagePoliciesModalWrapperProps = {
@@ -21,17 +20,19 @@ export const AppManagePoliciesModalWrapper: React.FC<
         variant={ModalVariant.small}
         isOpen={isOpen}
         onClose={closeModal}
-        title="Manage disaster recovery"
       >
-        {!loaded ? (
-          <Bullseye>
-            <Spinner size="lg" />
-          </Bullseye>
-        ) : (
-          <Alert variant="danger" title="Failed to fetch application">
-            {error?.message}
-          </Alert>
-        )}
+        <ModalHeader title="Manage disaster recovery" />
+        <ModalBody>
+          {!loaded ? (
+            <Bullseye>
+              <Spinner size="lg" />
+            </Bullseye>
+          ) : (
+            <Alert variant="danger" title="Failed to fetch application">
+              {error?.message}
+            </Alert>
+          )}
+        </ModalBody>
       </Modal>
     );
   }

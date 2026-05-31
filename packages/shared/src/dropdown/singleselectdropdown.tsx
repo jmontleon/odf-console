@@ -4,6 +4,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
   MenuToggle,
   MenuToggleElement,
   MenuToggleStatus,
@@ -109,7 +110,7 @@ export const SingleSelectDropdown: React.FC<SingleSelectDropdownProps> = ({
       : filteredOptions;
 
   const onSelect = React.useCallback(
-    (_event: React.MouseEvent | React.ChangeEvent, selection: string) => {
+    (_event: React.MouseEvent | React.ChangeEvent, selection: SelectOptionProps['value']) => {
       /**
        * For case when the dropdownitem that we want to show on UI (label)
        * and its corresponding value that we want to store in the redux-state is different.
@@ -239,7 +240,7 @@ export const SingleSelectDropdown: React.FC<SingleSelectDropdownProps> = ({
         onOpenChange={(open) => setIsOpen(open)}
         toggle={toggle}
         shouldFocusToggleOnSelect
-        popperProps={{ width: 'trigger' }}
+        popperProps={{ width: 'trigger', appendTo: 'inline' }}
       >
         <SelectList>{allOptions}</SelectList>
       </Select>

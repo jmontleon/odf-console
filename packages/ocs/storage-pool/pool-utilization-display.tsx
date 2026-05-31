@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { Flex } from '@patternfly/react-core';
 import { Popover } from '@patternfly/react-core';
 import { Button } from '@patternfly/react-core';
 import {
@@ -50,20 +49,20 @@ export const PoolUtilizationDisplay: React.FC<{
       hasAutoWidth
       triggerAction="hover"
     >
-      <Button variant="link" className="pf-v6-u-text-align-left pf-v6-u-w-100">
-        <Flex
-          alignItems={{ default: 'alignItemsCenter' }}
-          spaceItems={{ default: 'spaceItemsSm' }}
-        >
-          {isCritical ? (
-            <ExclamationCircleIcon className="pf-v6-u-danger-color-100" />
+      <Button
+        variant="link"
+        className="pf-v6-u-text-align-start pf-v6-u-w-100"
+        icon={
+          isCritical ? (
+            <ExclamationCircleIcon className="pf-v6-u-icon-color-status-danger" />
           ) : (
-            <ExclamationTriangleIcon className="pf-v6-u-warning-color-100" />
-          )}
-          <span className="pf-v6-u-word-break-break-word">
-            {usedCapacityDisplay} ({utilizationPercentage.toFixed(1)}%)
-          </span>
-        </Flex>
+            <ExclamationTriangleIcon className="pf-v6-u-icon-color-status-warning" />
+          )
+        }
+      >
+        <span className="pf-v6-u-word-break-break-word">
+          {usedCapacityDisplay} ({utilizationPercentage.toFixed(1)}%)
+        </span>
       </Button>
     </Popover>
   );

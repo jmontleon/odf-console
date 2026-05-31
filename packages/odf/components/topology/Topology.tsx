@@ -41,7 +41,6 @@ import {
   ButtonVariant,
   EmptyState,
   EmptyStateBody,
-  Title,
 } from '@patternfly/react-core';
 import { ArrowCircleLeftIcon, TopologyIcon } from '@patternfly/react-icons';
 import {
@@ -50,6 +49,8 @@ import {
   LabelPosition,
   NodeShape,
   GraphElement,
+  Model,
+  Visualization,
 } from '@patternfly/react-topology';
 import { cephStorageLabel, CREATE_SS_PAGE_URL } from '../../constants';
 import {
@@ -434,7 +435,21 @@ const TopologyViewComponent: React.FC = () => {
   );
 };
 
-const Topology: React.FC = () => {
+type TopologyProps = {
+  application: string;
+  model: Model;
+  namespace: string;
+  onSelect: (entity?: GraphElement) => void;
+  setVisualization: (vis: Visualization) => void;
+};
+
+const Topology: React.FC<TopologyProps> = ({
+  application,
+  model,
+  namespace,
+  onSelect,
+  setVisualization,
+}) => {
   const { odfNamespace, isODFNsLoaded, odfNsLoadError } =
     useODFNamespaceSelector();
 
@@ -647,12 +662,11 @@ const TopologyViewErrorMessage: React.FC<TopologyViewErrorMessageProps> = ({
   const hideCreateSSOption = (isExternalMode && !isInternalMode) || !isNsSafe;
   return (
     <EmptyState
+      headingLevel="h4"
       titleText={
-        <Title headingLevel="h4" size="lg">
-          {isExternalMode
-            ? t('Topology view is not supported for External mode')
-            : t('No StorageCluster found')}
-        </Title>
+        isExternalMode
+          ? t('Topology view is not supported for External mode')
+          : t('No StorageCluster found')
       }
       icon={TopologyIcon}
     >
@@ -669,6 +683,25 @@ const TopologyViewErrorMessage: React.FC<TopologyViewErrorMessageProps> = ({
 
 const TopologyWithErrorHandler: React.FC = () => {
   const { systemFlags } = useODFSystemFlagsSelector();
+  const { odfNamespace } = useODFNamespaceSelector();
+
+  const [topologyModel, setTopologyModel] = React.useState<Model>({});
+  const [visualization, setVisualization] =
+    React.useState<Visualization | null>(null);
+
+  const handleSelect = React.useCallback(
+    (entity?: GraphElement) => {
+      // no-op: selection is handled internally by Topology
+    },
+    []
+  );
+
+  const handleSetVisualization = React.useCallback(
+    (vis: Visualization) => {
+      setVisualization(vis);
+    },
+    []
+  );
 
   const isCephAvailable = hasAnyCeph(systemFlags);
   const isMCGStandalone = hasAnyNoobaaStandalone(systemFlags);
@@ -678,7 +711,13 @@ const TopologyWithErrorHandler: React.FC = () => {
   const showDashboard = (isCephAvailable || isMCGStandalone) && isInternalMode;
 
   return showDashboard ? (
-    <Topology />
+    <Topology
+      application="odf-topology"
+      model={topologyModel}
+      namespace={odfNamespace}
+      onSelect={handleSelect}
+      setVisualization={handleSetVisualization}
+    />
   ) : (
     <TopologyViewErrorMessage
       isExternalMode={isExternalMode}

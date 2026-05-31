@@ -21,7 +21,6 @@ import {
   ContentVariants,
   EmptyState,
   EmptyStateVariant,
-  Title,
 } from '@patternfly/react-core';
 import { CubesIcon } from '@patternfly/react-icons';
 import { Thead, Tr, Th, Tbody, Table, Td } from '@patternfly/react-table';
@@ -124,11 +123,8 @@ const FileSystemsTable: React.FC = () => {
         </Table>
       ) : (
         <EmptyState
-          titleText={
-            <Title headingLevel="h5" size="lg">
-              {t('No file systems found')}
-            </Title>
-          }
+          titleText={t('No file systems found')}
+          headingLevel="h5"
           icon={CubesIcon}
           variant={EmptyStateVariant.sm}
         />

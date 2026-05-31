@@ -349,11 +349,11 @@ export const NameValueEditor: React.FC<NameValueEditorProps> =
                     type="button"
                     variant="link"
                     isDisabled={isAddDisabled}
-                  >
-                    <IconComponent
+                    icon={<IconComponent
                       data-test-id="pairs-list__add-icon"
                       className="co-icon-space-r"
-                    />
+                    />}
+                  >
                     {addString ? addString : t('Add more')}
                   </Button>
                 </div>

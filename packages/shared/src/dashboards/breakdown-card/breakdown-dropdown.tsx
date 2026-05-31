@@ -8,19 +8,21 @@ type GroupedSelectItems = {
 
 export const getSelectOptions = (
   selectItems: { name: string; id: string }[]
-): React.ReactElement[] =>
-  selectItems.map(({ id, name }) => (
-    <SelectOption key={id} value={id}>
-      {name}
-    </SelectOption>
-  ));
+): React.ReactElement =>
+  <SelectList>
+    {selectItems.map(({ id, name }) => (
+      <SelectOption key={id} value={id}>
+        {name}
+      </SelectOption>
+    ))}
+  </SelectList>;
 
 export const getGroupedSelectOptions = (
   groupedSelectItems: GroupedSelectItems
 ): React.ReactElement[] =>
   groupedSelectItems.map(({ group, items }) => (
     <SelectGroup key={group} label={group}>
-      <SelectList>{getSelectOptions(items)}</SelectList>
+      {getSelectOptions(items)}
     </SelectGroup>
   ));
 

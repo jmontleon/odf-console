@@ -116,6 +116,7 @@ export const StretchCluster: React.FC<StretchClusterProps> = ({
                 onOpenChange={setIsOpen}
                 toggle={arbiterLocationToggle}
                 aria-label={t('Arbiter zone selection')}
+                popperProps={{ appendTo: 'inline' as const }}
               >
                 <SelectList>
                   {zones.map((zone) => (

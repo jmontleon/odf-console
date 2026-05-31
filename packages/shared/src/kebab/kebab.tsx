@@ -13,7 +13,7 @@ import {
   Dropdown,
   DropdownItem,
   DropdownList,
-  DropdownPopperProps,
+  DropdownItemProps,
   MenuToggle,
   Tooltip,
 } from '@patternfly/react-core';
@@ -152,7 +152,7 @@ export const Kebab: React.FC<KebabProps> & KebabStaticProperties = ({
   const dropdownRef = React.useRef();
   const dropdownToggleRef = React.useRef();
   const [toggleDirection, setToggleDirection] =
-    React.useState<DropdownPopperProps['direction']>('down');
+    React.useState<'up' | 'down'>('down');
   const [isOpen, setOpen] = React.useState(false);
   const closeDropdown = useCallback(() => setOpen(false), []);
 
@@ -202,7 +202,7 @@ export const Kebab: React.FC<KebabProps> & KebabStaticProperties = ({
 
   const onClick = (
     _event?: React.MouseEvent<Element, MouseEvent>,
-    value?: string | number
+    value?: DropdownItemProps['value']
   ) => {
     setOpen(false);
     const modalComponentProps = { extraProps, isOpen: true };
@@ -307,6 +307,7 @@ export const Kebab: React.FC<KebabProps> & KebabStaticProperties = ({
           ? 'mouseenter'
           : 'manual'
       }
+      appendTo="inline"
     >
       <Dropdown
         data-test={dataTestId || 'kebab-button'}
@@ -335,6 +336,7 @@ export const Kebab: React.FC<KebabProps> & KebabStaticProperties = ({
           direction: toggleDirection,
           enableFlip: true,
           position: 'right',
+          appendTo: 'inline',
         }}
         shouldFocusFirstItemOnOpen={false}
       >

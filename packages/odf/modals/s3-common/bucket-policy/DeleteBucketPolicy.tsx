@@ -2,7 +2,7 @@ import * as React from 'react';
 import { ButtonBar } from '@odf/shared/generic/ButtonBar';
 import { CommonModalProps } from '@odf/shared/modals';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
-import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
+
 import { TFunction, Trans } from 'react-i18next';
 import {
   Button,
@@ -10,6 +10,11 @@ import {
   TextInput,
   TextInputTypes,
   FormGroup,
+  Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
+  ModalVariant,
 } from '@patternfly/react-core';
 
 const DELETE = 'delete';
@@ -60,19 +65,37 @@ const DeleteBucketPolicyModal: React.FC<
 
   return (
     <Modal
-      title={title}
-      titleIconVariant="warning"
       isOpen={isOpen}
       onClose={closeModal}
-      description={
-        <div className="text-muted">
-          {t(
-            'This action will remove all associated access permissions, and any users or applications relying on this policy may lose access. This change cannot be undone.'
-          )}
-        </div>
-      }
       variant={ModalVariant.medium}
-      actions={[
+    >
+      <ModalHeader
+        title={title}
+        titleIconVariant="warning"
+        description={
+          <div className="text-muted">
+            {t(
+              'This action will remove all associated access permissions, and any users or applications relying on this policy may lose access. This change cannot be undone.'
+            )}
+          </div>
+        }
+      />
+      <ModalBody>
+        <FormGroup
+          label={getTextInputLabel(t)}
+          fieldId="delete-bucket-policy-confirm"
+          className="pf-v6-u-mt-lg pf-v6-u-mb-sm"
+        >
+          <TextInput
+            value={deleteText}
+            id="delete-bucket-policy-confirm-input"
+            onChange={(_event, value) => setDeleteText(value)}
+            type={TextInputTypes.text}
+            placeholder={DELETE}
+          />
+        </FormGroup>
+      </ModalBody>
+      <ModalFooter>
         <ButtonBar
           inProgress={inProgress}
           errorMessage={error?.message || JSON.stringify(error)}
@@ -94,22 +117,8 @@ const DeleteBucketPolicyModal: React.FC<
               {t('Cancel')}
             </Button>
           </span>
-        </ButtonBar>,
-      ]}
-    >
-      <FormGroup
-        label={getTextInputLabel(t)}
-        fieldId="delete-bucket-policy-confirm"
-        className="pf-v6-u-mt-lg pf-v6-u-mb-sm"
-      >
-        <TextInput
-          value={deleteText}
-          id="delete-bucket-policy-confirm-input"
-          onChange={(_event, value) => setDeleteText(value)}
-          type={TextInputTypes.text}
-          placeholder={DELETE}
-        />
-      </FormGroup>
+        </ButtonBar>
+      </ModalFooter>
     </Modal>
   );
 };

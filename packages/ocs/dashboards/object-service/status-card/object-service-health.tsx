@@ -48,24 +48,28 @@ export const ObjectServiceStatus: React.FC<ObjectServiceStatusProps> = ({
       popupTitle={popupTitle}
     >
       <Stack hasGutter>
-        <StackItem>
-          {statusType === StatusType.HEALTH
-            ? t('The object service includes 2 services.')
-            : t('The data resiliency includes 2 services')}
-        </StackItem>
-        <StackItem>
-          <StatusPopupSection
-            firstColumn={t('Services')}
-            secondColumn={t('Status')}
-          >
-            <Status icon={healthStateMapping[MCGMetrics.state]?.icon}>
-              {t('Multicloud Object Gateway')}
-            </Status>
-            <Status icon={healthStateMapping[RGWMetrics.state]?.icon}>
-              {t('Object Gateway (RGW)')}
-            </Status>
-          </StatusPopupSection>
-        </StackItem>
+        <StackItem
+          component={
+            statusType === StatusType.HEALTH
+              ? t('The object service includes 2 services.')
+              : t('The data resiliency includes 2 services')
+          }
+        />
+        <StackItem
+          component={
+            <StatusPopupSection
+              firstColumn={t('Services')}
+              secondColumn={t('Status')}
+            >
+              <Status icon={healthStateMapping[MCGMetrics.state]?.icon}>
+                {t('Multicloud Object Gateway')}
+              </Status>
+              <Status icon={healthStateMapping[RGWMetrics.state]?.icon}>
+                {t('Object Gateway (RGW)')}
+              </Status>
+            </StatusPopupSection>
+          }
+        />
       </Stack>
     </HealthItem>
   );

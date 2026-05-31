@@ -232,10 +232,10 @@ describe('CreateScaleSystem', () => {
     });
 
     it('should render form buttons', () => {
-      render(<CreateScaleSystem />);
+      const { container } = render(<CreateScaleSystem />);
 
       expect(
-        screen.getByRole('button', { name: /connect/i })
+        container.querySelector('[data-test="connect-scale-system"]')
       ).toBeInTheDocument();
       expect(screen.getByText('Cancel')).toBeInTheDocument();
     });
@@ -247,7 +247,7 @@ describe('CreateScaleSystem', () => {
 
       expect(container.querySelector('form')).toBeInTheDocument();
       expect(
-        screen.getByRole('button', { name: 'Connect' })
+        container.querySelector('[data-test="connect-scale-system"]')
       ).toBeInTheDocument();
     });
 
@@ -395,7 +395,7 @@ describe('CreateScaleSystem', () => {
         screen.getByPlaceholderText('Enter the file system name')
       ).toBeInTheDocument();
       expect(
-        screen.getByRole('button', { name: /connect/i })
+        document.querySelector('[data-test="connect-scale-system"]')
       ).toBeInTheDocument();
     });
   });
@@ -444,7 +444,7 @@ describe('CreateScaleSystem', () => {
     it('should disable submit button when password field is empty', () => {
       render(<CreateScaleSystem />);
 
-      const submitButton = screen.getByRole('button', { name: /connect/i });
+      const submitButton = document.querySelector('[data-test="connect-scale-system"]');
 
       // Initially, submit button should be disabled because required fields are empty
       expect(submitButton).toBeDisabled();

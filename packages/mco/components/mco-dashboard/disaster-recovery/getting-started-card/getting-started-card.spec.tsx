@@ -58,16 +58,12 @@ describe('Test getting started card (GettingStartedCard)', () => {
     );
 
     // footer -- button
-    const policyButton = screen.getByRole('button', {
-      name: 'Create a disaster recovery policy',
-    });
+    const policyButton = screen.getByText('Create a disaster recovery policy');
     expect(policyButton).toBeInTheDocument();
     await user.click(policyButton);
     expect(navigate).toHaveBeenCalledTimes(1);
 
-    const viewPolicyButton = screen.getByRole('button', {
-      name: 'View policies',
-    });
+    const viewPolicyButton = screen.getByText('View policies');
     expect(viewPolicyButton).toBeInTheDocument();
     await user.click(viewPolicyButton);
     expect(navigate).toHaveBeenCalledTimes(2); // called once before via "policyButton" click

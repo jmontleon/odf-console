@@ -3,7 +3,6 @@ import { CREATE_SS_PAGE_URL } from '@odf/core/constants';
 import { StartingPoint } from '@odf/core/types/install-ui';
 import { useCustomTranslation } from '@odf/shared';
 import { useModal } from '@openshift-console/dynamic-plugin-sdk';
-import { Modal } from '@patternfly/react-core/deprecated';
 import { useLocation, useNavigate } from 'react-router-dom-v5-compat';
 import {
   Flex,
@@ -15,6 +14,10 @@ import {
   Content,
   Title,
   Button,
+  Modal,
+  ModalBody,
+  ModalHeader,
+  ModalFooter,
 } from '@patternfly/react-core';
 import { ExternalSystemsSelectModal } from './ExternalSystemsModal';
 import './StorageClusterCreateModal.scss';
@@ -134,7 +137,7 @@ export const ConfigureDFSelections: React.FC<ConfigureDFSelectionsProps> = ({
   );
 };
 
-const ModalHeader: React.FC = () => {
+const StorageModalHeader: React.FC = () => {
   const { t } = useCustomTranslation();
   return (
     <>
@@ -166,31 +169,34 @@ export const StorageClusterCreateModal: React.FC<
       aria-label="Welcome to Data Foundation"
       width="auto"
       isOpen={true}
-      title={t('Welcome to Data Foundation')}
-      header={<ModalHeader />}
       onClose={closeModal}
       className="odf-storage-cluster-create-modal"
-      actions={[
+    >
+      <ModalHeader>
+        <StorageModalHeader />
+      </ModalHeader>
+      <ModalBody>
+        <Content className="odf-storage-cluster-create-modal__body-text">
+          <Content component="h4">
+            {t('Choose how to set your Data Foundation cluster')}
+          </Content>
+          <Content component="small">
+            {t(
+              'This selection determines the storage capabilities of your cluster. Once configured it cannot be changed.'
+            )}
+          </Content>
+        </Content>
+        <ConfigureDFSelections closeModal={closeModal} />
+      </ModalBody>
+      <ModalFooter>
         <Button
           key="create-storage-cluster"
           variant="link"
           onClick={closeModal}
         >
           {t('Cancel')}
-        </Button>,
-      ]}
-    >
-      <Content className="odf-storage-cluster-create-modal__body-text">
-        <Content component="h4">
-          {t('Choose how to set your Data Foundation cluster')}
-        </Content>
-        <Content component="small">
-          {t(
-            'This selection determines the storage capabilities of your cluster. Once configured it cannot be changed.'
-          )}
-        </Content>
-      </Content>
-      <ConfigureDFSelections closeModal={closeModal} />
+        </Button>
+      </ModalFooter>
     </Modal>
   );
 };

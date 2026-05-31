@@ -64,9 +64,8 @@ const DropdownToggle: React.FC<DropdownToggleProps> = ({
     isExpanded={isOpen}
     onClick={() => setIsOpen(!isOpen)}
     variant="plain"
-  >
-    <EllipsisVIcon aria-hidden="true" />
-  </MenuToggle>
+    icon={<EllipsisVIcon aria-hidden="true" />}
+  />
 );
 const renderStatusLabel = (status: string, t: TFunction) => (
   <Label
@@ -204,9 +203,9 @@ const AccessKeyCard: React.FC<AccessKeyCardProps> = ({
             hasNoOffset: false,
           }}
         >
+          <CardTitle>{`${t('Access key')} ${accessKeyNumber}`} </CardTitle>
           <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }}>
             <FlexItem>
-              <CardTitle>{`${t('Access key')} ${accessKeyNumber}`} </CardTitle>
               <Content component="p">
                 {accessKeyCard.AccessKeyId || DASH}
               </Content>

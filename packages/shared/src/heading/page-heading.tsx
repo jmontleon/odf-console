@@ -92,13 +92,9 @@ const PageHeading: React.FC<PageHeadingProps> = (props) => {
     >
       {showBreadcrumbs && (
         <Split style={{ alignItems: 'baseline' }} className="odf-breadcrumbs">
-          <SplitItem isFilled>
-            <BreadCrumbs breadcrumbs={breadcrumbs} />
-          </SplitItem>
+          <SplitItem isFilled component={<BreadCrumbs breadcrumbs={breadcrumbs} />} />
           {badge && (
-            <SplitItem>
-              <span className="odf-m-pane__heading-badge">{badge}</span>
-            </SplitItem>
+            <SplitItem component={<span className="odf-m-pane__heading-badge">{badge}</span>} />
           )}
         </Split>
       )}

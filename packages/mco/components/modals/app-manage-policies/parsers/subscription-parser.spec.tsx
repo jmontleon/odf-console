@@ -313,19 +313,20 @@ describe('Subscription manage disaster recovery modal', () => {
       expect(screen.getByText('mock-placement-2')).toBeInTheDocument();
     });
 
-    // Find all dropdown buttons and look for the PVC label selector
-    const allButtons = screen.getAllByRole('button');
-    const labelButtons = allButtons.filter(
-      (btn) =>
-        btn.getAttribute('aria-expanded') !== null &&
-        !btn.textContent?.includes('Next') &&
-        !btn.textContent?.includes('Back') &&
-        !btn.textContent?.includes('Close') &&
-        !btn.textContent?.includes('mock-placement')
-    );
+    // Find the PVC label selector dropdown toggle directly by its known id.
+    // In PF v6, many components (ExpandableSection, ExpandableSectionToggle,
+    // MenuItem, MenuItemAction, MultipleFileUploadStatus, MultiTypeaheadSelect,
+    // Select, SelectOption) no longer render <button> elements or
+    // aria-expanded on <button>, so filtering all buttons is unreliable.
+    const labelSelectorToggle = await waitFor(() => {
+      const selectEl = document.querySelector('#labels-selection-dropdown');
+      return selectEl?.querySelector<HTMLButtonElement>(
+        'button.pf-v6-c-menu-toggle__button'
+      ) ?? selectEl?.closest<HTMLButtonElement>('button');
+    });
 
-    if (labelButtons.length > 0) {
-      await user.click(labelButtons[labelButtons.length - 1]);
+    if (labelSelectorToggle) {
+      await user.click(labelSelectorToggle);
       const appLabel = await screen.findByText('app=mock-application-2');
       await user.click(appLabel);
     }

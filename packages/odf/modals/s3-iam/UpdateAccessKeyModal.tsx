@@ -4,8 +4,17 @@ import { useCustomTranslation } from '@odf/shared';
 import { ButtonBar } from '@odf/shared/generic/ButtonBar';
 import { IamCommands } from '@odf/shared/iam';
 import { CommonModalProps } from '@odf/shared/modals';
-import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
-import { Button, ButtonVariant, Flex, FlexItem } from '@patternfly/react-core';
+import {
+  Button,
+  ButtonVariant,
+  Flex,
+  FlexItem,
+  Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
+  ModalVariant,
+} from '@patternfly/react-core';
 
 export type UpdateAccessKeyModalProps = {
   name: string;
@@ -76,9 +85,24 @@ const UpdateAccessKeyModal: React.FC<
       variant={ModalVariant.medium}
       isOpen={isOpen}
       onClose={handleClose}
-      title={title}
-      description={<div className="text-muted">{descriptionText}</div>}
-      actions={[
+    >
+      <ModalHeader
+        title={title}
+        description={<div className="text-muted">{descriptionText}</div>}
+      />
+      <ModalBody>
+        <Flex direction={{ default: 'column' }}>
+          <FlexItem>
+            <label className="pf-v6-u-font-weight-bold">
+              {t('Access key')}
+            </label>
+          </FlexItem>
+          <FlexItem>
+            <div className="text-muted">{AccessKeyId}</div>
+          </FlexItem>
+        </Flex>
+      </ModalBody>
+      <ModalFooter>
         <ButtonBar
           className="pf-v6-u-w-100"
           inProgress={inProgress}
@@ -104,17 +128,8 @@ const UpdateAccessKeyModal: React.FC<
               />
             </FlexItem>
           </Flex>
-        </ButtonBar>,
-      ]}
-    >
-      <Flex direction={{ default: 'column' }}>
-        <FlexItem>
-          <label className="pf-v6-u-font-weight-bold">{t('Access key')}</label>
-        </FlexItem>
-        <FlexItem>
-          <div className="text-muted">{AccessKeyId}</div>
-        </FlexItem>
-      </Flex>
+        </ButtonBar>
+      </ModalFooter>
     </Modal>
   );
 };

@@ -62,7 +62,7 @@ export const PoolUtilizationPopoverContent: React.FC<
         </DescriptionListGroup>
       </DescriptionList>
       {pool.critical && (
-        <div className="pf-v6-u-mt-sm pf-v6-u-color-200">
+        <div className="pf-v6-u-mt-sm">
           {t('Storage pool critically full. Add capacity to avoid disruptions')}
         </div>
       )}

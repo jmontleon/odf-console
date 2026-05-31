@@ -134,7 +134,7 @@ const renderDecorator = (
    */
   return (
     <>
-      <Tooltip content={tooltip} triggerRef={decoratorRef} />
+      <Tooltip content={tooltip} triggerRef={decoratorRef} appendTo={() => document.body} />
       <Decorator
         innerRef={decoratorRef}
         x={x}

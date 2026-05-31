@@ -4,11 +4,11 @@ import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { createPortal } from 'react-dom';
 import {
   Menu,
+  MenuBreadcrumb,
   MenuContent,
   MenuItem,
   MenuList,
   Divider,
-  DrilldownMenu,
 } from '@patternfly/react-core';
 import { ACMManagedClusterKind } from '../../../types';
 import {
@@ -81,33 +81,37 @@ export const ClusterContextMenu: React.FC<ClusterContextMenuProps> = ({
               itemId="group:pair_cluster"
               direction="down"
               drilldownMenu={
-                <DrilldownMenu id={`${rootMenuId}-pair`}>
-                  <MenuItem
-                    itemId="group:pair_cluster_breadcrumb"
-                    direction="up"
-                  >
-                    {t('Pair cluster')}
-                  </MenuItem>
-                  <Divider component="li" />
-                  {otherClusters.length > 0 ? (
-                    otherClusters.map((cluster) => {
-                      const clusterName = getName(cluster);
-                      return (
-                        <MenuItem
-                          key={clusterName}
-                          itemId={`cluster:${clusterName}`}
-                          onClick={() => handlePairWithCluster(clusterName)}
-                        >
-                          {clusterName}
-                        </MenuItem>
-                      );
-                    })
-                  ) : (
-                    <MenuItem itemId="no-clusters" isDisabled>
-                      {t('No other clusters available')}
+                <Menu id={`${rootMenuId}-pair`}>
+                  <MenuBreadcrumb>
+                    <MenuItem
+                      itemId="group:pair_cluster_breadcrumb"
+                      direction="up"
+                    >
+                      {t('Pair cluster')}
                     </MenuItem>
-                  )}
-                </DrilldownMenu>
+                  </MenuBreadcrumb>
+                  <Divider component="li" />
+                  <MenuList>
+                    {otherClusters.length > 0 ? (
+                      otherClusters.map((cluster) => {
+                        const clusterName = getName(cluster);
+                        return (
+                          <MenuItem
+                            key={clusterName}
+                            itemId={`cluster:${clusterName}`}
+                            onClick={() => handlePairWithCluster(clusterName)}
+                          >
+                            {clusterName}
+                          </MenuItem>
+                        );
+                      })
+                    ) : (
+                      <MenuItem itemId="no-clusters" isDisabled>
+                        {t('No other clusters available')}
+                      </MenuItem>
+                    )}
+                  </MenuList>
+                </Menu>
               }
             >
               {t('Pair cluster')}

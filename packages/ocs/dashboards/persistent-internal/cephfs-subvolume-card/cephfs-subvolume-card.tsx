@@ -52,6 +52,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
 } from '@patternfly/react-core';
 import { TableVariant, Td, Tr } from '@patternfly/react-table';
 import {
@@ -319,8 +320,8 @@ export const CephFSSubvolumeCard: React.FC = () => {
     { id: CephFSSubvolumeMetric.THROUGHPUT, label: t('Total Throughput') },
   ];
 
-  const onSelect = (_e: React.MouseEvent, selection: CephFSSubvolumeMetric) => {
-    setMetricType(selection);
+  const onSelect = (_e: React.MouseEvent, selection: SelectOptionProps['value']) => {
+    setMetricType(selection as CephFSSubvolumeMetric);
     setOpen(false);
   };
 
@@ -354,11 +355,11 @@ export const CephFSSubvolumeCard: React.FC = () => {
   return (
     <Card>
       <CardHeader>
+        <CardTitle className="pf-v6-u-text-truncate">
+          {t('Current top 10 subvolumes on all clusters')}
+        </CardTitle>
         <div className="pf-v6-u-display-flex pf-v6-u-justify-content-space-between pf-v6-u-align-items-center pf-v6-u-gap-md">
           <div className="pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-gap-sm pf-v6-u-flex-grow-1 pf-v6-u-min-width-0">
-            <CardTitle className="pf-v6-u-text-truncate">
-              {t('Current top 10 subvolumes on all clusters')}
-            </CardTitle>
             <FieldLevelHelp>
               <div>
                 {t(

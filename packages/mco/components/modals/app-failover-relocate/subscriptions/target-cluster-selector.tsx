@@ -13,6 +13,7 @@ import {
   MenuToggle,
   MenuToggleElement,
 } from '@patternfly/react-core';
+import type { DropdownItemProps } from '@patternfly/react-core';
 import {
   Flex,
   FlexItem,
@@ -167,7 +168,7 @@ export const TargetClusterSelector: React.FC<TargetClusterSelectorProps> = ({
 
   const onSelect = (
     _event?: React.MouseEvent<Element, MouseEvent>,
-    selection?: string | number
+    selection?: DropdownItemProps['value']
   ) => {
     const managedCluster = managedClusterList?.find(
       (cluster) => getName(cluster) === selection

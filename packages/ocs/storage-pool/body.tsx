@@ -32,9 +32,9 @@ import {
   Radio,
   FormGroup,
   TextInput,
-  Icon,
   Dropdown,
   DropdownItem,
+  DropdownItemProps,
   DropdownList,
   MenuToggle,
   MenuToggleElement,
@@ -71,7 +71,7 @@ export const StoragePoolStatus: React.FC<StoragePoolStatusProps> = ({
   );
 
   return (
-    <EmptyState icon={statusObj.icon}>
+    <EmptyState icon={statusObj.icon} titleText="">
       <EmptyStateBody data-test="empty-state-body">
         {error ? getErrorMessage(error) : statusObj.desc}
       </EmptyStateBody>
@@ -261,7 +261,7 @@ export const StoragePoolBody: React.FC<StoragePoolBodyProps> = ({
   const onReplicaDropdownChange = React.useCallback(
     (
       _event?: React.MouseEvent<Element, MouseEvent>,
-      value?: string | number
+      value?: DropdownItemProps['value']
     ) => {
       if (value !== undefined && value !== '') {
         dispatch({
@@ -373,10 +373,8 @@ export const StoragePoolBody: React.FC<StoragePoolBodyProps> = ({
         infoElement={
           (usePrefix || poolType === PoolType.FILESYSTEM) && (
             <>
-              <Icon status="info">
-                <InfoCircleIcon />
-              </Icon>
-              <span className="pf-v6-u-disabled-color-100 pf-v6-u-font-size-sm pf-v6-u-ml-sm">
+              <InfoCircleIcon />
+              <span className="pf-v6-u-font-size-sm pf-v6-u-ml-sm">
                 {t(
                   'The pool name comprises a prefix followed by the user-provided name.'
                 )}

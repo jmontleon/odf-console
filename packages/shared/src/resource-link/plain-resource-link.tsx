@@ -9,7 +9,7 @@ type PlainResourceNameProps = {
 const PlainResourceName: React.FC<PlainResourceNameProps> = ({
   resourceName,
 }) => (
-  <Tooltip content={resourceName}>
+  <Tooltip content={resourceName} appendTo="inline">
     <div className="plainResource--overflow">{resourceName}</div>
   </Tooltip>
 );

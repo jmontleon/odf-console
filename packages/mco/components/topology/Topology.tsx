@@ -10,7 +10,7 @@ import {
 } from '@odf/shared/topology';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { useK8sWatchResource } from '@openshift-console/dynamic-plugin-sdk';
-import { EmptyState, EmptyStateBody, Title } from '@patternfly/react-core';
+import { EmptyState, EmptyStateBody } from '@patternfly/react-core';
 import { TopologyIcon } from '@patternfly/react-icons';
 import {
   GraphElement,
@@ -143,11 +143,8 @@ const TopologyEmptyState: React.FC = () => {
 
   return (
     <EmptyState
-      titleText={
-        <Title headingLevel="h4" size="lg">
-          {t('No clusters found')}
-        </Title>
-      }
+      titleText={t('No clusters found')}
+      headingLevel="h4"
       icon={TopologyIcon}
     >
       <EmptyStateBody>

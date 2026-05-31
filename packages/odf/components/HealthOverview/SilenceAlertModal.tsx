@@ -4,7 +4,6 @@ import { getName, getNamespace } from '@odf/shared/selectors';
 import { ExcludedAlert, StorageClusterKind, Patch } from '@odf/shared/types';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { consoleFetch, k8sPatch } from '@openshift-console/dynamic-plugin-sdk';
-import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
 import {
   Button,
   ButtonVariant,
@@ -15,12 +14,18 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
   MenuToggle,
   MenuToggleElement,
   Alert,
   AlertVariant,
   Radio,
   Popover,
+  Modal,
+  ModalVariant,
+  ModalBody,
+  ModalHeader,
+  ModalFooter,
 } from '@patternfly/react-core';
 import { BellIcon, HelpIcon } from '@patternfly/react-icons';
 import { AlertRowData, SilenceTypes } from './hooks';
@@ -95,7 +100,7 @@ export const SilenceAlertModal: React.FC<SilenceAlertModalProps> = ({
 
   // Callbacks
   const handleUnitSelect = React.useCallback(
-    (_event: React.MouseEvent | undefined, selection: string) => {
+    (_event: React.MouseEvent | undefined, selection: SelectOptionProps['value']) => {
       setDurationUnit(selection as DurationUnit);
       setIsUnitSelectOpen(false);
     },
@@ -297,32 +302,16 @@ export const SilenceAlertModal: React.FC<SilenceAlertModalProps> = ({
   return (
     <Modal
       variant={ModalVariant.small}
-      title={t('Silence alert')}
-      titleIconVariant={BellIcon}
       isOpen={isOpen}
       onClose={handleClose}
-      actions={[
-        <Button
-          key="silence"
-          variant={ButtonVariant.primary}
-          onClick={createSilence}
-          isDisabled={isSilenceDisabled}
-          isLoading={isSubmitting}
-        >
-          {t('Silence')}
-        </Button>,
-        <Button
-          key="cancel"
-          variant={ButtonVariant.link}
-          onClick={handleClose}
-          isDisabled={isSubmitting}
-        >
-          {t('Cancel')}
-        </Button>,
-      ]}
     >
-      <div ref={modalContentRef}>
-        <p className="pf-v6-u-mb-md">
+      <ModalHeader
+        title={t('Silence alert')}
+        titleIconVariant={BellIcon}
+      />
+      <ModalBody>
+        <div ref={modalContentRef}>
+          <p className="pf-v6-u-mb-md">
           {t(
             'Temporarily mute alerts matching the selected checks and conditions. Silenced alerts will not appear in the table or affect the health score.'
           )}
@@ -364,7 +353,6 @@ export const SilenceAlertModal: React.FC<SilenceAlertModalProps> = ({
             >
               <button
                 type="button"
-                className="pf-v6-c-form__group-label-help"
                 aria-label={t('More information about silence types')}
               >
                 <HelpIcon />
@@ -446,7 +434,27 @@ export const SilenceAlertModal: React.FC<SilenceAlertModalProps> = ({
             className="pf-v6-u-mt-md"
           />
         )}
-      </div>
+        </div>
+      </ModalBody>
+      <ModalFooter>
+        <Button
+          key="silence"
+          variant={ButtonVariant.primary}
+          onClick={createSilence}
+          isDisabled={isSilenceDisabled}
+          isLoading={isSubmitting}
+        >
+          {t('Silence')}
+        </Button>
+        <Button
+          key="cancel"
+          variant={ButtonVariant.link}
+          onClick={handleClose}
+          isDisabled={isSubmitting}
+        >
+          {t('Cancel')}
+        </Button>
+      </ModalFooter>
     </Modal>
   );
 };

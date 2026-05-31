@@ -22,9 +22,8 @@ import {
   k8sPatch,
   useK8sWatchResource,
 } from '@openshift-console/dynamic-plugin-sdk';
-import { Modal } from '@patternfly/react-core/deprecated';
 import { useParams, useNavigate } from 'react-router-dom-v5-compat';
-import { Button, Content, ContentVariants } from '@patternfly/react-core';
+import { Button, Content, ContentVariants, Modal, ModalBody, ModalHeader, ModalFooter } from '@patternfly/react-core';
 import {
   ADDITIONAL_FS_POOLS_CLUSTER_CR_PATH,
   COMPRESSION_ON,
@@ -408,22 +407,23 @@ const CreateStoragePoolForm: React.FC<CreateStoragePoolFormProps> = ({
   if (isExternalStorageSystem) {
     return (
       <Modal
-        title={t('Create storage pool')}
-        titleIconVariant="warning"
         isOpen
         onClose={onClose}
         variant="small"
-        actions={[
+      >
+        <ModalHeader title={t('Create storage pool')} titleIconVariant="warning" />
+        <ModalBody>
+          <strong>
+            {t(
+              "Pool creation is not supported for Data Foundation's external RHCS storage system."
+            )}
+          </strong>
+        </ModalBody>
+        <ModalFooter>
           <Button key="confirm" variant="primary" onClick={onClose}>
             {t('Close')}
-          </Button>,
-        ]}
-      >
-        <strong>
-          {t(
-            "Pool creation is not supported for Data Foundation's external RHCS storage system."
-          )}
-        </strong>
+          </Button>
+        </ModalFooter>
       </Modal>
     );
   }

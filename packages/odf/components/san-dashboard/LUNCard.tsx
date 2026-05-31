@@ -181,7 +181,7 @@ const LUNGroupsList: React.FC<LUNGroupsListProps> = ({ ...props }) => {
           <span className="pf-v6-u-display-flex pf-v6-u-align-items-center">
             {t('StorageClasses')}
             <Tooltip content={t('StorageClasses information')}>
-              <InfoCircleIcon className="pf-v6-u-ml-sm pf-v6-u-color-200" />
+              <InfoCircleIcon className="pf-v6-u-ml-sm" />
             </Tooltip>
           </span>
         ),
@@ -197,7 +197,7 @@ const LUNGroupsList: React.FC<LUNGroupsListProps> = ({ ...props }) => {
           <span className="pf-v6-u-display-flex pf-v6-u-align-items-center">
             {t('Console link')}
             <Tooltip content={t('Console link information')}>
-              <InfoCircleIcon className="pf-v6-u-ml-sm pf-v6-u-color-200" />
+              <InfoCircleIcon className="pf-v6-u-ml-sm" />
             </Tooltip>
           </span>
         ),

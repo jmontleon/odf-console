@@ -7,6 +7,7 @@ import { useK8sWatchResource } from '@openshift-console/dynamic-plugin-sdk';
 import {
   Dropdown,
   DropdownItem,
+  DropdownItemProps,
   DropdownList,
   MenuToggle,
   MenuToggleElement,
@@ -84,7 +85,7 @@ export const DRPolicySelector: React.FC<DRPolicySelectorProps> = ({
 
   const onSelect = (
     _event?: React.MouseEvent<Element, MouseEvent>,
-    value?: string | number
+    value?: DropdownItemProps['value']
   ) => {
     const drPolicy: DRPolicyKind = drPolicyList.find(
       (policy) => getName(policy) === value

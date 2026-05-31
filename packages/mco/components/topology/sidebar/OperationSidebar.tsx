@@ -157,10 +157,7 @@ const OperationsTableView: React.FC<{
               hideColumnManagement={true}
             />
             {filteredOperations.length === 0 ? (
-              <EmptyState variant="sm" className="pf-v6-u-mt-lg">
-                <Title headingLevel="h4" size="lg">
-                  {t('No operations found')}
-                </Title>
+              <EmptyState variant="sm" className="pf-v6-u-mt-lg" titleText={t('No operations found')} headingLevel="h4">
                 <EmptyStateBody>
                   {t('No operations match the current filters.')}
                 </EmptyStateBody>

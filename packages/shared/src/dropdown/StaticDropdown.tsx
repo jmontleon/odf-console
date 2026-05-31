@@ -2,6 +2,7 @@ import * as React from 'react';
 import {
   Dropdown,
   DropdownItem,
+  DropdownItemProps,
   DropdownList,
   MenuToggle,
   MenuToggleElement,
@@ -43,7 +44,7 @@ const StaticDropdown: React.FC<StaticDropdownProps> = ({
 
   const onChange = (
     _event?: React.MouseEvent<Element, MouseEvent>,
-    value?: string | number
+    value?: DropdownItemProps['value']
   ) => {
     const key = value as string;
     if (key) {

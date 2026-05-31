@@ -62,9 +62,7 @@ describe('NICSelectComponent', () => {
 
   it('should call setPublicCIDR when public CIDR input is changed', () => {
     renderComponent({ networkType: NetworkType.NIC, usePublicNetwork: true });
-    const publicInput = screen.getByRole('textbox', {
-      name: /Public network CIDR/i,
-    });
+    const publicInput = screen.getByLabelText(/Public network CIDR/i);
     // fireEvent.change: TextInput onChange receives full value; userEvent.type triggers per-char calls
     fireEvent.change(publicInput, { target: { value: '192.168.1.0/24' } }); // eslint-disable-line testing-library/prefer-user-event
     expect(setPublicCIDR).toHaveBeenCalledWith('192.168.1.0/24');
@@ -72,9 +70,7 @@ describe('NICSelectComponent', () => {
 
   it('should call setCephCIDR when cluster CIDR input is changed', () => {
     renderComponent({ networkType: NetworkType.NIC, useClusterNetwork: true });
-    const clusterInput = screen.getByRole('textbox', {
-      name: /Cluster network CIDR/i,
-    });
+    const clusterInput = screen.getByLabelText(/Cluster network CIDR/i);
     // fireEvent.change: TextInput onChange receives full value; userEvent.type triggers per-char calls
     fireEvent.change(clusterInput, { target: { value: '192.168.101.0/24' } }); // eslint-disable-line testing-library/prefer-user-event
     expect(setCephCIDR).toHaveBeenCalledWith('192.168.101.0/24');

@@ -14,7 +14,6 @@ import {
   HelperText,
   HelperTextItem,
   ValidatedOptions,
-  Icon,
 } from '@patternfly/react-core';
 import { PencilAltIcon } from '@patternfly/react-icons';
 import { t_color_blue_40 as blueInfoColor } from '@patternfly/react-tokens';
@@ -250,18 +249,18 @@ const ValutConnectionForm: React.FC<ValutConnectionFormProps> = ({
         className={`${className}__form-body`}
         onClick={openAdvancedModal}
         data-test="kms-advanced-settings-link"
-      >
-        {t('Advanced settings')}{' '}
-        {(vaultState.backend ||
-          vaultState.caCert ||
-          vaultState.tls ||
-          vaultState.clientCert ||
-          vaultState.clientKey ||
-          vaultState.providerNamespace) && (
-          <Icon size="sm">
+        icon={
+          (vaultState.backend ||
+            vaultState.caCert ||
+            vaultState.tls ||
+            vaultState.clientCert ||
+            vaultState.clientKey ||
+            vaultState.providerNamespace) ? (
             <PencilAltIcon data-test="edit-icon" color={blueInfoColor.value} />
-          </Icon>
-        )}
+          ) : undefined
+        }
+      >
+        {t('Advanced settings')}
       </Button>
     </>
   );

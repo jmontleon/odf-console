@@ -182,10 +182,10 @@ export const CapacityCardInternal: React.FC<CapacityCardInternalProps> = ({
   return (
     <Card>
       <CardHeader>
+        <CardTitle id="breakdown-card-title">
+          {t('Requested Capacity - Namespace (5)')}
+        </CardTitle>
         <div className="scale-capacity-breakdown-card__header">
-          <CardTitle id="breakdown-card-title">
-            {t('Requested Capacity - Namespace (5)')}
-          </CardTitle>
           <Select
             id="breakdown-card-metrics-dropdown"
             selected={storageClassName}
@@ -193,7 +193,7 @@ export const CapacityCardInternal: React.FC<CapacityCardInternalProps> = ({
             isOpen={isOpenBreakdownSelect}
             toggle={toggle}
             shouldFocusToggleOnSelect
-            popperProps={{ width: 'trigger' }}
+            popperProps={{ width: 'trigger', appendTo: 'inline' }}
             onOpenChange={(isOpen) => setBreakdownSelect(isOpen)}
           >
             <SelectList>{breakdownSelectItems}</SelectList>

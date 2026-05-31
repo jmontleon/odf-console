@@ -124,7 +124,7 @@ export const TypeaheadDropdown: React.FC<TypeaheadDropdownProps> = ({
 
   const onOptionSelect = (
     _event: React.SyntheticEvent | undefined,
-    value: string | undefined
+    value: SelectOptionProps['value'] | undefined
   ) => {
     const optionValue = value || '';
     selectOption(optionValue);
@@ -292,6 +292,7 @@ export const TypeaheadDropdown: React.FC<TypeaheadDropdownProps> = ({
         }}
         toggle={toggle}
         shouldFocusFirstItemOnOpen={false}
+        popperProps={{ appendTo: 'inline' }}
       >
         <SelectList id={`${id}-listbox`}>
           {selectOptions.map((option, index) => (

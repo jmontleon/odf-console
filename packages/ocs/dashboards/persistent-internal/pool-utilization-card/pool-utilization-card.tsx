@@ -336,13 +336,13 @@ export const PoolUtilizationCard: React.FC = () => {
               spaceItems={{ default: 'spaceItemsSm' }}
               className="pf-v6-u-mb-sm"
             >
-              <SeverityImportantIcon className="pf-v6-u-warning-color-100 pf-v6-u-font-size-lg" />
-              <span className="pf-v6-u-font-size-2xl pf-v6-u-font-weight-bold pf-v6-u-warning-color-100">
+              <SeverityImportantIcon className="pf-v6-u-text-color-status-warning pf-v6-u-font-size-lg" />
+              <span className="pf-v6-u-font-size-2xl pf-v6-u-font-weight-bold pf-v6-u-text-color-status-warning">
                 {poolsNeedingAttention.length}
               </span>
               <span>{t('needs attention')}</span>
             </Flex>
-            <p className="pf-v6-u-color-200 pf-v6-u-mb-md">
+            <p className="pf-v6-u-text-color-subtle pf-v6-u-mb-md">
               {t(
                 'Pools with usage over {{threshold}}% may require immediate action to prevent issues.',
                 { threshold: POOL_FULL_THRESHOLD }
@@ -361,7 +361,7 @@ export const PoolUtilizationCard: React.FC = () => {
           </>
         )}
         {loading && (
-          <div className="pf-v6-u-text-align-center pf-v6-u-p-xl pf-v6-u-color-200">
+          <div className="pf-v6-u-text-align-center pf-v6-u-p-xl pf-v6-u-text-color-subtle">
             <Skeleton
               height="40%"
               screenreaderText={t('Loading pool utilization...')}
@@ -369,7 +369,7 @@ export const PoolUtilizationCard: React.FC = () => {
           </div>
         )}
         {!loading && !_.isEmpty(error) && (
-          <div className="pf-v6-u-text-align-center pf-v6-u-p-xl pf-v6-u-danger-color-100">
+          <div className="pf-v6-u-text-align-center pf-v6-u-p-xl pf-v6-u-text-color-status-danger">
             {t('Error loading pool utilization data')}
           </div>
         )}
@@ -385,7 +385,7 @@ export const PoolUtilizationCard: React.FC = () => {
               className="pf-v6-u-mb-md"
               style={{ color: successColor.value, fontSize: '3rem' }}
             />
-            <p className="pf-v6-u-font-size-xl pf-v6-u-color-100 pf-v6-u-m-0">
+            <p className="pf-v6-u-font-size-xl pf-v6-u-text-color-regular pf-v6-u-m-0">
               {t('Utilization is good!')}
             </p>
           </Flex>

@@ -105,9 +105,8 @@ const PanelContent: React.FC<PanelContentProps> = observer(
               </>
             )}
           </Flex>
-          <DrawerActions>
-            <DrawerCloseButton onClick={onClose} />
-          </DrawerActions>
+          <DrawerActions />
+          <DrawerCloseButton onClose={onClose} />
         </DrawerHead>
         <DrawerContentBody>
           <UploadStatusList />

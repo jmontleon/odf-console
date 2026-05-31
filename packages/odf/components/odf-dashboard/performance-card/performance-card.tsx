@@ -23,8 +23,6 @@ import {
   Card,
   CardHeader,
   CardTitle,
-  Flex,
-  FlexItem,
 } from '@patternfly/react-core';
 import { SortByDirection } from '@patternfly/react-table';
 import { StorageDashboard, UTILIZATION_QUERY } from '../queries';
@@ -171,18 +169,17 @@ const PerformanceCard: React.FC = () => {
   return (
     <Card>
       <div ref={ref}>
-        <CardHeader>
-          <Flex
-            justifyContent={{ default: 'justifyContentSpaceBetween' }}
-            className="odf-performanceCard__header--width"
-          >
-            <FlexItem>
-              <CardTitle>{t('Performance')}</CardTitle>
-            </FlexItem>
-            <FlexItem>
+        <CardHeader
+          actions={{
+            actions: (
               <UtilizationDurationDropdown />
-            </FlexItem>
-          </Flex>
+            ),
+            hasNoOffset: false,
+            className: undefined,
+          }}
+          className="odf-performanceCard__header--width"
+        >
+          <CardTitle>{t('Performance')}</CardTitle>
         </CardHeader>
         {!error && !loading && (
           <Table

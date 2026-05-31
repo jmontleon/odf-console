@@ -13,6 +13,7 @@ import {
   EmptyState,
   EmptyStateBody,
   EmptyStateActions,
+  EmptyStateFooter,
   DescriptionList,
   DescriptionListGroup,
   DescriptionListTerm,
@@ -221,11 +222,7 @@ export const ClusterSidebar: React.FC<ClusterSidebarProps> = ({ resource }) => {
                 </Table>
               ) : (
                 /* Empty State (when no apps) */
-                <EmptyState variant="lg">
-                  <PlusCircleIcon className="mco-topology-sidebar__empty-state-icon" />
-                  <Title headingLevel="h4" size="lg">
-                    {t('Enroll applications')}
-                  </Title>
+                <EmptyState variant="lg" icon={PlusCircleIcon} headingLevel="h4" titleText={t('Enroll applications')}>
                   <EmptyStateBody>
                     {t(
                       'Add disaster recovery protection to your application to boost resilience and minimise downtime.'
@@ -233,16 +230,18 @@ export const ClusterSidebar: React.FC<ClusterSidebarProps> = ({ resource }) => {
                     <br />
                     {t('Applications will be listed in a data table.')}
                   </EmptyStateBody>
-                  <EmptyStateActions>
-                    <Button
-                      variant="secondary"
-                      onClick={() =>
-                        navigate(`${DR_BASE_ROUTE}/protected-applications`)
-                      }
-                    >
-                      {t('Enroll applications')}
-                    </Button>
-                  </EmptyStateActions>
+                  <EmptyStateFooter>
+                    <EmptyStateActions>
+                      <Button
+                        variant="secondary"
+                        onClick={() =>
+                          navigate(`${DR_BASE_ROUTE}/protected-applications`)
+                        }
+                      >
+                        {t('Enroll applications')}
+                      </Button>
+                    </EmptyStateActions>
+                  </EmptyStateFooter>
                 </EmptyState>
               )}
             </div>

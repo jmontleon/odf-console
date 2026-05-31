@@ -295,7 +295,7 @@ const CreateStorageSystemWtihLoader: React.FC = () => {
       {isLoading ? (
         <EmptyState
           icon={Spinner}
-          className="odf-create-storage-system-wizard__empty-state"
+          headerClassName="odf-create-storage-system-wizard__empty-state"
           data-test="create-wizard-empty-state"
         >
           <EmptyStateBody>

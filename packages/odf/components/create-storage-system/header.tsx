@@ -25,7 +25,8 @@ export const CreateStorageSystemHeader: React.FC<
         {!!systemNamespace && (
           <Content
             component={ContentVariants.small}
-            className="pf-v6-u-text-align-right pf-v6-u-mr-xl"
+            className="pf-v6-u-mr-xl"
+            style={{ textAlign: 'right' }}
           >
             <Trans t={t} values={{ systemNamespace }}>
               Namespace:{' '}

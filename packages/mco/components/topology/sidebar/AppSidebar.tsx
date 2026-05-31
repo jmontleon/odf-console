@@ -144,10 +144,7 @@ const GroupedAppsView: React.FC<{
               hideColumnManagement={true}
             />
             {filteredApps.length === 0 ? (
-              <EmptyState variant="sm" className="pf-v6-u-mt-lg">
-                <Title headingLevel="h4" size="lg">
-                  {t('No applications found')}
-                </Title>
+              <EmptyState variant="sm" className="pf-v6-u-mt-lg" titleText={t('No applications found')}>
                 <EmptyStateBody>
                   {t('No applications match the current filters.')}
                 </EmptyStateBody>

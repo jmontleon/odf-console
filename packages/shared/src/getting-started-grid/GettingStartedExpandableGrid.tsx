@@ -25,7 +25,7 @@ type ExpandableGridCardProps = {
   showHeader?: boolean;
 };
 
-const CardTitle: React.FC<{ titleText: string }> = ({ titleText }) => {
+const GridTitle: React.FC<{ titleText: string }> = ({ titleText }) => {
   return (
     <Title
       headingLevel="h2"
@@ -50,7 +50,7 @@ const ExpandableGridCard: React.FC<ExpandableGridCardProps> = ({
     >
       {!!showHeader && (
         <CardHeader>
-          <CardTitle titleText={titleText} />
+          <GridTitle titleText={titleText} />
         </CardHeader>
       )}
       <CardBody>{children}</CardBody>
@@ -66,12 +66,12 @@ export const GettingStartedExpandableGrid: React.FC<
   const titleText = title || t('Getting started resources');
   return !hideExpandable ? (
     <ExpandableSection
-      onToggle={() => setIsOpen(!isOpen)}
+      onToggle={(_event, isExpanded) => setIsOpen(isExpanded)}
       isExpanded={isOpen}
       displaySize="lg"
       className="ocs-getting-started-expandable-section"
       toggleContent={
-        !toggleContent ? <CardTitle titleText={titleText} /> : toggleContent
+        !toggleContent ? <GridTitle titleText={titleText} /> : toggleContent
       }
       data-test="getting-started-expandable"
     >

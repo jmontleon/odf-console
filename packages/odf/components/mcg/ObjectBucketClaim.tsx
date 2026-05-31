@@ -174,6 +174,7 @@ type CustomData = {
 const OBCRow: React.FC<RowProps<K8sResourceKind, CustomData>> = ({
   obj,
   activeColumnIDs,
+  index,
 }) => {
   const { t } = useCustomTranslation();
   const storageClassName = _.get(obj, 'spec.storageClassName');

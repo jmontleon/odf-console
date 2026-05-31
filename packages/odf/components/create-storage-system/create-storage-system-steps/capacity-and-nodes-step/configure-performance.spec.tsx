@@ -38,18 +38,18 @@ describe('Configure Performance', () => {
       />
     );
 
-    const dropdown = screen.getByRole('button', {
-      name: /select a performance mode from the list/i,
-    });
+    const dropdown = screen.getByLabelText(
+      /select a performance mode from the list/i
+    );
     expect(dropdown).toHaveTextContent('{{mode}} mode');
 
     const errorIcon = container.querySelector(errorIconSelector);
     expect(errorIcon).toBeFalsy();
 
     await user.click(dropdown);
-    const performanceOption = screen
-      .getByTestId('Performance mode')
-      .querySelector('button') as HTMLButtonElement;
+    const performanceOption = screen.getByRole('option', {
+      name: /performance mode/i,
+    });
     await user.click(performanceOption);
     expect(onResourceProfileChange).toHaveBeenNthCalledWith(
       1,
@@ -87,9 +87,9 @@ describe('Configure Performance', () => {
         selectedNodes={selectedNodes}
       />
     );
-    const dropdown = screen.getByRole('button', {
-      name: /select a performance mode from the list/i,
-    });
+    const dropdown = screen.getByLabelText(
+      /select a performance mode from the list/i
+    );
     expect(dropdown).toHaveTextContent('{{mode}} mode');
 
     const errorIcon = container.querySelector(errorIconSelector);
@@ -114,9 +114,9 @@ describe('Configure Performance', () => {
       />
     );
 
-    const dropdown = screen.getByRole('button', {
-      name: /select a performance mode from the list/i,
-    });
+    const dropdown = screen.getByLabelText(
+      /select a performance mode from the list/i
+    );
     expect(dropdown).toHaveTextContent('{{mode}} mode');
     expect(screen.getByText(/42 CPUs/i)).toBeInTheDocument();
     expect(screen.getByText(/102 GiB/i)).toBeInTheDocument();

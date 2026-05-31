@@ -428,7 +428,6 @@ export const RuleActions: React.FC<StateAndDispatchProps> = ({
           >
             <Content
               component={ContentVariants.h3}
-              className="pf-v6-u-text-align-left"
             >
               <span>
                 {t('Objects')}
@@ -473,7 +472,6 @@ export const RuleActions: React.FC<StateAndDispatchProps> = ({
           >
             <Content
               component={ContentVariants.h3}
-              className="pf-v6-u-text-align-left"
             >
               <span>
                 {t('Noncurrent versions of objects')}
@@ -517,7 +515,6 @@ export const RuleActions: React.FC<StateAndDispatchProps> = ({
           >
             <Content
               component={ContentVariants.h3}
-              className="pf-v6-u-text-align-left"
             >
               <span>
                 {t('Incomplete multipart uploads')}
@@ -561,7 +558,6 @@ export const RuleActions: React.FC<StateAndDispatchProps> = ({
           >
             <Content
               component={ContentVariants.h3}
-              className="pf-v6-u-text-align-left"
             >
               {t('Expired object delete markers')}
               {state.actions.deleteExpiredMarkers && (

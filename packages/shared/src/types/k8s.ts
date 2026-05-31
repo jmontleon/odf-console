@@ -61,7 +61,7 @@ export type NodeKind = {
     }[];
     phase?: string;
     nodeInfo?: {
-      architecture?: string;
+      architecture: string;
       operatingSystem: string;
     };
   };

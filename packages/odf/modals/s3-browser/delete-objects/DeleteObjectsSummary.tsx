@@ -11,11 +11,16 @@ import {
 import { RowComponentType } from '@odf/shared/table';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { sortRows } from '@odf/shared/utils';
-import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
+
 import { TFunction } from 'react-i18next';
 import {
   Button,
   ButtonVariant,
+  Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
+  ModalVariant,
   PaginationVariant,
 } from '@patternfly/react-core';
 import { Tr, Td, TableVariant } from '@patternfly/react-table';
@@ -137,35 +142,37 @@ const DeleteObjectsSummary: React.FC<
 
   return (
     <Modal
-      title={t('Object delete summary')}
       isOpen={isOpen}
       onClose={closeModal}
       variant={ModalVariant.default}
-      actions={[
+    >
+      <ModalHeader title={t('Object delete summary')} />
+      <ModalBody>
+        <div className="objects-table">
+          <PaginatedListPage
+            filteredData={errorResponse}
+            hideFilter
+            composableTableProps={{
+              columns: getHeaderColumns(t),
+              RowComponent: ObjectsSummaryTableRow as SummaryRowComponent,
+              extraProps: { foldersPath, deleteObjectsMap },
+              unfilteredData: errorResponse as [],
+              loaded: true,
+              variant: TableVariant.compact,
+            }}
+            paginationProps={{
+              variant: PaginationVariant.top,
+              dropDirection: 'down',
+              perPageOptions: [{ title: '10', value: 10 }],
+            }}
+          />
+        </div>
+      </ModalBody>
+      <ModalFooter>
         <Button variant={ButtonVariant.primary} onClick={closeModal}>
           {t('Close')}
-        </Button>,
-      ]}
-    >
-      <div className="objects-table">
-        <PaginatedListPage
-          filteredData={errorResponse}
-          hideFilter
-          composableTableProps={{
-            columns: getHeaderColumns(t),
-            RowComponent: ObjectsSummaryTableRow as SummaryRowComponent,
-            extraProps: { foldersPath, deleteObjectsMap },
-            unfilteredData: errorResponse as [],
-            loaded: true,
-            variant: TableVariant.compact,
-          }}
-          paginationProps={{
-            variant: PaginationVariant.top,
-            dropDirection: 'down',
-            perPageOptions: [{ title: '10', value: 10 }],
-          }}
-        />
-      </div>
+        </Button>
+      </ModalFooter>
     </Modal>
   );
 };

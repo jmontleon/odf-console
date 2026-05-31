@@ -5,7 +5,7 @@ import { CommonModalProps } from '@odf/shared/modals';
 import { S3Commands } from '@odf/shared/s3';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { useModal } from '@openshift-console/dynamic-plugin-sdk';
-import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
+
 import { TFunction } from 'react-i18next';
 import { Trans, useTranslation } from 'react-i18next';
 import {
@@ -20,6 +20,11 @@ import {
   AlertActionCloseButton,
   AlertActionLink,
   FormGroup,
+  Modal,
+  ModalVariant,
+  ModalBody,
+  ModalHeader,
+  ModalFooter,
 } from '@patternfly/react-core';
 import { LazyDeleteObjectsSummary } from '../delete-objects/LazyDeleteModals';
 import { LazyDeleteBucketModal } from './lazy-delete-and-empty-bucket';
@@ -118,26 +123,49 @@ const EmptyBucketModal: React.FC<CommonModalProps<EmptyBucketModalProps>> = ({
 
   return (
     <Modal
-      title={t('Empty bucket permanently?')}
-      titleIconVariant="warning"
       isOpen={isOpen}
       onClose={closeModal}
       variant={ModalVariant.medium}
-      description={
-        <Content className="text-muted">
-          <Content component={ContentVariants.p}>
-            {t(
-              'Emptying the bucket will permanentaly delete all objects. This action cannot be undone.'
-            )}
+    >
+      <ModalHeader
+        title={t('Empty bucket permanently?')}
+        titleIconVariant="warning"
+        description={
+          <Content className="text-muted">
+            <Content component={ContentVariants.p}>
+              {t(
+                'Emptying the bucket will permanentaly delete all objects. This action cannot be undone.'
+              )}
+            </Content>
+            <Content component={ContentVariants.p}>
+              {t(
+                'Any objects added during this process may also be deleted. To prevent adding new objects during the emptying process, consider updating the bucket policy (through CLI).'
+              )}
+            </Content>
           </Content>
-          <Content component={ContentVariants.p}>
-            {t(
-              'Any objects added during this process may also be deleted. To prevent adding new objects during the emptying process, consider updating the bucket policy (through CLI).'
-            )}
-          </Content>
-        </Content>
-      }
-      actions={[
+        }
+      />
+      <ModalBody>
+        <FormGroup
+          label={getTextInputLabel(t, bucketName)}
+          className="pf-v6-u-mt-2xl pf-v6-u-mb-sm"
+          fieldId="empty-bucket"
+        >
+          <TextInput
+            value={inputValue}
+            type={TextInputTypes.text}
+            onChange={(_event, value) => setInputValue(value)}
+            aria-label={t('Bucket name input')}
+            validated={
+              inputValue === bucketName
+                ? ValidatedOptions.success
+                : ValidatedOptions.default
+            }
+            placeholder={bucketName}
+          />
+        </FormGroup>
+      </ModalBody>
+      <ModalFooter>
         <div>
           {inProgress && (
             <Content component="p" className="text-muted pf-v6-u-mb-sm">
@@ -161,27 +189,8 @@ const EmptyBucketModal: React.FC<CommonModalProps<EmptyBucketModalProps>> = ({
           <Button key="cancel" variant="link" onClick={closeModal}>
             {t('Cancel')}
           </Button>
-        </div>,
-      ]}
-    >
-      <FormGroup
-        label={getTextInputLabel(t, bucketName)}
-        className="pf-v6-u-mt-2xl pf-v6-u-mb-sm"
-        fieldId="empty-bucket"
-      >
-        <TextInput
-          value={inputValue}
-          type={TextInputTypes.text}
-          onChange={(_event, value) => setInputValue(value)}
-          aria-label={t('Bucket name input')}
-          validated={
-            inputValue === bucketName
-              ? ValidatedOptions.success
-              : ValidatedOptions.default
-          }
-          placeholder={bucketName}
-        />
-      </FormGroup>
+        </div>
+      </ModalFooter>
     </Modal>
   );
 };

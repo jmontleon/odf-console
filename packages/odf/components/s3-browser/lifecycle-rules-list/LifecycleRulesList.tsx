@@ -247,7 +247,7 @@ const RuleRow: React.FC<RowProps<LifecycleRule, CustomData>> = ({
       <TableData
         id={tableColumnInfo[3]}
         activeColumnIDs={activeColumnIDs}
-        className="pf-v6-u-text-align-right"
+        style={{ textAlign: 'right' }}
       >
         <ActionsColumn
           items={getRowActions(

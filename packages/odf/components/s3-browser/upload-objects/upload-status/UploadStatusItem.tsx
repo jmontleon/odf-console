@@ -6,7 +6,6 @@ import {
   ButtonVariant,
   Flex,
   FlexItem,
-  Icon,
   ProgressMeasureLocation,
   Progress,
   ProgressVariant,
@@ -59,9 +58,7 @@ export const UploadStatusItem: React.FC<UploadStatusItemProps> = observer(
     return (
       <Flex>
         <FlexItem>
-          <Icon size="md">
-            <FileIcon />
-          </Icon>
+          <FileIcon />
         </FlexItem>
         <FlexItem grow={{ default: 'grow' }}>
           <Progress

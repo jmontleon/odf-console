@@ -346,16 +346,16 @@ export const ClusterAppCard: React.FC = () => {
               setCluster={setCluster}
               setApplication={setApplication}
             />
-            <CardTitle className="mco-cluster-app__text--margin-top">
-              <ClusterAppCardTitle
-                app={application}
-                cluster={cluster}
-                appKind={selectedApplication?.appKind}
-                appType={selectedApplication?.appType}
-                appAPIVersion={selectedApplication?.appAPIVersion}
-              />
-            </CardTitle>
           </div>
+          <CardTitle className="mco-cluster-app__text--margin-top">
+            <ClusterAppCardTitle
+              app={application}
+              cluster={cluster}
+              appKind={selectedApplication?.appKind}
+              appType={selectedApplication?.appType}
+              appAPIVersion={selectedApplication?.appAPIVersion}
+            />
+          </CardTitle>
         </CardHeader>
       )}
       <CardBody>

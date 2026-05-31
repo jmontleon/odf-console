@@ -9,7 +9,7 @@ import { observer } from 'mobx-react-lite';
 import { useDropzone } from 'react-dropzone';
 import { Trans } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom-v5-compat';
-import { Icon, FlexItem, Flex, Title, Button } from '@patternfly/react-core';
+import { FlexItem, Flex, Title, Button } from '@patternfly/react-core';
 import { uploadStore } from '../store';
 import { UploadStatus } from '../types';
 import { UploadStatusBasedAlert } from '../upload-status/UploadStatusBasedAlert';
@@ -140,9 +140,7 @@ export const FileUploadComponent: React.FC<FileUploadComponentProps> = observer(
                 <FlexItem>
                   <Flex>
                     <FlexItem>
-                      <Icon status="info">
-                        <UploadIcon />
-                      </Icon>
+                      <UploadIcon />
                     </FlexItem>
                     <FlexItem>
                       <Title headingLevel="h5">

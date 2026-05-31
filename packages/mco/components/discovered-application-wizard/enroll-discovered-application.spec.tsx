@@ -597,8 +597,14 @@ describe('Test replication step', () => {
     await user.click(screen.getByText('minutes'));
     await user.click(screen.getByText('days'));
     // Ensure unit selection
-    const toggleButton = screen.getByRole('button', { name: /days/i });
-    expect(toggleButton).toBeInTheDocument();
+    const toggleText = screen.getByText((content, element) => {
+      return (
+        /days/i.test(content) &&
+        element !== null &&
+        element.classList.contains('pf-v6-c-menu-toggle__text')
+      );
+    });
+    expect(toggleText).toBeInTheDocument();
   });
 });
 describe('Test review step', () => {

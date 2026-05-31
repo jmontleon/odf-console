@@ -18,7 +18,6 @@ import {
   HelperText,
   HelperTextItem,
   TextInputProps,
-  Icon,
   FormHelperText,
   HelperTextItemProps,
 } from '@patternfly/react-core';
@@ -47,22 +46,25 @@ const PasswordInput: React.FC<PasswordInputProps> = ({
 
   return (
     <InputGroup>
-      <TextInput
-        id={id}
-        type={showPassword ? 'text' : 'password'}
-        value={value}
-        onChange={(_event, newValue) => onChange(newValue)}
-        isRequired={isRequired}
-        placeholder={placeholder}
-      />
-      <Tooltip content={showPassword ? t('Hide password') : t('Show password')}>
-        <Button
-          variant="control"
-          onClick={() => setShowPassword(!showPassword)}
-        >
-          {showPassword ? <EyeSlashIcon /> : <EyeIcon />}
-        </Button>
-      </Tooltip>
+      <InputGroupItem isFill>
+        <TextInput
+          id={id}
+          type={showPassword ? 'text' : 'password'}
+          value={value}
+          onChange={(_event, newValue) => onChange(newValue)}
+          isRequired={isRequired}
+          placeholder={placeholder}
+        />
+      </InputGroupItem>
+      <InputGroupItem>
+        <Tooltip content={showPassword ? t('Hide password') : t('Show password')}>
+          <Button
+            variant="control"
+            onClick={() => setShowPassword(!showPassword)}
+            icon={showPassword ? <EyeSlashIcon /> : <EyeIcon />}
+          />
+        </Tooltip>
+      </InputGroupItem>
     </InputGroup>
   );
 };
@@ -91,17 +93,6 @@ export const getStatusIcon = (status: string) => {
       return <CheckCircleIcon />;
     default:
       return <InfoCircleIcon />;
-  }
-};
-
-const getVariant = (status: string) => {
-  switch (status) {
-    case 'error':
-      return 'danger';
-    case 'success':
-      return 'success';
-    default:
-      return 'info';
   }
 };
 
@@ -201,9 +192,8 @@ const ValidatedPasswordInput: React.FC<ValidatedPasswordInputProps> = ({
                 aria-label={
                   showPassword ? t('Hide password') : t('Show password')
                 }
-              >
-                {showPassword ? <EyeSlashIcon /> : <EyeIcon />}
-              </Button>
+                icon={showPassword ? <EyeSlashIcon /> : <EyeIcon />}
+              />
             </Tooltip>
           </InputGroupItem>
           <InputGroupItem>
@@ -232,11 +222,7 @@ const ValidatedPasswordInput: React.FC<ValidatedPasswordInputProps> = ({
               {...popoverProps}
             >
               <Button
-                icon={
-                  <Icon status={getVariant(validated)}>
-                    {getStatusIcon(validated)}
-                  </Icon>
-                }
+                icon={getStatusIcon(validated)}
                 variant="plain"
                 aria-label="Validation"
                 tabIndex={-1}

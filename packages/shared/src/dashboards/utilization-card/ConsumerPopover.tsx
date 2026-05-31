@@ -13,6 +13,7 @@ import { Link } from 'react-router-dom-v5-compat';
 import {
   Dropdown,
   DropdownItem,
+  DropdownItemProps,
   DropdownList,
   MenuToggle,
   MenuToggleElement,
@@ -210,7 +211,7 @@ export const PopoverBody: React.FC<PopoverBodyProps> = React.memo(
     const onDropdownChange = React.useCallback(
       (
         _event?: React.MouseEvent<Element, MouseEvent>,
-        value?: string | number
+        value?: DropdownItemProps['value']
       ) => {
         setCurrentConsumer(
           consumers.find((c) => referenceForModel(c.model) === value)

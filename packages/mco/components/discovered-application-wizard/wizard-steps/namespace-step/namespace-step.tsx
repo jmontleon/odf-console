@@ -31,6 +31,7 @@ import {
   FormHelperText,
   HelperText,
   HelperTextItem,
+  SelectList,
   SelectOption,
 } from '@patternfly/react-core';
 import {
@@ -48,17 +49,19 @@ const getDRClusterFromPolicies = (drPolicies: DRPolicyKind[]): string[] => {
   return [...new Set(drClusters)];
 };
 
-const clusterOptions = (clusters: string[]): JSX.Element[] =>
-  clusters?.map((cluster) => (
-    <SelectOption
-      id={cluster}
-      key={cluster}
-      data-test="cluster-dropdown-item"
-      value={cluster}
-    >
-      {cluster}
-    </SelectOption>
-  ));
+const clusterOptions = (clusters: string[]): JSX.Element =>
+  (<SelectList>
+    {clusters?.map((cluster) => (
+      <SelectOption
+        id={cluster}
+        key={cluster}
+        data-test="cluster-dropdown-item"
+        value={cluster}
+      >
+        {cluster}
+      </SelectOption>
+    ))}
+  </SelectList>);
 
 const getInputValidationSchema = (t: TFunction, existingNames: string[]) => {
   const fieldRequirements = [

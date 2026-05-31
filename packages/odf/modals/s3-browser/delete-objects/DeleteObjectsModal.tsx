@@ -12,7 +12,7 @@ import { getName } from '@odf/shared/selectors';
 import { RowComponentType } from '@odf/shared/table';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { sortRows } from '@odf/shared/utils';
-import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
+
 import { TFunction } from 'react-i18next';
 import { Trans } from 'react-i18next';
 import {
@@ -25,6 +25,11 @@ import {
   Checkbox,
   Alert,
   AlertVariant,
+  Modal,
+  ModalVariant,
+  ModalBody,
+  ModalHeader,
+  ModalFooter,
 } from '@patternfly/react-core';
 import { Tr, Td, TableVariant } from '@patternfly/react-table';
 import { ObjectCrFormat } from '../../../types';
@@ -284,13 +289,87 @@ const DeleteObjectsModal: React.FC<
 
   return (
     <Modal
-      title={getTitle(data, showVersioning, t)}
-      titleIconVariant="warning"
       isOpen={isOpen}
       onClose={closeModal}
-      description={getDescription(showVersioning, t)}
       variant={ModalVariant.medium}
-      actions={[
+    >
+      <ModalHeader
+        title={getTitle(data, showVersioning, t)}
+        titleIconVariant="warning"
+        description={getDescription(showVersioning, t)}
+      />
+      <ModalBody>
+        <div className="objects-table">
+          <ListFilter
+            data={data}
+            loaded={true}
+            textInputProps={{ className: 'pf-v6-u-w-50 pf-v6-u-ml-lg' }}
+          >
+            {(filteredData): React.ReactNode => (
+              <PaginatedListPage
+                filteredData={filteredData}
+                noData={data.length === 1}
+                hideFilter
+                composableTableProps={{
+                  columns: getHeaderColumns(showVersioning, t),
+                  RowComponent: DeleteObjectsTableRow,
+                  extraProps: { foldersPath, showVersioning },
+                  unfilteredData: data as [],
+                  loaded: true,
+                  variant: TableVariant.compact,
+                }}
+                paginationProps={{
+                  variant: PaginationVariant.top,
+                  isCompact: true,
+                  dropDirection: 'down',
+                  perPageOptions: [{ title: '10', value: 10 }],
+                  className: 'objects-table-paginate--margin-top',
+                }}
+              />
+            )}
+          </ListFilter>
+        </div>
+        {allowPermanentDeletion && (
+          <Checkbox
+            label={
+              <Trans t={t}>
+                Skip <i>delete marker</i> and delete object permanently
+              </Trans>
+            }
+            isChecked={permanentDelete}
+            onChange={(_e, checked) => setPermanentDelete(checked)}
+            id="permanent-delete-object"
+            body={
+              permanentDelete ? (
+                <Alert
+                  variant={AlertVariant.warning}
+                  isInline
+                  title={t('Caution')}
+                >
+                  {t(
+                    'This selection will delete current and all previous versions of the object from the bucket permanently. This object will be lost forever and cannot be restored.'
+                  )}
+                </Alert>
+              ) : null
+            }
+            className="pf-v6-u-my-sm"
+          />
+        )}
+        <FormGroup
+          label={getTextInputLabel(t)}
+          fieldId="delete-objects"
+          className="pf-v6-u-mt-lg pf-v6-u-mb-sm"
+        >
+          <TextInput
+            value={deleteText}
+            id="delete-objects"
+            onChange={(_event, value) => setDeleteText(value)}
+            type={TextInputTypes.text}
+            placeholder={DELETE}
+          />
+        </FormGroup>
+      </ModalBody>
+      <ModalFooter>
         <ButtonBar
           inProgress={inProgress}
           errorMessage={error?.message || JSON.stringify(error)}
@@ -312,78 +391,8 @@ const DeleteObjectsModal: React.FC<
               {t('Cancel')}
             </Button>
           </span>
-        </ButtonBar>,
-      ]}
-    >
-      <div className="objects-table">
-        <ListFilter
-          data={data}
-          loaded={true}
-          textInputProps={{ className: 'pf-v6-u-w-50 pf-v6-u-ml-lg' }}
-        >
-          {(filteredData): React.ReactNode => (
-            <PaginatedListPage
-              filteredData={filteredData}
-              noData={data.length === 1}
-              hideFilter
-              composableTableProps={{
-                columns: getHeaderColumns(showVersioning, t),
-                RowComponent: DeleteObjectsTableRow,
-                extraProps: { foldersPath, showVersioning },
-                unfilteredData: data as [],
-                loaded: true,
-                variant: TableVariant.compact,
-              }}
-              paginationProps={{
-                variant: PaginationVariant.top,
-                isCompact: true,
-                dropDirection: 'down',
-                perPageOptions: [{ title: '10', value: 10 }],
-                className: 'objects-table-paginate--margin-top',
-              }}
-            />
-          )}
-        </ListFilter>
-      </div>
-      {allowPermanentDeletion && (
-        <Checkbox
-          label={
-            <Trans t={t}>
-              Skip <i>delete marker</i> and delete object permanently
-            </Trans>
-          }
-          isChecked={permanentDelete}
-          onChange={(_e, checked) => setPermanentDelete(checked)}
-          id="permanent-delete-object"
-          body={
-            permanentDelete ? (
-              <Alert
-                variant={AlertVariant.warning}
-                isInline
-                title={t('Caution')}
-              >
-                {t(
-                  'This selection will delete current and all previous versions of the object from the bucket permanently. This object will be lost forever and cannot be restored.'
-                )}
-              </Alert>
-            ) : null
-          }
-          className="pf-v6-u-my-sm"
-        />
-      )}
-      <FormGroup
-        label={getTextInputLabel(t)}
-        fieldId="delete-objects"
-        className="pf-v6-u-mt-lg pf-v6-u-mb-sm"
-      >
-        <TextInput
-          value={deleteText}
-          id="delete-objects"
-          onChange={(_event, value) => setDeleteText(value)}
-          type={TextInputTypes.text}
-          placeholder={DELETE}
-        />
-      </FormGroup>
+        </ButtonBar>
+      </ModalFooter>
     </Modal>
   );
 };

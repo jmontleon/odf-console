@@ -205,7 +205,7 @@ const StorageSystemDropdown: React.FC<{
         {t('Storage system')}
       </label>
       <ResourceDropdown<K8sResourceKind>
-        className="pf-v6-c-dropdown dropdown--full-width"
+        className="dropdown--full-width"
         onSelect={onSelect}
         initialSelection={initialSSSelection}
         filterResource={filterOCSStorageSystems}

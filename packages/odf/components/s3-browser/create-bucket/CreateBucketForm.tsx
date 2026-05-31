@@ -120,7 +120,7 @@ const CreateBucketForm: React.FC<{}> = () => {
         })}
       >
         {_.isEmpty(tagsData) && (
-          <div className="pf-v6-u-disabled-color-100 pf-v6-u-mr-sm">
+          <div className="pf-v6-u-mr-sm">
             {t('No tags are attached to this bucket.')}
           </div>
         )}

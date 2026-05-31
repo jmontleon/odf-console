@@ -10,7 +10,6 @@ import { CommonModalProps } from '@odf/shared/modals';
 import { S3VectorsCommands } from '@odf/shared/s3-vectors';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { LaunchModal } from '@openshift-console/dynamic-plugin-sdk/lib/app/modal-support/ModalProvider';
-import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
 import { useNavigate } from 'react-router-dom-v5-compat';
 import useSWR from 'swr';
 import {
@@ -25,6 +24,11 @@ import {
   Spinner,
   AlertVariant,
   ButtonVariant,
+  Modal,
+  ModalBody,
+  ModalHeader,
+  ModalFooter,
+  ModalVariant,
 } from '@patternfly/react-core';
 import { getTextInputLabel } from '../../s3-browser/delete-and-empty-bucket/EmptyBucketModal';
 

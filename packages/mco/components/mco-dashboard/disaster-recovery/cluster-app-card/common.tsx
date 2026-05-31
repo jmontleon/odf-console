@@ -42,7 +42,6 @@ import {
   ContentVariants,
   Select,
   SelectOption,
-  SelectList,
   SelectGroup,
   Divider,
 } from '@patternfly/react-core';
@@ -301,16 +300,13 @@ const AppDropdown: React.FC<Partial<ClusterAppDropdownProps>> = ({
     >
       <div className={className}>
         <SelectGroup label="Applications">
-          <SelectList>
             <SelectOption itemId={ALL_APPS_ITEM_ID}>{ALL_APPS}</SelectOption>
-          </SelectList>
         </SelectGroup>
         <Divider />
         {isDiscoveredAppsFound && (
           // Discovered application group
           <>
             <SelectGroup label={t('Discovered applications')}>
-              <SelectList>
                 {options[DISCOVERED_APP_NS]?.map((appName: string) => (
                   <SelectOption
                     key={DISCOVERED_APP_NS + appName}
@@ -322,7 +318,6 @@ const AppDropdown: React.FC<Partial<ClusterAppDropdownProps>> = ({
                     {appName}
                   </SelectOption>
                 ))}
-              </SelectList>
             </SelectGroup>
             <Divider />
           </>
@@ -337,7 +332,6 @@ const AppDropdown: React.FC<Partial<ClusterAppDropdownProps>> = ({
                     key={appNS}
                     label={t('Namespace: ') + `${appNS}`}
                   >
-                    <SelectList>
                       {options[appNS]?.map((appName: string) => (
                         <SelectOption
                           key={appNS + appName}
@@ -351,7 +345,6 @@ const AppDropdown: React.FC<Partial<ClusterAppDropdownProps>> = ({
                           {appName}
                         </SelectOption>
                       ))}
-                    </SelectList>
                   </SelectGroup>
                 )
             )}

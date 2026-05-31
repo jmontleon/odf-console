@@ -13,7 +13,6 @@ import { useWatchStorageClusters } from '@odf/shared/hooks/useWatchStorageCluste
 import { getInfrastructurePlatform } from '@odf/shared/utils';
 import { useFlag } from '@openshift-console/dynamic-plugin-sdk';
 import { ModalComponent } from '@openshift-console/dynamic-plugin-sdk/lib/app/modal-support/ModalProvider';
-import { Modal } from '@patternfly/react-core/deprecated';
 import { useNavigate } from 'react-router-dom-v5-compat';
 import {
   Flex,
@@ -27,6 +26,10 @@ import {
   Button,
   Radio,
   ButtonVariant,
+  Modal,
+  ModalBody,
+  ModalHeader,
+  ModalFooter,
 } from '@patternfly/react-core';
 
 type ConfigureDFSelectionsProps = {
@@ -243,7 +246,7 @@ const ConfigureExternalSystems: React.FC<ConfigureDFSelectionsProps> = ({
   );
 };
 
-const ModalHeader: React.FC = () => {
+const CustomModalHeader: React.FC = () => {
   const { t } = useCustomTranslation();
   return (
     <>
@@ -285,10 +288,28 @@ export const ExternalSystemsSelectModal: ModalComponent = ({ closeModal }) => {
       aria-label={t('Connect external system')}
       width="auto"
       isOpen={true}
-      title={t('Connect external system')}
-      header={<ModalHeader />}
       onClose={closeModal}
-      actions={[
+    >
+      <ModalHeader>
+        <CustomModalHeader />
+      </ModalHeader>
+      <ModalBody>
+        <Content>
+          <Content component="h4">
+            {t('Select a platform to connect an external storage')}
+          </Content>
+          <Content component="small">
+            {t(
+              'This selection determines the storage capabilities of your cluster. Once configured it cannot be changed.'
+            )}
+          </Content>
+        </Content>
+        <ConfigureExternalSystems
+          selectedOption={selectedOption}
+          setSelectedOption={setSelectedOption}
+        />
+      </ModalBody>
+      <ModalFooter>
         <Button
           key="create-storage-cluster"
           variant={ButtonVariant.primary}
@@ -296,30 +317,15 @@ export const ExternalSystemsSelectModal: ModalComponent = ({ closeModal }) => {
           isDisabled={!selectedOption}
         >
           {t('Next')}
-        </Button>,
+        </Button>
         <Button
           key="create-storage-cluster"
           variant="link"
           onClick={closeModal}
         >
           {t('Cancel')}
-        </Button>,
-      ]}
-    >
-      <Content>
-        <Content component="h4">
-          {t('Select a platform to connect an external storage')}
-        </Content>
-        <Content component="small">
-          {t(
-            'This selection determines the storage capabilities of your cluster. Once configured it cannot be changed.'
-          )}
-        </Content>
-      </Content>
-      <ConfigureExternalSystems
-        selectedOption={selectedOption}
-        setSelectedOption={setSelectedOption}
-      />
+        </Button>
+      </ModalFooter>
     </Modal>
   );
 };

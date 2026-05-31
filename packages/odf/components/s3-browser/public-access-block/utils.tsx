@@ -61,7 +61,7 @@ const getLabel = (manage: boolean, checkedItems: Set<string>, t: TFunction) => {
     text = t('Blocked all');
     icon = <BanIcon />;
   } else if (areSomeChildrenChecked(checkedItems)) {
-    color = 'gold';
+    color = 'yellow';
     text = t('Partially blocked');
     icon = <ExclamationTriangleIcon />;
   } else {

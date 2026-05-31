@@ -8,7 +8,6 @@ import {
   AlertVariant,
   Button,
   ButtonVariant,
-  Icon,
   Tooltip,
 } from '@patternfly/react-core';
 import { PencilAltIcon } from '@patternfly/react-icons';
@@ -106,11 +105,7 @@ export const PolicyBody: React.FC<PolicyBodyProps> = ({
       {showEdit && (
         <Tooltip content={editTooltip}>
           <Button
-            icon={
-              <Icon size="sm">
-                <PencilAltIcon color={blueInfoColor.value} />
-              </Icon>
-            }
+            icon={<PencilAltIcon color={blueInfoColor.value} />}
             variant={ButtonVariant.link}
             onClick={onEdit}
             className="pf-v6-u-my-sm s3-policy-edit--margin"

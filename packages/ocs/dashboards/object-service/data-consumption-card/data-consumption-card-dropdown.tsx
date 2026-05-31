@@ -12,7 +12,7 @@ import {
   getGroupedSelectOptions,
 } from '@odf/shared/dashboards/breakdown-card/breakdown-dropdown';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
-import { MenuToggle, MenuToggleElement, Select } from '@patternfly/react-core';
+import { MenuToggle, MenuToggleElement, Select, SelectOptionProps } from '@patternfly/react-core';
 import './data-consumption-card.scss';
 
 export const DataConsumptionDropdown: React.FC<DataConsumptionDropdownProps> = (
@@ -105,7 +105,7 @@ export const DataConsumptionDropdown: React.FC<DataConsumptionDropdownProps> = (
 
   const onSelectServiceDropdown = (
     _e: React.MouseEvent,
-    selection: ServiceType
+    selection: SelectOptionProps['value']
   ) => {
     setSelectedService(selection);
     setSelectedMetric(DataConsumption.defaultMetrics[selection]);

@@ -27,6 +27,7 @@ import {
   ActionsColumn,
   IAction,
   TableVariant,
+  Tbody,
   Td,
   Tr,
 } from '@patternfly/react-table';
@@ -135,36 +136,38 @@ const VectorBucketsTableRow: React.FC<RowComponentType<K8sResourceCommon>> = ({
   const providerType = s3VectorsClient.providerType as S3ProviderType;
 
   return (
-    <Tr key={rowIndex}>
-      <Td
-        dataLabel={columnNames[0]}
-        favorites={{
-          isFavorited: favorites.includes(name),
-          onFavorite: (_event, isFavoriting) =>
-            onSetFavorite(name, isFavoriting),
-          rowIndex,
-        }}
-      />
-      <Td dataLabel={columnNames[1]}>
-        <Link to={getVectorBucketOverviewBaseRoute(name, providerType)}>
-          {name}
-        </Link>
-      </Td>
-      <Td dataLabel={columnNames[2]}>
-        {<Timestamp timestamp={creationTimestamp} ignoreRelativeTime />}
-      </Td>
-      <Td dataLabel={columnNames[3]} isActionCell>
-        <ActionsColumn
-          items={getRowActions(
-            t,
-            launcher,
-            name,
-            s3VectorsClient,
-            triggerRefresh
-          )}
+    <Tbody key={rowIndex}>
+      <Tr>
+        <Td
+          dataLabel={columnNames[0]}
+          favorites={{
+            isFavorited: favorites.includes(name),
+            onFavorite: (_event, isFavoriting) =>
+              onSetFavorite(name, isFavoriting),
+            rowIndex,
+          }}
         />
-      </Td>
-    </Tr>
+        <Td dataLabel={columnNames[1]}>
+          <Link to={getVectorBucketOverviewBaseRoute(name, providerType)}>
+            {name}
+          </Link>
+        </Td>
+        <Td dataLabel={columnNames[2]}>
+          {<Timestamp timestamp={creationTimestamp} ignoreRelativeTime />}
+        </Td>
+        <Td dataLabel={columnNames[3]} isActionCell>
+          <ActionsColumn
+            items={getRowActions(
+              t,
+              launcher,
+              name,
+              s3VectorsClient,
+              triggerRefresh
+            )}
+          />
+        </Td>
+      </Tr>
+    </Tbody>
   );
 };
 

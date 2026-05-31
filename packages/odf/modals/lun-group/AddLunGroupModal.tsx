@@ -15,9 +15,8 @@ import { TextInputWithFieldRequirements } from '@odf/shared/input-with-requireme
 import { LocalDiskModel } from '@odf/shared/models/scale';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { useK8sWatchResource } from '@openshift-console/dynamic-plugin-sdk';
-import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
 import * as _ from 'lodash-es';
-import { Button, ButtonVariant, Form, FormGroup } from '@patternfly/react-core';
+import { Button, ButtonVariant, Form, FormGroup, Modal, ModalBody, ModalFooter, ModalHeader, ModalVariant } from '@patternfly/react-core';
 
 type AddLunGroupModalProps = {
   isOpen: boolean;
@@ -87,36 +86,17 @@ const AddLunGroupModal: React.FC<AddLunGroupModalProps> = ({
 
   return (
     <Modal
-      title={t('Create LUN group')}
-      description={t(
-        'Enter a name for the group and select one or more of the available LUNs.'
-      )}
       isOpen={isOpen}
       onClose={onClose}
       variant={ModalVariant.medium}
-      actions={[
-        <ButtonBar
-          inProgress={inProgress}
-          errorMessage={error?.message || JSON.stringify(error)}
-        >
-          <span>
-            <Button
-              variant={ButtonVariant.primary}
-              onClick={createLunGroup}
-              isDisabled={
-                inProgress || _.isEmpty(selectedLUNs) || !lunGroupName
-              }
-              isLoading={inProgress}
-            >
-              {t('Connect and create')}
-            </Button>
-            <Button variant={ButtonVariant.link} onClick={onClose}>
-              {t('Cancel')}
-            </Button>
-          </span>
-        </ButtonBar>,
-      ]}
     >
+      <ModalHeader
+        title={t('Create LUN group')}
+        description={t(
+          'Enter a name for the group and select one or more of the available LUNs.'
+        )}
+      />
+      <ModalBody>
       <Form>
         <TextInputWithFieldRequirements
           control={control}

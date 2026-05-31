@@ -73,7 +73,7 @@ const getClustersStatuses = (
         <Status status={StorageClusterPhase.Ready} title={String(healthy)} />
       )}
       {healthy + error + warning === 0 && (
-        <span className="pf-v6-u-disabled-color-100">
+        <span className="pf-v6-u-text-color-disabled">
           {t('No external systems connected')}
         </span>
       )}
@@ -120,7 +120,7 @@ const getScaleClustersStatuses = (
         <Status status={StorageClusterPhase.Ready} title={String(healthy)} />
       )}
       {healthy + error + warning === 0 && (
-        <span className="pf-v6-u-disabled-color-100">
+        <span className="pf-v6-u-text-color-disabled">
           {t('No external systems connected')}
         </span>
       )}

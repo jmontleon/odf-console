@@ -12,13 +12,6 @@
         width: 100%;
     }
 }
-
-.odf-topology-nav__item {
-    .pf-v6-c-options-menu__toggle:not(.pf-m-plain)::before {
-        border: none;
-    }
-}
-
 .odf-topology-nav__item-storage-cluster-link {
   text-decoration: underline;
 }

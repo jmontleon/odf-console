@@ -245,11 +245,13 @@ export const ReviewAndCreate: React.FC<ReviewAndCreateProps> = ({
                 : 'Disabled',
             })}
             {capacityAndNodes.capacityAutoScaling.enable && (
-              <ListItem>
-                {t('Scaling capacity limit: {{capacityLimit}}', {
-                  capacityLimit: formattedCapacityLimit,
-                })}
-              </ListItem>
+              <List isPlain>
+                <ListItem>
+                  {t('Scaling capacity limit: {{capacityLimit}}', {
+                    capacityLimit: formattedCapacityLimit,
+                  })}
+                </ListItem>
+              </List>
             )}
           </ListItem>
           <ListItem>

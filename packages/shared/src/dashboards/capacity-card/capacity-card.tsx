@@ -239,10 +239,11 @@ const CapacityCardRow: React.FC<CapacityCardRowProps> = ({
               )}
             >
               <Button
-                icon={t('No Limit')}
                 variant="plain"
                 className="details-item__popover-button"
-              />
+              >
+                {t('No Limit')}
+              </Button>
             </Popover>
           </span>
         )}

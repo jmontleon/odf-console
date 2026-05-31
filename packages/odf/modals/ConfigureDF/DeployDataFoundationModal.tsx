@@ -4,7 +4,6 @@ import { StartingPoint } from '@odf/core/types/install-ui';
 import { useCustomTranslation } from '@odf/shared';
 import { GreenCheckCircleIcon } from '@openshift-console/dynamic-plugin-sdk';
 import { ModalComponent } from '@openshift-console/dynamic-plugin-sdk/lib/app/modal-support/ModalProvider';
-import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
 import { Trans } from 'react-i18next';
 import { useNavigate } from 'react-router-dom-v5-compat';
 import {
@@ -15,6 +14,10 @@ import {
   EmptyStateVariant,
   Button,
   ButtonVariant,
+  Modal,
+  ModalBody,
+  ModalHeader,
+  ModalVariant,
 } from '@patternfly/react-core';
 
 export const DeployDataFoundationModal: ModalComponent = ({ closeModal }) => {
@@ -32,34 +35,36 @@ export const DeployDataFoundationModal: ModalComponent = ({ closeModal }) => {
 
   return (
     <Modal
-      title={t('Deploy Data Foundation')}
       isOpen={true}
       onClose={closeModal}
       variant={ModalVariant.small}
     >
-      <EmptyState
-        headingLevel="h4"
-        icon={GreenCheckCircleIcon}
-        titleText={t('Deploy Data Foundation on IBM FlashSystem')}
-        variant={EmptyStateVariant.sm}
-      >
-        <EmptyStateBody>
-          <Trans t={t}>
-            Your IBM FlashSystem has been successfully configured. To enable
-            persistent storage for your OpenShift workloads, deploy Data
-            Foundation using the available FlashSystem storage class. Click
-            Deploy Data Foundation to begin installation and configure storage
-            resources using IBM FlashSystem.
-          </Trans>
-        </EmptyStateBody>
-        <EmptyStateFooter>
-          <EmptyStateActions>
-            <Button variant={ButtonVariant.primary} onClick={onDeploy}>
-              {t('Deploy Data Foundation')}
-            </Button>
-          </EmptyStateActions>
-        </EmptyStateFooter>
-      </EmptyState>
+      <ModalHeader title={t('Deploy Data Foundation')} />
+      <ModalBody>
+        <EmptyState
+          headingLevel="h4"
+          icon={GreenCheckCircleIcon}
+          titleText={t('Deploy Data Foundation on IBM FlashSystem')}
+          variant={EmptyStateVariant.sm}
+        >
+          <EmptyStateBody>
+            <Trans t={t}>
+              Your IBM FlashSystem has been successfully configured. To enable
+              persistent storage for your OpenShift workloads, deploy Data
+              Foundation using the available FlashSystem storage class. Click
+              Deploy Data Foundation to begin installation and configure storage
+              resources using IBM FlashSystem.
+            </Trans>
+          </EmptyStateBody>
+          <EmptyStateFooter>
+            <EmptyStateActions>
+              <Button variant={ButtonVariant.primary} onClick={onDeploy}>
+                {t('Deploy Data Foundation')}
+              </Button>
+            </EmptyStateActions>
+          </EmptyStateFooter>
+        </EmptyState>
+      </ModalBody>
     </Modal>
   );
 };

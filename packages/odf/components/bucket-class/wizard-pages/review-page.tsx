@@ -217,31 +217,33 @@ const ReviewPage: React.FC<ReviewPageProps> = ({ state }) => {
         {t('Review BucketClass')}
       </Title>
       <DescriptionList>
-        <ReviewListTitle text={t('General')} />
-        <br />
-        <div className="nb-create-bc-list--indent">
-          <ReviewListBody hideIcon>
-            <span>{t('BucketClass type: ')}</span>&nbsp;
-            <span className="text-secondary">{bucketClassType}</span>
-          </ReviewListBody>
-          <ReviewListBody hideIcon>
-            <span>{t('BucketClass name: ')}</span>&nbsp;
-            <span data-test="bc-name" className="text-secondary">
-              {bucketClassName}
-            </span>
-          </ReviewListBody>
-          {!!description && (
+        <DescriptionListGroup>
+          <ReviewListTitle text={t('General')} />
+          <br />
+          <div className="nb-create-bc-list--indent">
             <ReviewListBody hideIcon>
-              <span>{t('Description: ')}</span>&nbsp;
-              <span data-test="bc-desc" className="text-secondary">
-                {description}
+              <span>{t('BucketClass type: ')}</span>&nbsp;
+              <span className="text-secondary">{bucketClassType}</span>
+            </ReviewListBody>
+            <ReviewListBody hideIcon>
+              <span>{t('BucketClass name: ')}</span>&nbsp;
+              <span data-test="bc-name" className="text-secondary">
+                {bucketClassName}
               </span>
             </ReviewListBody>
-          )}
-          {bucketClassType === BucketClassType.STANDARD
-            ? getReviewForBackingStore()
-            : getReviewForNamespaceStore()}
-        </div>
+            {!!description && (
+              <ReviewListBody hideIcon>
+                <span>{t('Description: ')}</span>&nbsp;
+                <span data-test="bc-desc" className="text-secondary">
+                  {description}
+                </span>
+              </ReviewListBody>
+            )}
+            {bucketClassType === BucketClassType.STANDARD
+              ? getReviewForBackingStore()
+              : getReviewForNamespaceStore()}
+          </div>
+        </DescriptionListGroup>
       </DescriptionList>
       {isLoading && <LoadingInline />}
       {!!error && (

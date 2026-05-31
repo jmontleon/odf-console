@@ -7,6 +7,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
   Toolbar,
   ToolbarContent,
   ToolbarItem,
@@ -44,7 +45,7 @@ const TopologyToolbar: React.FC<TopologyToolbarProps> = ({
   const onSelect = React.useCallback(
     (
       _event: React.MouseEvent<Element, MouseEvent> | undefined,
-      value: string | number | undefined
+      value: SelectOptionProps['value']
     ) => {
       if (value) {
         const filterValue = value as unknown as FilterType;

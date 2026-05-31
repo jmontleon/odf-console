@@ -264,7 +264,7 @@ const BucketsListPage: React.FC = () => {
       ? BucketType.S3Vector
       : BucketType.General;
 
-  const handleTabSelect = (_event: React.MouseEvent, tabIndex: string) => {
+  const handleTabSelect = (_event: React.MouseEvent, tabIndex: string | number) => {
     const route = BUCKET_TYPE_ROUTES[tabIndex];
     if (route) navigate(route);
   };

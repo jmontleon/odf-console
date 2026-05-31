@@ -60,7 +60,7 @@ const RowRenderer: React.FC<RowComponentType<SilencedAlertRowData>> = ({
     <>
       <Td dataLabel={t('Silenced on')}>
         <div>{silencedOnDisplay}</div>
-        <div className="pf-v6-u-color-200">
+        <div style={{ color: 'var(--pf-t--global--text--color--subtle)' }}>
           {isIndefinite
             ? t('Indefinite')
             : row.endsOn
@@ -163,24 +163,25 @@ export const SilencedAlertsTable: React.FC<SilencedAlertsTableProps> = ({
   }, [alerts, selectedFilters, nameFilter]);
 
   const onFilterSelect = React.useCallback(
-    (_event: React.MouseEvent | undefined, selection: string) => {
+    (_event: React.MouseEvent | undefined, selection: string | number) => {
+      const value = String(selection);
       // Ignore divider clicks
-      if (selection === 'divider' || selection === 'divider-top') return;
+      if (value === 'divider' || value === 'divider-top') return;
 
       // "All checks" clears all filters
-      if (selection === 'all') {
+      if (value === 'all') {
         setSelectedFilters([]);
         setIsFilterOpen(false);
         return;
       }
 
       setSelectedFilters((prev) => {
-        if (prev.includes(selection)) {
+        if (prev.includes(value)) {
           // Remove if already selected
-          return prev.filter((f) => f !== selection);
+          return prev.filter((f) => f !== value);
         } else {
           // Add to selection
-          return [...prev, selection];
+          return [...prev, value];
         }
       });
     },

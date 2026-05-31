@@ -435,6 +435,7 @@ const ObjectDetailsSidebarContent: React.FC<
         <Dropdown
           isOpen={isOpen}
           onSelect={onDropdownSelect}
+          onOpenChange={setIsOpen}
           toggle={{
             toggleNode: (
               <MenuToggle

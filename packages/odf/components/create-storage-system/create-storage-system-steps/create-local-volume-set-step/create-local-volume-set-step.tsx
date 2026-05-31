@@ -22,7 +22,6 @@ import { useFetchCsv } from '@odf/shared/hooks/use-fetch-csv';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { isCSVSucceeded } from '@odf/shared/utils';
 import { k8sCreate } from '@openshift-console/dynamic-plugin-sdk';
-import { Modal } from '@patternfly/react-core/deprecated';
 import { TFunction } from 'react-i18next';
 import { Trans } from 'react-i18next';
 import { useNavigate } from 'react-router-dom-v5-compat';
@@ -34,6 +33,10 @@ import {
   Form,
   Grid,
   GridItem,
+  Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
 } from '@patternfly/react-core';
 import { ErrorHandler } from '../../error-handler';
 import { WizardDispatch, WizardNodeState, WizardState } from '../../reducer';
@@ -135,21 +138,25 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
   );
   return (
     <Modal
-      title={t('Create LocalVolumeSet')}
       isOpen={state.showConfirmModal}
       onClose={cancel}
       variant="small"
-      actions={[
+    >
+      <ModalHeader
+        title={t('Create LocalVolumeSet')}
+        description={description}
+      />
+      <ModalBody>
+        <p>{t('Are you sure you want to continue?')}</p>
+      </ModalBody>
+      <ModalFooter>
         <Button key="confirm" variant="primary" onClick={makeLVSCall}>
           {t('Yes')}
-        </Button>,
+        </Button>
         <Button key="cancel" variant="link" onClick={cancel}>
           {t('Cancel')}
-        </Button>,
-      ]}
-      description={description}
-    >
-      <p>{t('Are you sure you want to continue?')}</p>
+        </Button>
+      </ModalFooter>
     </Modal>
   );
 };

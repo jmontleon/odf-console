@@ -4,20 +4,24 @@ import { ButtonBar } from '@odf/shared/generic/ButtonBar';
 import { CommonModalProps } from '@odf/shared/modals';
 import { S3Commands } from '@odf/shared/s3';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
-import { Modal, ModalVariant } from '@patternfly/react-core/deprecated';
 import { TFunction } from 'react-i18next';
 import { useNavigate } from 'react-router-dom-v5-compat';
 import {
-  Button,
-  ButtonVariant,
   Alert,
   AlertVariant,
-  TextInput,
-  TextInputTypes,
+  Button,
+  ButtonVariant,
   FormGroup,
   FormHelperText,
   HelperText,
   HelperTextItem,
+  Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
+  ModalVariant,
+  TextInput,
+  TextInputTypes,
   ValidatedOptions,
 } from '@patternfly/react-core';
 import {
@@ -122,18 +126,51 @@ const CreateFolderModal: React.FC<CommonModalProps<CreateFolderModalProps>> = ({
 
   return (
     <Modal
-      title={t('Create folder')}
       isOpen={isOpen}
       onClose={closeModal}
-      description={
-        <div className="text-muted">
-          {t(
-            'Organize objects within a bucket by creating virtual folders for easier management and navigation of objects.'
-          )}
-        </div>
-      }
       variant={ModalVariant.medium}
-      actions={[
+    >
+      <ModalHeader
+        title={t('Create folder')}
+        description={
+          <div className="text-muted">
+            {t(
+              'Organize objects within a bucket by creating virtual folders for easier management and navigation of objects.'
+            )}
+          </div>
+        }
+      />
+      <ModalBody>
+        <Alert
+          variant={AlertVariant.info}
+          className="pf-v6-u-mb-sm"
+          isInline
+          title={t(
+            'Folders help structure and group objects logically by using prefixes in object keys, without enforcing any physical hierarchy.'
+          )}
+        />
+        <FormGroup label={t('Folder name')} fieldId="folder-name" isRequired>
+          <TextInput
+            value={folderName}
+            id="folder-name"
+            onChange={(_event, value) => {
+              setFolderName(value);
+              setIsExisting(false);
+            }}
+            isRequired
+            validated={validationVariant}
+            type={TextInputTypes.text}
+          />
+          <FormHelperText>
+            <HelperText>
+              <HelperTextItem variant={validationVariant}>
+                {helperText}
+              </HelperTextItem>
+            </HelperText>
+          </FormHelperText>
+        </FormGroup>
+      </ModalBody>
+      <ModalFooter>
         <ButtonBar
           inProgress={inProgress}
           errorMessage={error?.message || JSON.stringify(error)}
@@ -155,37 +192,8 @@ const CreateFolderModal: React.FC<CommonModalProps<CreateFolderModalProps>> = ({
               {t('Cancel')}
             </Button>
           </span>
-        </ButtonBar>,
-      ]}
-    >
-      <Alert
-        variant={AlertVariant.info}
-        className="pf-v6-u-mb-sm"
-        isInline
-        title={t(
-          'Folders help structure and group objects logically by using prefixes in object keys, without enforcing any physical hierarchy.'
-        )}
-      />
-      <FormGroup label={t('Folder name')} fieldId="folder-name" isRequired>
-        <TextInput
-          value={folderName}
-          id="folder-name"
-          onChange={(_event, value) => {
-            setFolderName(value);
-            setIsExisting(false);
-          }}
-          isRequired
-          validated={validationVariant}
-          type={TextInputTypes.text}
-        />
-        <FormHelperText>
-          <HelperText>
-            <HelperTextItem variant={validationVariant}>
-              {helperText}
-            </HelperTextItem>
-          </HelperText>
-        </FormHelperText>
-      </FormGroup>
+        </ButtonBar>
+      </ModalFooter>
     </Modal>
   );
 };

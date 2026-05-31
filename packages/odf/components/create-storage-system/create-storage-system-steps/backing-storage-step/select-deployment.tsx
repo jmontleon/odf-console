@@ -2,12 +2,15 @@ import * as React from 'react';
 import { DeploymentType } from '@odf/core/types';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { TFunction } from 'react-i18next';
-import { Select, SelectOption, SelectProps } from '@patternfly/react-core';
 import {
   FormGroup,
   MenuToggle,
   MenuToggleElement,
+  Select,
   SelectList,
+  SelectOption,
+  SelectOptionProps,
+  SelectProps,
 } from '@patternfly/react-core';
 import { WizardDispatch, WizardState } from '../../reducer';
 import './backing-storage-step.scss';
@@ -45,7 +48,7 @@ export const SelectDeployment: React.FC<SelectDeploymentProps> = ({
   const handleSelection: SelectProps['onSelect'] = (_, value) => {
     dispatch({
       type: 'backingStorage/setDeployment',
-      // 'value' on SelectProps['onSelect'] is string hence does not match with payload of type "DeploymentType"
+      // 'value' on SelectProps['onSelect'] is SelectOptionProps['value'] hence does not match with payload of type "DeploymentType"
       payload: value as DeploymentType,
     });
     setIsSelectOpen(false);
@@ -76,7 +79,7 @@ export const SelectDeployment: React.FC<SelectDeploymentProps> = ({
         onOpenChange={(isOpen) => setIsSelectOpen(isOpen)}
         toggle={toggle}
         shouldFocusToggleOnSelect
-        popperProps={{ width: 'trigger' }}
+        popperProps={{ width: 'trigger', appendTo: 'inline' }}
       >
         <SelectList>{selectOptions(t)}</SelectList>
       </Select>

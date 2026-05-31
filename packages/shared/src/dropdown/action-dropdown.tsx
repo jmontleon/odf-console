@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Dropdown, DropdownItem, MenuToggle } from '@patternfly/react-core';
+import { Dropdown, DropdownItem, DropdownList, MenuToggle } from '@patternfly/react-core';
 import { useCustomTranslation } from '../useCustomTranslationHook';
 
 export const ActionDropdown: React.FC<ActionDropdownProps> = ({
@@ -49,15 +49,17 @@ export const ActionDropdown: React.FC<ActionDropdownProps> = ({
       isOpen={isOpen}
       isPlain={isPlain}
     >
-      {dropdownItems.map((item) => (
-        <DropdownItem
-          key={item.id}
-          isDisabled={item?.isDisabled}
-          onClick={() => onClick(item.id)}
-        >
-          {item.text}
-        </DropdownItem>
-      ))}
+      <DropdownList>
+        {dropdownItems.map((item) => (
+          <DropdownItem
+            key={item.id}
+            isDisabled={item?.isDisabled}
+            onClick={() => onClick(item.id)}
+          >
+            {item.text}
+          </DropdownItem>
+        ))}
+      </DropdownList>
     </Dropdown>
   );
 };

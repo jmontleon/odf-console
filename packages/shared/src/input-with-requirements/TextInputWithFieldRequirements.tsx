@@ -17,7 +17,6 @@ import {
   HelperTextItem,
   Button,
   TextInputProps,
-  Icon,
   FormHelperText,
   HelperTextItemProps,
 } from '@patternfly/react-core';
@@ -53,17 +52,6 @@ export const getStatusIcon = (status: string) => {
 
     default:
       return <InfoCircleIcon />;
-  }
-};
-
-const getVariant = (status: string) => {
-  switch (status) {
-    case 'error':
-      return 'danger';
-    case 'success':
-      return 'success';
-    default:
-      return 'info';
   }
 };
 
@@ -178,11 +166,7 @@ const TextInputWithFieldRequirements: React.FC<
               {...popoverProps}
             >
               <Button
-                icon={
-                  <Icon status={getVariant(validated)}>
-                    {getStatusIcon(validated)}
-                  </Icon>
-                }
+                icon={getStatusIcon(validated)}
                 variant="plain"
                 aria-label="Validation"
                 tabIndex={-1}
