@@ -47,22 +47,25 @@ const PasswordInput: React.FC<PasswordInputProps> = ({
 
   return (
     <InputGroup>
-      <TextInput
-        id={id}
-        type={showPassword ? 'text' : 'password'}
-        value={value}
-        onChange={(_event, newValue) => onChange(newValue)}
-        isRequired={isRequired}
-        placeholder={placeholder}
-      />
-      <Tooltip content={showPassword ? t('Hide password') : t('Show password')}>
-        <Button
-          variant="control"
-          onClick={() => setShowPassword(!showPassword)}
-        >
-          {showPassword ? <EyeSlashIcon /> : <EyeIcon />}
-        </Button>
-      </Tooltip>
+      <InputGroupItem isFill>
+        <TextInput
+          id={id}
+          type={showPassword ? 'text' : 'password'}
+          value={value}
+          onChange={(_event, newValue) => onChange(newValue)}
+          isRequired={isRequired}
+          placeholder={placeholder}
+        />
+      </InputGroupItem>
+      <InputGroupItem>
+        <Tooltip content={showPassword ? t('Hide password') : t('Show password')}>
+          <Button
+            variant="control"
+            onClick={() => setShowPassword(!showPassword)}
+            icon={showPassword ? <EyeSlashIcon /> : <EyeIcon />}
+          />
+        </Tooltip>
+      </InputGroupItem>
     </InputGroup>
   );
 };
@@ -201,9 +204,8 @@ const ValidatedPasswordInput: React.FC<ValidatedPasswordInputProps> = ({
                 aria-label={
                   showPassword ? t('Hide password') : t('Show password')
                 }
-              >
-                {showPassword ? <EyeSlashIcon /> : <EyeIcon />}
-              </Button>
+                icon={showPassword ? <EyeSlashIcon /> : <EyeIcon />}
+              />
             </Tooltip>
           </InputGroupItem>
           <InputGroupItem>
@@ -218,7 +220,7 @@ const ValidatedPasswordInput: React.FC<ValidatedPasswordInputProps> = ({
                   {Object.keys(state.fieldRequirements).map((rule) => {
                     return (
                       <HelperTextItem
-                        isDynamic
+
                         variant={state.fieldRequirements[rule]}
                         component="li"
                         key={rule}
@@ -232,11 +234,16 @@ const ValidatedPasswordInput: React.FC<ValidatedPasswordInputProps> = ({
               withFocusTrap={false}
               {...popoverProps}
             >
-              <Button variant="plain" aria-label="Validation" tabIndex={-1}>
-                <Icon status={getVariant(validated)}>
-                  {getStatusIcon(validated)}
-                </Icon>
-              </Button>
+              <Button
+                variant="plain"
+                aria-label="Validation"
+                tabIndex={-1}
+                icon={
+                  <Icon status={getVariant(validated)}>
+                    {getStatusIcon(validated)}
+                  </Icon>
+                }
+              />
             </Popover>
           </InputGroupItem>
         </InputGroup>

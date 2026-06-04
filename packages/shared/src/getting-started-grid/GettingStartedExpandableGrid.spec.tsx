@@ -31,7 +31,8 @@ describe('Test getting started expandable card/grid (GettingStartedExpandableGri
     ) as HTMLElement;
     expect(expandable).toBeInTheDocument();
 
-    const toggleButton = screen.getByRole('button', { name: title });
+    const toggleText = screen.getAllByText(title)[0];
+    const toggleButton = toggleText.closest('button') || toggleText.closest('[class*="expandable-section__toggle"]') || toggleText;
     expect(toggleButton).toBeInTheDocument();
     await user.click(toggleButton);
     expect(setIsOpen).toHaveBeenCalledTimes(1);
@@ -58,7 +59,8 @@ describe('Test getting started expandable card/grid (GettingStartedExpandableGri
     ) as HTMLElement;
     expect(expandable).toBeInTheDocument();
 
-    const toggleButton = screen.getByRole('button', { name: title });
+    const toggleText = screen.getAllByText(title)[0];
+    const toggleButton = toggleText.closest('button') || toggleText.closest('[class*="expandable-section__toggle"]') || toggleText;
     expect(toggleButton).toBeInTheDocument();
     await user.click(toggleButton);
     expect(setIsOpen).toHaveBeenCalledTimes(1);

@@ -5,7 +5,6 @@ import {
   CommonModalProps,
   ModalBody,
   ModalFooter,
-  ModalHeader,
 } from '@odf/shared/modals/Modal';
 import { DeploymentModel } from '@odf/shared/models';
 import { getName } from '@odf/shared/selectors';
@@ -14,7 +13,7 @@ import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { resourcePathFromModel } from '@odf/shared/utils';
 import { k8sPatch } from '@openshift-console/dynamic-plugin-sdk';
 import { useNavigate } from 'react-router-dom-v5-compat';
-import { Alert, Button, Modal, ModalVariant } from '@patternfly/react-core';
+import { Alert, Button, Modal, ModalHeader, ModalVariant } from '@patternfly/react-core';
 import { getAttachOBCPatch } from '../../utils';
 import './attach-deployment.scss';
 
@@ -76,17 +75,13 @@ const AttachDeploymentToOBCModal: React.FC<AttachDeploymentToOBCModalProps> = (
       });
   };
 
-  const Header = <ModalHeader>{t('Attach OBC to a Deployment')}</ModalHeader>;
-
   return (
     <Modal
-      header={Header}
       isOpen={isOpen}
       onClose={closeModal}
-      showClose={false}
-      hasNoBodyWrapper
       variant={ModalVariant.small}
     >
+      <ModalHeader title={t('Attach OBC to a Deployment')} />
       <ModalBody>
         <div>
           <label

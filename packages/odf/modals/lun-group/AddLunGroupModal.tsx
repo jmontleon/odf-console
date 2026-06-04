@@ -22,6 +22,9 @@ import {
   Form,
   FormGroup,
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
 } from '@patternfly/react-core';
 
@@ -93,14 +96,48 @@ const AddLunGroupModal: React.FC<AddLunGroupModalProps> = ({
 
   return (
     <Modal
-      title={t('Create LUN group')}
-      description={t(
-        'Enter a name for the group and select one or more of the available LUNs.'
-      )}
       isOpen={isOpen}
       onClose={onClose}
       variant={ModalVariant.medium}
-      actions={[
+    >
+      <ModalHeader
+        title={t('Create LUN group')}
+        description={t(
+          'Enter a name for the group and select one or more of the available LUNs.'
+        )}
+      />
+      <ModalBody>
+        <Form>
+          <TextInputWithFieldRequirements
+            control={control}
+            fieldRequirements={fieldRequirements.lunGroupName}
+            popoverProps={{
+              headerContent: t('LUN group name requirements'),
+              footerContent: `${t('Example')}: lun-group-a`,
+            }}
+            formGroupProps={{
+              label: t('LUN group name'),
+              fieldId: 'lun-group-name',
+              isRequired: true,
+            }}
+            textInputProps={{
+              id: 'lunGroupName',
+              name: 'lunGroupName',
+              type: 'text',
+              'data-test': 'lun-group-name',
+            }}
+          />
+          <FormGroup label={t('Disks')} fieldId="disks">
+            <LUNsTable
+              luns={filteredDevices}
+              selectedLUNs={selectedLUNs}
+              onLUNSelect={setSelectedLUNs}
+              loaded={!deviceFinderLoading}
+            />
+          </FormGroup>
+        </Form>
+      </ModalBody>
+      <ModalFooter>
         <ButtonBar
           inProgress={inProgress}
           errorMessage={error?.message || JSON.stringify(error)}
@@ -120,38 +157,8 @@ const AddLunGroupModal: React.FC<AddLunGroupModalProps> = ({
               {t('Cancel')}
             </Button>
           </span>
-        </ButtonBar>,
-      ]}
-    >
-      <Form>
-        <TextInputWithFieldRequirements
-          control={control}
-          fieldRequirements={fieldRequirements.lunGroupName}
-          popoverProps={{
-            headerContent: t('LUN group name requirements'),
-            footerContent: `${t('Example')}: lun-group-a`,
-          }}
-          formGroupProps={{
-            label: t('LUN group name'),
-            fieldId: 'lun-group-name',
-            isRequired: true,
-          }}
-          textInputProps={{
-            id: 'lunGroupName',
-            name: 'lunGroupName',
-            type: 'text',
-            'data-test': 'lun-group-name',
-          }}
-        />
-        <FormGroup label={t('Disks')} fieldId="disks">
-          <LUNsTable
-            luns={filteredDevices}
-            selectedLUNs={selectedLUNs}
-            onLUNSelect={setSelectedLUNs}
-            loaded={!deviceFinderLoading}
-          />
-        </FormGroup>
-      </Form>
+        </ButtonBar>
+      </ModalFooter>
     </Modal>
   );
 };

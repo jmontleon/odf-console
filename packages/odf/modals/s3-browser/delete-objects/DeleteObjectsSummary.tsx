@@ -14,6 +14,9 @@ import { sortRows } from '@odf/shared/utils';
 import { TFunction } from 'react-i18next';
 import {
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
   Button,
   ButtonVariant,
@@ -102,14 +105,14 @@ const ObjectsSummaryTableRow: React.FC<RowComponentType<_Error>> = ({
           {objectCrFormat.apiResponse?.lastModified || DASH}
         </Td>
         <Td dataLabel={columnNames[4]}>
-          <RedExclamationCircleIcon className="pf-v5-u-mr-sm" />
+          <RedExclamationCircleIcon className="pf-v6-u-mr-sm" />
           {t('Failed')}
         </Td>
       </Tr>
       {isExpanded && (
         <Tr>
           <Td colSpan={Object.keys(columnNames).length + 1}>
-            <RedExclamationTriangleIcon className="pf-v5-u-mr-sm" />
+            <RedExclamationTriangleIcon className="pf-v6-u-mr-sm" />
             {object?.Message || DASH}
           </Td>
         </Tr>
@@ -138,35 +141,37 @@ const DeleteObjectsSummary: React.FC<
 
   return (
     <Modal
-      title={t('Object delete summary')}
       isOpen={isOpen}
       onClose={closeModal}
       variant={ModalVariant.default}
-      actions={[
+    >
+      <ModalHeader title={t('Object delete summary')} />
+      <ModalBody>
+        <div className="objects-table">
+          <PaginatedListPage
+            filteredData={errorResponse}
+            hideFilter
+            composableTableProps={{
+              columns: getHeaderColumns(t),
+              RowComponent: ObjectsSummaryTableRow as SummaryRowComponent,
+              extraProps: { foldersPath, deleteObjectsMap },
+              unfilteredData: errorResponse as [],
+              loaded: true,
+              variant: TableVariant.compact,
+            }}
+            paginationProps={{
+              variant: PaginationVariant.top,
+              dropDirection: 'down',
+              perPageOptions: [{ title: '10', value: 10 }],
+            }}
+          />
+        </div>
+      </ModalBody>
+      <ModalFooter>
         <Button variant={ButtonVariant.primary} onClick={closeModal}>
           {t('Close')}
-        </Button>,
-      ]}
-    >
-      <div className="objects-table">
-        <PaginatedListPage
-          filteredData={errorResponse}
-          hideFilter
-          composableTableProps={{
-            columns: getHeaderColumns(t),
-            RowComponent: ObjectsSummaryTableRow as SummaryRowComponent,
-            extraProps: { foldersPath, deleteObjectsMap },
-            unfilteredData: errorResponse as [],
-            loaded: true,
-            variant: TableVariant.compact,
-          }}
-          paginationProps={{
-            variant: PaginationVariant.top,
-            dropDirection: 'down',
-            perPageOptions: [{ title: '10', value: 10 }],
-          }}
-        />
-      </div>
+        </Button>
+      </ModalFooter>
     </Modal>
   );
 };

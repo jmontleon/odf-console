@@ -90,8 +90,9 @@ export const MultiNamespaceStorePage: React.FC<MultiNamespaceStoreProps> =
                   variant={ButtonVariant.link}
                   onClick={launchModal}
                   className="nb-bc-step-page-form__modal-launcher"
+                  icon={<PlusCircleIcon />}
                 >
-                  <PlusCircleIcon /> {t('Create NamespaceStore')}
+                  {t('Create NamespaceStore')}
                 </Button>
               </FlexItem>
             )}

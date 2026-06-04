@@ -21,9 +21,11 @@ import {
   CardHeader,
   CardTitle,
   CardBody,
-  TextContent,
-  Text,
+  Content,
   Modal,
+  ModalBody,
+  ModalHeader,
+  ModalFooter,
   Title,
   Button,
   Radio,
@@ -75,7 +77,7 @@ const ConfigureExternalSystems: React.FC<ConfigureDFSelectionsProps> = ({
     <Flex
       direction={{ default: 'column' }}
       spaceItems={{ default: 'spaceItemsXl', md: 'spaceItemsMd' }}
-      className="pf-v5-u-mt-md"
+      className="pf-v6-u-mt-md"
     >
       <FlexItem>
         <Card
@@ -95,13 +97,11 @@ const ConfigureExternalSystems: React.FC<ConfigureDFSelectionsProps> = ({
           <CardBody>
             <Flex direction={{ default: 'row' }}>
               <FlexItem>
-                <TextContent>
-                  <Text component="small">
-                    {t(
-                      'Provision a storage cluster using local devices on your OpenShift nodes.'
-                    )}
-                  </Text>
-                </TextContent>
+                <Content component="small">
+                  {t(
+                    'Provision a storage cluster using local devices on your OpenShift nodes.'
+                  )}
+                </Content>
               </FlexItem>
               <FlexItem align={{ default: 'alignRight' }}>
                 <Radio
@@ -132,13 +132,11 @@ const ConfigureExternalSystems: React.FC<ConfigureDFSelectionsProps> = ({
           <CardBody>
             <Flex direction={{ default: 'row' }}>
               <FlexItem>
-                <TextContent>
-                  <Text component="small">
-                    {t(
-                      'Connect to an IBM FlashSystem to power Data Foundation with fast reliable block storage optimized for enterprise performance.'
-                    )}
-                  </Text>
-                </TextContent>
+                <Content component="small">
+                  {t(
+                    'Connect to an IBM FlashSystem to power Data Foundation with fast reliable block storage optimized for enterprise performance.'
+                  )}
+                </Content>
               </FlexItem>
               <FlexItem align={{ default: 'alignRight' }}>
                 <Radio
@@ -170,13 +168,11 @@ const ConfigureExternalSystems: React.FC<ConfigureDFSelectionsProps> = ({
               <CardBody>
                 <Flex direction={{ default: 'row' }}>
                   <FlexItem>
-                    <TextContent>
-                      <Text component="small">
-                        {t(
-                          'Connect to IBM Storage Scale to deliver fast, scalable file storage for Data Foundation'
-                        )}
-                      </Text>
-                    </TextContent>
+                    <Content component="small">
+                      {t(
+                        'Connect to IBM Storage Scale to deliver fast, scalable file storage for Data Foundation'
+                      )}
+                    </Content>
                   </FlexItem>
                   <FlexItem align={{ default: 'alignRight' }}>
                     <Radio
@@ -210,13 +206,11 @@ const ConfigureExternalSystems: React.FC<ConfigureDFSelectionsProps> = ({
               <CardBody>
                 <Flex direction={{ default: 'row' }}>
                   <FlexItem>
-                    <TextContent>
-                      <Text component="small">
-                        {t(
-                          'Use groups of shared LUNs from local cluster nodes to create StorageClases with Fusion Data Foundation Access for SAN.'
-                        )}
-                      </Text>
-                    </TextContent>
+                    <Content component="small">
+                      {t(
+                        'Use groups of shared LUNs from local cluster nodes to create StorageClases with Fusion Data Foundation Access for SAN.'
+                      )}
+                    </Content>
                   </FlexItem>
                   <FlexItem align={{ default: 'alignRight' }}>
                     <Radio
@@ -239,20 +233,18 @@ const ConfigureExternalSystems: React.FC<ConfigureDFSelectionsProps> = ({
   );
 };
 
-const ModalHeader: React.FC = () => {
+const ExternalSystemsModalHeaderContent: React.FC = () => {
   const { t } = useCustomTranslation();
   return (
     <>
       <Title headingLevel="h1" id="welcome-df-modal-title">
         {t('Connect to external storage')}
       </Title>
-      <TextContent>
-        <Text component="small">
-          {t(
-            'Data Foundation simplifies persistent storage and data services across your cloud-native infrastructure'
-          )}
-        </Text>
-      </TextContent>
+      <Content component="small">
+        {t(
+          'Data Foundation simplifies persistent storage and data services across your cloud-native infrastructure'
+        )}
+      </Content>
     </>
   );
 };
@@ -281,10 +273,26 @@ export const ExternalSystemsSelectModal: ModalComponent = ({ closeModal }) => {
       aria-label={t('Connect external system')}
       width="auto"
       isOpen={true}
-      title={t('Connect external system')}
-      header={<ModalHeader />}
       onClose={closeModal}
-      actions={[
+    >
+      <ModalHeader title={t('Connect external system')}>
+        <ExternalSystemsModalHeaderContent />
+      </ModalHeader>
+      <ModalBody>
+        <Content component="h4">
+          {t('Select a platform to connect an external storage')}
+        </Content>
+        <Content component="small">
+          {t(
+            'This selection determines the storage capabilities of your cluster. Once configured it cannot be changed.'
+          )}
+        </Content>
+        <ConfigureExternalSystems
+          selectedOption={selectedOption}
+          setSelectedOption={setSelectedOption}
+        />
+      </ModalBody>
+      <ModalFooter>
         <Button
           key="create-storage-cluster"
           variant={ButtonVariant.primary}
@@ -292,30 +300,15 @@ export const ExternalSystemsSelectModal: ModalComponent = ({ closeModal }) => {
           isDisabled={!selectedOption}
         >
           {t('Next')}
-        </Button>,
+        </Button>
         <Button
           key="create-storage-cluster"
           variant="link"
           onClick={closeModal}
         >
           {t('Cancel')}
-        </Button>,
-      ]}
-    >
-      <TextContent>
-        <Text component="h4">
-          {t('Select a platform to connect an external storage')}
-        </Text>
-        <Text component="small">
-          {t(
-            'This selection determines the storage capabilities of your cluster. Once configured it cannot be changed.'
-          )}
-        </Text>
-      </TextContent>
-      <ConfigureExternalSystems
-        selectedOption={selectedOption}
-        setSelectedOption={setSelectedOption}
-      />
+        </Button>
+      </ModalFooter>
     </Modal>
   );
 };

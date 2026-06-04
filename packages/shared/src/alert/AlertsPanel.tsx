@@ -99,17 +99,15 @@ const AlertAccordionItem: React.FC<AlertAccordionItemProps> = ({
   const alertToggleId = `alert-toggle-${alertSeverity}`;
   const alertExpandId = `alert-expand-${alertSeverity}`;
   return (
-    <AccordionItem>
+    <AccordionItem isExpanded={expanded === alertToggleId}>
       <AccordionToggle
         onClick={() => onToggle(alertToggleId)}
-        isExpanded={expanded === alertToggleId}
         id={alertToggleId}
       >
         {`${_.startCase(alertSeverity)} alerts`}
       </AccordionToggle>
       <AccordionContent
         id={alertExpandId}
-        isHidden={expanded !== alertToggleId}
       >
         {alerts.length === 0 && !loadError ? (
           <div className="centerComponent">

@@ -19,7 +19,7 @@ import {
   ChartThemeColor,
   ChartTooltip,
   ChartVoronoiContainer,
-} from '@patternfly/react-charts';
+} from '@patternfly/react-charts/victory';
 import {
   getDataConsumptionChartData,
   numberInWords,

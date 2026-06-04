@@ -109,7 +109,7 @@ const tableColumnInfo = [
     className: classNames(
       'pf-m-hidden',
       'pf-m-visible-on-2xl',
-      'pf-v5-u-text-align-center'
+      'pf-v6-u-text-align-center'
     ),
     id: 'usedOfMaxAvailable',
   },

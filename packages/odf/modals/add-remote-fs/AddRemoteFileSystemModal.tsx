@@ -23,6 +23,9 @@ import {
   FlexItem,
   Form,
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
 } from '@patternfly/react-core';
 
@@ -118,11 +121,35 @@ const AddRemoteFileSystemModal: React.FC<
   });
   return (
     <Modal
-      title={t('Add Remote FileSystem')}
       variant={ModalVariant.medium}
       isOpen={isOpen}
       onClose={closeModal}
-      actions={[
+    >
+      <ModalHeader title={t('Add Remote FileSystem')} />
+      <ModalBody>
+        <Form>
+          <TextInputWithFieldRequirements
+            control={control as Control<FieldValues>}
+            fieldRequirements={fieldRequirements.remoteFileSystemName}
+            popoverProps={{
+              headerContent: t('File system name requirements'),
+              footerContent: `${t('Example')}: my-filesystem`,
+            }}
+            formGroupProps={{
+              label: t('Remote filesystem name'),
+              fieldId: 'remote-file-system-name',
+              isRequired: true,
+            }}
+            textInputProps={{
+              id: 'remoteFileSystemName',
+              name: 'remoteFileSystemName',
+              type: 'text',
+              'data-test': 'remote-file-system-name',
+            }}
+          />
+        </Form>
+      </ModalBody>
+      <ModalFooter>
         <ButtonBar inProgress={inProgress} errorMessage={error?.message}>
           <Flex display={{ default: 'inlineFlex' }}>
             <FlexItem>
@@ -141,30 +168,8 @@ const AddRemoteFileSystemModal: React.FC<
               </Button>
             </FlexItem>
           </Flex>
-        </ButtonBar>,
-      ]}
-    >
-      <Form>
-        <TextInputWithFieldRequirements
-          control={control as Control<FieldValues>}
-          fieldRequirements={fieldRequirements.remoteFileSystemName}
-          popoverProps={{
-            headerContent: t('File system name requirements'),
-            footerContent: `${t('Example')}: my-filesystem`,
-          }}
-          formGroupProps={{
-            label: t('Remote filesystem name'),
-            fieldId: 'remote-file-system-name',
-            isRequired: true,
-          }}
-          textInputProps={{
-            id: 'remoteFileSystemName',
-            name: 'remoteFileSystemName',
-            type: 'text',
-            'data-test': 'remote-file-system-name',
-          }}
-        />
-      </Form>
+        </ButtonBar>
+      </ModalFooter>
     </Modal>
   );
 };

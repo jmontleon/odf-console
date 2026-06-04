@@ -103,7 +103,7 @@ export const SelectedCapacity: React.FC<SelectedCapacityProps> = ({
         subTitleComponent={
           <ChartLabel
             dy={5}
-            style={{ fill: `var(--pf-v5-global--palette--black-500)` }}
+            style={{ fill: `var(--pf-t--color--gray--40)` }}
           />
         }
       />

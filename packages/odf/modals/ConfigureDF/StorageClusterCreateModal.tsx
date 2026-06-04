@@ -11,10 +11,11 @@ import {
   CardHeader,
   CardTitle,
   CardBody,
-  TextContent,
-  Text,
+  Content,
   Modal,
-  Title,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
   Button,
 } from '@patternfly/react-core';
 import { ExternalSystemsSelectModal } from './ExternalSystemsModal';
@@ -64,13 +65,11 @@ export const ConfigureDFSelections: React.FC<ConfigureDFSelectionsProps> = ({
             <CardTitle>{t('Create Storage Cluster')}</CardTitle>
           </CardHeader>
           <CardBody>
-            <TextContent>
-              <Text component="small">
-                {t(
-                  'Provision a storage cluster using local devices on your OpenShift nodes.'
-                )}
-              </Text>
-            </TextContent>
+            <Content component="small">
+              {t(
+                'Provision a storage cluster using local devices on your OpenShift nodes.'
+              )}
+            </Content>
           </CardBody>
         </Card>
       </FlexItem>
@@ -89,13 +88,11 @@ export const ConfigureDFSelections: React.FC<ConfigureDFSelectionsProps> = ({
             <CardTitle>{t('Connect to an external system')}</CardTitle>
           </CardHeader>
           <CardBody>
-            <TextContent>
-              <Text component="small">
-                {t(
-                  'Integrate Data Foundation with an existing storage backend such as external Ceph cluster or IBM FlashSystem.'
-                )}
-              </Text>
-            </TextContent>
+            <Content component="small">
+              {t(
+                'Integrate Data Foundation with an existing storage backend such as external Ceph cluster or IBM FlashSystem.'
+              )}
+            </Content>
           </CardBody>
         </Card>
       </FlexItem>
@@ -114,35 +111,15 @@ export const ConfigureDFSelections: React.FC<ConfigureDFSelectionsProps> = ({
             <CardTitle>{t('Setup Multicloud Object Gateway')}</CardTitle>
           </CardHeader>
           <CardBody>
-            <TextContent>
-              <Text component="small">
-                {t(
-                  'Enable S3-compatible object storage that spans across multiple cloud providers or hybrid environments'
-                )}
-              </Text>
-            </TextContent>
+            <Content component="small">
+              {t(
+                'Enable S3-compatible object storage that spans across multiple cloud providers or hybrid environments'
+              )}
+            </Content>
           </CardBody>
         </Card>
       </FlexItem>
     </Flex>
-  );
-};
-
-const ModalHeader: React.FC = () => {
-  const { t } = useCustomTranslation();
-  return (
-    <>
-      <Title headingLevel="h1" id="welcome-df-modal-title">
-        {t('Welcome to Data Foundation')}
-      </Title>
-      <TextContent>
-        <Text component="small">
-          {t(
-            'Data Foundation simplifies persistent storage and data services across your infrastructure.'
-          )}
-        </Text>
-      </TextContent>
-    </>
   );
 };
 
@@ -160,31 +137,38 @@ export const StorageClusterCreateModal: React.FC<
       aria-label="Welcome to Data Foundation"
       width="auto"
       isOpen={true}
-      title={t('Welcome to Data Foundation')}
-      header={<ModalHeader />}
       onClose={closeModal}
       className="odf-storage-cluster-create-modal"
-      actions={[
+    >
+      <ModalHeader
+        title={t('Welcome to Data Foundation')}
+        labelId="welcome-df-modal-title"
+        description={t(
+          'Data Foundation simplifies persistent storage and data services across your infrastructure.'
+        )}
+      />
+      <ModalBody>
+        <Content className="odf-storage-cluster-create-modal__body-text">
+          <Content component="h4">
+            {t('Choose how to set your Data Foundation cluster')}
+          </Content>
+          <Content component="small">
+            {t(
+              'This selection determines the storage capabilities of your cluster. Once configured it cannot be changed.'
+            )}
+          </Content>
+        </Content>
+        <ConfigureDFSelections closeModal={closeModal} />
+      </ModalBody>
+      <ModalFooter>
         <Button
           key="create-storage-cluster"
           variant="link"
           onClick={closeModal}
         >
           {t('Cancel')}
-        </Button>,
-      ]}
-    >
-      <TextContent className="odf-storage-cluster-create-modal__body-text">
-        <Text component="h4">
-          {t('Choose how to set your Data Foundation cluster')}
-        </Text>
-        <Text component="small">
-          {t(
-            'This selection determines the storage capabilities of your cluster. Once configured it cannot be changed.'
-          )}
-        </Text>
-      </TextContent>
-      <ConfigureDFSelections closeModal={closeModal} />
+        </Button>
+      </ModalFooter>
     </Modal>
   );
 };

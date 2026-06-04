@@ -46,8 +46,8 @@ const TopologySearchBar: React.FC = () => {
           isInline
           onClick={toggleFullScreen}
           className="odf-topology-search-bar__expand-button"
+          icon={<ExpandIcon className="odf-topology-search-bar__expand-icon" />}
         >
-          <ExpandIcon className="odf-topology-search-bar__expand-icon" />
           {!isFullScreen ? t('Expand to fullscreen') : t('Exit fullscreen')}
         </Button>
       </span>

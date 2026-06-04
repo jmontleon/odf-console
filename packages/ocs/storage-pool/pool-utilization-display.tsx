@@ -50,15 +50,15 @@ export const PoolUtilizationDisplay: React.FC<{
       hasAutoWidth
       triggerAction="hover"
     >
-      <Button variant="link" className="pf-v5-u-text-align-left pf-v5-u-w-100">
+      <Button variant="link" className="pf-v6-u-w-100" style={{ textAlign: 'left' }}>
         <Flex
           alignItems={{ default: 'alignItemsCenter' }}
           spaceItems={{ default: 'spaceItemsSm' }}
         >
           {isCritical ? (
-            <ExclamationCircleIcon className="pf-v5-u-danger-color-100" />
+            <ExclamationCircleIcon style={{ color: 'var(--pf-t--global--color--status--danger--default)' }} />
           ) : (
-            <ExclamationTriangleIcon className="pf-v5-u-warning-color-100" />
+            <ExclamationTriangleIcon style={{ color: 'var(--pf-t--global--color--status--warning--default)' }} />
           )}
           <span className="pf-v5-u-word-break-break-word">
             {usedCapacityDisplay} ({utilizationPercentage.toFixed(1)}%)

@@ -5,58 +5,58 @@
   }
 
   &__description {
-    margin-bottom: var(--pf-v5-global--spacer--md);
+    margin-bottom: var(--pf-t--global--spacer--300);
   }
 
   &__action-needed,
   &__critical {
-    color: var(--pf-v5-global--danger-color--100);
+    color: var(--pf-t--global--color--status--danger--default);
   }
 
   &__warning {
-    color: var(--pf-v5-global--warning-color--100);
+    color: var(--pf-t--global--color--status--warning--default);
   }
 
   &__healthy {
-    color: var(--pf-v5-global--success-color--100);
+    color: var(--pf-t--global--color--status--success--default);
   }
 
   &__failover,
   &__relocating {
-    color: var(--pf-v5-global--Color--100);
+    color: var(--pf-t--global--text--color--regular);
   }
 
   &__cluster-details {
-    margin-top: var(--pf-v5-global--spacer--md);
+    margin-top: var(--pf-t--global--spacer--300);
   }
 
   &__sync-details {
-    margin-top: var(--pf-v5-global--spacer--md);
+    margin-top: var(--pf-t--global--spacer--300);
   }
 
   &__policy-details {
-    margin-top: var(--pf-v5-global--spacer--md);
+    margin-top: var(--pf-t--global--spacer--300);
   }
 
   &__title-text.dr-status-action-needed,
   &__title-text.dr-status-critical {
-    color: var(--pf-v5-global--danger-color--100);
+    color: var(--pf-t--global--color--status--danger--default);
   }
 
   &__title-text.dr-status-warning {
-    color: var(--pf-v5-global--warning-color--100);
+    color: var(--pf-t--global--color--status--warning--default);
   }
 
   &__title-text.dr-status-healthy {
-    color: var(--pf-v5-global--success-color--100);
+    color: var(--pf-t--global--color--status--success--default);
   }
 
   &__title-text.dr-status-protecting {
-    color: var(--pf-v5-global--info-color--100);
+    color: var(--pf-t--global--color--status--info--default);
   }
 
   &__title-text.dr-status-protection-error {
-    color: var(--pf-v5-global--danger-color--100);
+    color: var(--pf-t--global--color--status--danger--default);
   }
 
   &__popover-body {

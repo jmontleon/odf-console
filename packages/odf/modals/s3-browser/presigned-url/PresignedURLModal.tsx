@@ -10,6 +10,9 @@ import { numberInputOnChange } from '@odf/shared/utils';
 import { DateTime } from 'luxon';
 import {
   Modal,
+  ModalBody,
+  ModalHeader,
+  ModalFooter,
   ModalVariant,
   Button,
   ButtonVariant,
@@ -86,7 +89,7 @@ const ExpirationInput: React.FC<ExpirationInputProps> = ({
         onChange={numberInputOnChange(minValue, maxValue, onInputChange)}
         onMinus={(): void => onInputChange(inputValue - 1)}
         onPlus={(): void => onInputChange(inputValue + 1)}
-        className="pf-v5-u-mr-xs"
+        className="pf-v6-u-mr-xs"
       />
       <StaticDropdown
         defaultSelection={TimeUnits.Minutes}
@@ -109,7 +112,7 @@ const CopyURL: React.FC<CopyURLProps> = ({ urlDetails }) => {
 
   return (
     <FormGroup label={t('Share link')} fieldId="share-link">
-      <div className="pf-v5-u-text-align-right text-muted">
+      <div className="text-muted" style={{ textAlign: 'right' }}>
         <b>{t('Valid until: ')}</b>
         {urlDetails.current.validUntil}{' '}
       </div>
@@ -118,7 +121,7 @@ const CopyURL: React.FC<CopyURLProps> = ({ urlDetails }) => {
       </ClipboardCopy>
       <Alert
         variant={AlertVariant.info}
-        className="pf-v5-u-mt-sm"
+        className="pf-v6-u-mt-sm"
         isInline
         isPlain
         title={t(
@@ -184,17 +187,43 @@ const PresignedURLModal: React.FC<CommonModalProps<PresignedURLModalProps>> = ({
 
   return (
     <Modal
-      title={t('Share object with a presigned URL')}
       isOpen={isOpen}
       onClose={closeModal}
-      description={
-        <div className="text-muted">
-          {t('Grant third-party access to an object for a limited time.')}
-        </div>
-      }
       variant={ModalVariant.medium}
       className="object-presigned-url--height"
-      actions={[
+    >
+      <ModalHeader
+        title={t('Share object with a presigned URL')}
+        description={
+          <div className="text-muted">
+            {t('Grant third-party access to an object for a limited time.')}
+          </div>
+        }
+      />
+      <ModalBody>
+        <div className="text-muted">
+          <b>{t('Object: ')}</b>
+          {objectName}
+        </div>
+        <Alert
+          variant={AlertVariant.info}
+          className="pf-v6-u-mt-sm pf-v6-u-mb-sm"
+          isInline
+          title={t(
+            'A third-party entity can access the object using this presigned URL, which allows sharing without requiring a login, until the URL expires.'
+          )}
+        />
+        {!error &&
+          (urlCreated ? (
+            <CopyURL urlDetails={urlDetails} />
+          ) : (
+            <ExpirationInput
+              urlExpiration={urlExpiration}
+              setURLExpiration={setURLExpiration}
+            />
+          ))}
+      </ModalBody>
+      <ModalFooter>
         <ButtonBar
           inProgress={inProgress}
           errorMessage={error?.message || JSON.stringify(error)}
@@ -213,30 +242,8 @@ const PresignedURLModal: React.FC<CommonModalProps<PresignedURLModalProps>> = ({
               {urlCreated ? t('Close') : t('Cancel')}
             </Button>
           </span>
-        </ButtonBar>,
-      ]}
-    >
-      <div className="text-muted">
-        <b>{t('Object: ')}</b>
-        {objectName}
-      </div>
-      <Alert
-        variant={AlertVariant.info}
-        className="pf-v5-u-mt-sm pf-v5-u-mb-sm"
-        isInline
-        title={t(
-          'A third-party entity can access the object using this presigned URL, which allows sharing without requiring a login, until the URL expires.'
-        )}
-      />
-      {!error &&
-        (urlCreated ? (
-          <CopyURL urlDetails={urlDetails} />
-        ) : (
-          <ExpirationInput
-            urlExpiration={urlExpiration}
-            setURLExpiration={setURLExpiration}
-          />
-        ))}
+        </ButtonBar>
+      </ModalFooter>
     </Modal>
   );
 };

@@ -4,7 +4,7 @@ import { describe, expect, it } from '@jest/globals';
 import { DRPCStatus, VolumeReplicationHealth } from '@odf/mco/constants';
 import { DRPlacementControlConditionReason } from '@odf/mco/types';
 import { K8sResourceConditionStatus } from '@odf/shared/types';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import DRStatusPopover, { DRStatusProps } from './dr-status-popover';
 
@@ -109,18 +109,23 @@ describe('DRStatusPopover Component', () => {
 
     await userEvent.click(screen.getByTestId('dr-status-button'));
 
-    expect(screen.getByTestId('popover-header')).toHaveTextContent(
-      /Protecting/
-    );
-    expect(screen.getByTestId('popover-description')).toHaveTextContent(
-      /Validating protection status\./
-    );
+    await waitFor(() => {
+      expect(screen.getByTestId('popover-header')).toHaveTextContent(
+        /Protecting/
+      );
+      expect(screen.getByTestId('popover-description')).toHaveTextContent(
+        /Validating protection status\./
+      );
+    });
   });
 
   it('renders the popover with Healthy status', async () => {
     render(<DRStatusPopover disasterRecoveryStatus={healthyStatus} />);
 
     await userEvent.click(screen.getByTestId('dr-status-button'));
+    await waitFor(() => {
+      expect(screen.getByTestId('popover-header')).toBeInTheDocument();
+    });
     expect(screen.queryByTestId('popover-description')).not.toBeInTheDocument();
   });
 
@@ -128,42 +133,48 @@ describe('DRStatusPopover Component', () => {
     render(<DRStatusPopover disasterRecoveryStatus={warningStatus} />);
 
     await userEvent.click(screen.getByTestId('dr-status-button'));
-    expect(screen.getByTestId('popover-header')).toHaveTextContent(
-      'Volumes & Kubernetes resources are syncing slower than usual'
-    );
-    expect(screen.getByTestId('popover-description')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByTestId('popover-header')).toHaveTextContent(
+        'Volumes & Kubernetes resources are syncing slower than usual'
+      );
+      expect(screen.getByTestId('popover-description')).toBeInTheDocument();
+    });
   });
 
   it('renders the popover with FailingOver status', async () => {
     render(<DRStatusPopover disasterRecoveryStatus={failoverStatus} />);
 
     await userEvent.click(screen.getByTestId('dr-status-button'));
-    expect(screen.getByTestId('popover-header')).toHaveTextContent(
-      /Failing over application to/
-    );
-    expect(screen.getByTestId('popover-description')).toBeInTheDocument();
-    expect(screen.getByTestId('cluster-details')).toHaveTextContent(
-      'Primary clusterprimary-cluster'
-    );
-    expect(screen.getByTestId('cluster-details')).toHaveTextContent(
-      'Target clustertarget-cluster'
-    );
+    await waitFor(() => {
+      expect(screen.getByTestId('popover-header')).toHaveTextContent(
+        /Failing over application to/
+      );
+      expect(screen.getByTestId('popover-description')).toBeInTheDocument();
+      expect(screen.getByTestId('cluster-details')).toHaveTextContent(
+        'Primary clusterprimary-cluster'
+      );
+      expect(screen.getByTestId('cluster-details')).toHaveTextContent(
+        'Target clustertarget-cluster'
+      );
+    });
   });
 
   it('renders the popover with Relocating status', async () => {
     render(<DRStatusPopover disasterRecoveryStatus={relocateStatus} />);
 
     await userEvent.click(screen.getByTestId('dr-status-button'));
-    expect(screen.getByTestId('popover-header')).toHaveTextContent(
-      /Relocating application to/
-    );
-    expect(screen.getByTestId('popover-description')).toBeInTheDocument();
-    expect(screen.getByTestId('cluster-details')).toHaveTextContent(
-      'Primary clusterprimary-cluster'
-    );
-    expect(screen.getByTestId('cluster-details')).toHaveTextContent(
-      'Target clustertarget-cluster'
-    );
+    await waitFor(() => {
+      expect(screen.getByTestId('popover-header')).toHaveTextContent(
+        /Relocating application to/
+      );
+      expect(screen.getByTestId('popover-description')).toBeInTheDocument();
+      expect(screen.getByTestId('cluster-details')).toHaveTextContent(
+        'Primary clusterprimary-cluster'
+      );
+      expect(screen.getByTestId('cluster-details')).toHaveTextContent(
+        'Target clustertarget-cluster'
+      );
+    });
   });
 
   it('renders Critical state when replication health is critical', async () => {
@@ -179,35 +190,41 @@ describe('DRStatusPopover Component', () => {
 
     await userEvent.click(screen.getByTestId('dr-status-button'));
 
-    expect(screen.getByTestId('popover-header')).toHaveTextContent(
-      /Volumes are not syncing/
-    );
+    await waitFor(() => {
+      expect(screen.getByTestId('popover-header')).toHaveTextContent(
+        /Volumes are not syncing/
+      );
+    });
   });
 
   it('renders the popover with Failover completed status', async () => {
     render(<DRStatusPopover disasterRecoveryStatus={failoverCompleteStatus} />);
 
     await userEvent.click(screen.getByTestId('dr-status-button'));
-    expect(screen.getByTestId('popover-header')).toHaveTextContent(
-      'Failover complete'
-    );
-    expect(screen.getByTestId('popover-description')).toHaveTextContent(
-      /Application is now running on/
-    );
-    expect(screen.getByTestId('cluster-details')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByTestId('popover-header')).toHaveTextContent(
+        'Failover complete'
+      );
+      expect(screen.getByTestId('popover-description')).toHaveTextContent(
+        /Application is now running on/
+      );
+      expect(screen.getByTestId('cluster-details')).toBeInTheDocument();
+    });
   });
 
   it('renders the popover with Relocation completed status', async () => {
     render(<DRStatusPopover disasterRecoveryStatus={relocateCompleteStatus} />);
 
     await userEvent.click(screen.getByTestId('dr-status-button'));
-    expect(screen.getByTestId('popover-header')).toHaveTextContent(
-      'Relocation complete'
-    );
-    expect(screen.getByTestId('popover-description')).toHaveTextContent(
-      /Application successfully relocated to/
-    );
-    expect(screen.getByTestId('cluster-details')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByTestId('popover-header')).toHaveTextContent(
+        'Relocation complete'
+      );
+      expect(screen.getByTestId('popover-description')).toHaveTextContent(
+        /Application successfully relocated to/
+      );
+      expect(screen.getByTestId('cluster-details')).toBeInTheDocument();
+    });
   });
 
   it('shows Critical status when FailedOver phase has CRITICAL replication health', async () => {
@@ -228,9 +245,11 @@ describe('DRStatusPopover Component', () => {
 
     await userEvent.click(screen.getByTestId('dr-status-button'));
     // Should show Critical status, not "Failover complete"
-    expect(screen.getByTestId('popover-header')).toHaveTextContent(
-      /Volumes are not syncing/
-    );
+    await waitFor(() => {
+      expect(screen.getByTestId('popover-header')).toHaveTextContent(
+        /Volumes are not syncing/
+      );
+    });
   });
 
   it('shows Critical status when Relocated phase has CRITICAL replication health', async () => {
@@ -251,9 +270,11 @@ describe('DRStatusPopover Component', () => {
 
     await userEvent.click(screen.getByTestId('dr-status-button'));
     // Should show Critical status, not "Relocation complete"
-    expect(screen.getByTestId('popover-header')).toHaveTextContent(
-      /Volumes are not syncing/
-    );
+    await waitFor(() => {
+      expect(screen.getByTestId('popover-header')).toHaveTextContent(
+        /Volumes are not syncing/
+      );
+    });
   });
 
   it('shows Warning status when FailedOver phase has WARNING replication health', async () => {
@@ -274,8 +295,10 @@ describe('DRStatusPopover Component', () => {
 
     await userEvent.click(screen.getByTestId('dr-status-button'));
     // Should show Warning status, not "Failover complete"
-    expect(screen.getByTestId('popover-header')).toHaveTextContent(
-      /Volumes are syncing slower than usual/
-    );
+    await waitFor(() => {
+      expect(screen.getByTestId('popover-header')).toHaveTextContent(
+        /Volumes are syncing slower than usual/
+      );
+    });
   });
 });

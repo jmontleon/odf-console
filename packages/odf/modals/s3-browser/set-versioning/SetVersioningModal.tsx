@@ -11,6 +11,8 @@ import { KeyedMutator } from 'swr';
 import {
   Modal,
   ModalVariant,
+  ModalHeader,
+  ModalFooter,
   Button,
   ButtonVariant,
 } from '@patternfly/react-core';
@@ -59,25 +61,28 @@ const SetVersioningModal: React.FC<
 
   return (
     <Modal
-      title={
-        enableVersioning ? t('Enable Versioning') : t('Suspend versioning')
-      }
-      titleIconVariant="warning"
       isOpen={isOpen}
       onClose={closeModal}
-      description={
-        <div className="text-muted">
-          {enableVersioning
-            ? t(
-                'Enable versioning may lead to increased expenses. You will need to update the lifecycle rules after enabling versions.'
-              )
-            : t(
-                'Preserves any previous object versions. Changes will be applied to newly created objects.'
-              )}
-        </div>
-      }
       variant={ModalVariant.medium}
-      actions={[
+    >
+      <ModalHeader
+        title={
+          enableVersioning ? t('Enable Versioning') : t('Suspend versioning')
+        }
+        titleIconVariant="warning"
+        description={
+          <div className="text-muted">
+            {enableVersioning
+              ? t(
+                  'Enable versioning may lead to increased expenses. You will need to update the lifecycle rules after enabling versions.'
+                )
+              : t(
+                  'Preserves any previous object versions. Changes will be applied to newly created objects.'
+                )}
+          </div>
+        }
+      />
+      <ModalFooter>
         <ButtonBar
           inProgress={inProgress}
           errorMessage={error?.message || JSON.stringify(error)}
@@ -87,22 +92,20 @@ const SetVersioningModal: React.FC<
               variant={ButtonVariant.primary}
               onClick={onEnableOrSuspend}
               isDisabled={!!error || inProgress}
-              className="pf-v5-u-mr-xs"
+              className="pf-v6-u-mr-xs"
             >
               {enableVersioning ? t('Enable') : t('Suspend')}
             </Button>
             <Button
               variant={ButtonVariant.link}
               onClick={closeModal}
-              className="pf-v5-u-ml-xs"
+              className="pf-v6-u-ml-xs"
             >
               {t('Cancel')}
             </Button>
           </span>
-        </ButtonBar>,
-      ]}
-    >
-      {' '}
+        </ButtonBar>
+      </ModalFooter>
     </Modal>
   );
 };

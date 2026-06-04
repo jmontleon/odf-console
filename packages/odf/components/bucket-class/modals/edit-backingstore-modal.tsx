@@ -20,6 +20,7 @@ import {
   Alert,
   Button,
   Modal,
+  ModalHeader,
   ModalVariant,
 } from '@patternfly/react-core';
 import { NamespacePolicyType } from '../../../constants';
@@ -258,11 +259,11 @@ const BucketClassEditModal: React.FC<BucketClassEditModalProps> = (props) => {
   };
   return (
     <Modal
-      title={t('Edit BucketClass Resource')}
       isOpen={isOpen}
       variant={ModalVariant.medium}
       onClose={closeModal}
     >
+      <ModalHeader title={t('Edit BucketClass Resource')} />
       {nsLoaded && loaded ? (
         <>
           <ModalBody className="nb-bc-modal">

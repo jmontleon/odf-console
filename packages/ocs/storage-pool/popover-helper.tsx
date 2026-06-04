@@ -37,6 +37,7 @@ export const PopoverHelper: React.FC<PopoverHelperProps> = ({
             aria-label={t('Help')}
             bodyContent={popOverBody}
             hasAutoWidth={popoverHasAutoWidth}
+            appendTo="inline"
           >
             <Button
               aria-label={t('Help')}

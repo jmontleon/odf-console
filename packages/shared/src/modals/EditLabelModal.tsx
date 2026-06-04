@@ -8,6 +8,7 @@ import * as _ from 'lodash-es';
 import {
   Button,
   Modal,
+  ModalHeader,
   ModalVariant,
   Title,
   TitleSizes,
@@ -97,14 +98,6 @@ export const EditLabelModal: React.FC<EditLabelModalProps> = ({
 
   const descriptionKey = resourceModel.labelKey;
 
-  const header = (
-    <Title headingLevel="h1" size={TitleSizes['2xl']}>
-      {descriptionKey
-        ? t('Edit {{description}}', { description: descriptionKey })
-        : t('Edit labels')}
-    </Title>
-  );
-
   const handleSelectorInputErrorMessage = (isValid: boolean) => {
     if (isValid) {
       setErrorTitle(undefined);
@@ -125,10 +118,15 @@ export const EditLabelModal: React.FC<EditLabelModalProps> = ({
   return (
     <Modal
       isOpen={isOpen}
-      header={header}
       variant={ModalVariant.small}
-      showClose={false}
     >
+      <ModalHeader>
+        <Title headingLevel="h1" size={TitleSizes['2xl']}>
+          {descriptionKey
+            ? t('Edit {{description}}', { description: descriptionKey })
+            : t('Edit labels')}
+        </Title>
+      </ModalHeader>
       <ModalBody className="modalBody modalInput--defaultHeight">
         <div className="row co-m-form-row">
           <div className="col-sm-12">

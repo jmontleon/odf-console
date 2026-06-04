@@ -98,18 +98,9 @@ export const GetSecret: React.FC<GetSecretProps> = ({ obj }) => {
             onClick={() => setReveal(!reveal)}
             variant="link"
             className="pf-m-link--align-right"
+            icon={reveal ? <EyeSlashIcon className="odf-icon-space-r" /> : <EyeIcon className="odf-icon-space-r" />}
           >
-            {reveal ? (
-              <>
-                <EyeSlashIcon className="odf-icon-space-r" />
-                {t('Hide Values')}
-              </>
-            ) : (
-              <>
-                <EyeIcon className="odf-icon-space-r" />
-                {t('Reveal Values')}
-              </>
-            )}
+            {reveal ? t('Hide Values') : t('Reveal Values')}
           </Button>
         ) : null}
       </SectionHeading>

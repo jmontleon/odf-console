@@ -122,9 +122,9 @@ export const TypeaheadDropdown: React.FC<TypeaheadDropdownProps> = ({
 
   const onOptionSelect = (
     _event: React.SyntheticEvent | undefined,
-    value: string | undefined
+    value: SelectOptionProps['value'] | undefined
   ) => {
-    const optionValue = value || '';
+    const optionValue = String(value || '');
     selectOption(optionValue);
     onSelect(optionValue);
     setIsUserSelection(true);
@@ -271,9 +271,8 @@ export const TypeaheadDropdown: React.FC<TypeaheadDropdownProps> = ({
             variant={ButtonVariant.plain}
             onClick={onClearButtonClick}
             aria-label={t('Clear selected value')}
-          >
-            <TimesIcon aria-hidden />
-          </Button>
+            icon={<TimesIcon aria-hidden />}
+          />
         </TextInputGroupUtilities>
       </TextInputGroup>
     </MenuToggle>
@@ -290,6 +289,7 @@ export const TypeaheadDropdown: React.FC<TypeaheadDropdownProps> = ({
         }}
         toggle={toggle}
         shouldFocusFirstItemOnOpen={false}
+        popperProps={{ appendTo: 'inline' }}
       >
         <SelectList id={`${id}-listbox`}>
           {selectOptions.map((option, index) => (

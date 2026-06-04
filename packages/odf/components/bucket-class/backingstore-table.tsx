@@ -278,8 +278,9 @@ const BackingStoreSelection: React.FC<BackingStoreSelectionProps> = (props) => {
                   variant="link"
                   onClick={launchModal}
                   className="nb-bc-step-page-form__modal-launcher"
+                  icon={<PlusCircleIcon />}
                 >
-                  <PlusCircleIcon /> {t('Create BackingStore ')}
+                  {t('Create BackingStore ')}
                 </Button>
               </FlexItem>
             )}

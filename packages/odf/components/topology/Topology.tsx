@@ -35,9 +35,9 @@ import {
   Button,
   ButtonVariant,
   EmptyState,
+  EmptyStateActions,
   EmptyStateBody,
-  EmptyStateIcon,
-  Title,
+  EmptyStateFooter,
 } from '@patternfly/react-core';
 import { ArrowCircleLeftIcon, TopologyIcon } from '@patternfly/react-icons';
 import {
@@ -141,8 +141,9 @@ const BackButton: React.FC<BackButtonProps> = ({ onClick }) => {
       variant={ButtonVariant.plain}
       className="odf-topology__back-button"
       onClick={onClick}
+      icon={<ArrowCircleLeftIcon />}
     >
-      <ArrowCircleLeftIcon /> {t('Back to main view')}
+      {t('Back to main view')}
     </Button>
   );
 };
@@ -651,19 +652,25 @@ const TopologyViewErrorMessage: React.FC<TopologyViewErrorMessageProps> = ({
   // If external mode cluster exists, we do not allow internal mode cluster creation (in case of multiple StorageSystem support)
   const hideCreateSSOption = (isExternalMode && !isInternalMode) || !isNsSafe;
   return (
-    <EmptyState>
-      <EmptyStateIcon icon={TopologyIcon} />
-      <Title headingLevel="h4" size="lg">
-        {isExternalMode
+    <EmptyState
+      icon={TopologyIcon}
+      headingLevel="h4"
+      titleText={
+        isExternalMode
           ? t('Topology view is not supported for External mode')
-          : t('No StorageCluster found')}
-      </Title>
+          : t('No StorageCluster found')
+      }
+    >
       <EmptyStateBody>
         {!hideCreateSSOption &&
           t('Set up a storage cluster to view the topology')}
       </EmptyStateBody>
       {!hideCreateSSOption && (
-        <Link to={CREATE_SS_PAGE_URL}>{t('Create storage system')} </Link>
+        <EmptyStateFooter>
+          <EmptyStateActions>
+            <Link to={CREATE_SS_PAGE_URL}>{t('Create storage system')} </Link>
+          </EmptyStateActions>
+        </EmptyStateFooter>
       )}
     </EmptyState>
   );

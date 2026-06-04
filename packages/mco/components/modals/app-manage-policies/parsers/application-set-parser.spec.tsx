@@ -294,7 +294,7 @@ describe('ApplicationSet manage disaster recovery modal', () => {
       return (
         content === 'mock-policy-1' &&
         element !== null &&
-        element.classList.contains('pf-v5-c-menu-toggle__text')
+        element.classList.contains('pf-v6-c-menu-toggle__text')
       );
     });
 
@@ -321,11 +321,12 @@ describe('ApplicationSet manage disaster recovery modal', () => {
       expect(screen.getByText('mock-placement-2')).toBeInTheDocument();
     });
 
-    // Find all dropdown buttons and look for the PVC label selector
-    const allButtons = screen.getAllByRole('button');
-    const labelButtons = allButtons.filter(
+    // Find all expandable toggles and look for the PVC label selector
+    // In PF v6, MenuToggle with typeahead variant renders a <div>, not a <button>,
+    // so we query by [aria-expanded] attribute instead of role='button'.
+    const allExpandable = document.querySelectorAll('[aria-expanded]');
+    const labelButtons = Array.from(allExpandable).filter(
       (btn) =>
-        btn.getAttribute('aria-expanded') !== null &&
         !btn.textContent?.includes('Next') &&
         !btn.textContent?.includes('Back') &&
         !btn.textContent?.includes('Close') &&

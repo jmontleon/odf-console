@@ -26,7 +26,7 @@ import {
   Label,
   MenuToggle,
   MenuToggleElement,
-  Text,
+  Content,
   Title,
 } from '@patternfly/react-core';
 import { BanIcon, EllipsisVIcon } from '@patternfly/react-icons';
@@ -64,9 +64,8 @@ const DropdownToggle: React.FC<DropdownToggleProps> = ({
     isExpanded={isOpen}
     onClick={() => setIsOpen(!isOpen)}
     variant="plain"
-  >
-    <EllipsisVIcon aria-hidden="true" />
-  </MenuToggle>
+    icon={<EllipsisVIcon aria-hidden="true" />}
+  />
 );
 const renderStatusLabel = (status: string, t: TFunction) => (
   <Label
@@ -187,7 +186,7 @@ const AccessKeyCard: React.FC<AccessKeyCardProps> = ({
   );
 
   return (
-    <GridItem xl={4} lg={6} md={6} sm={12} className="pf-v5-u-my-md">
+    <GridItem xl={4} lg={6} md={6} sm={12} className="pf-v6-u-my-md">
       <Card>
         <CardHeader
           actions={{
@@ -204,19 +203,21 @@ const AccessKeyCard: React.FC<AccessKeyCardProps> = ({
             hasNoOffset: false,
           }}
         >
-          <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }}>
-            <FlexItem>
-              <CardTitle>{`${t('Access key')} ${accessKeyNumber}`} </CardTitle>
-              <Text>{accessKeyCard.AccessKeyId || DASH}</Text>
-            </FlexItem>
-            <FlexItem>{renderStatusLabel(accessKeyCard.Status, t)}</FlexItem>
-          </Flex>
+          <CardTitle>
+            <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }}>
+              <FlexItem>
+                {`${t('Access key')} ${accessKeyNumber}`}{' '}
+                <Content>{accessKeyCard.AccessKeyId || DASH}</Content>
+              </FlexItem>
+              <FlexItem>{renderStatusLabel(accessKeyCard.Status, t)}</FlexItem>
+            </Flex>
+          </CardTitle>
         </CardHeader>
-        <CardBody className="pf-v5-u-mt-md">
-          <Title headingLevel="h4" className="pf-v5-u-mb-sm">
+        <CardBody className="pf-v6-u-mt-md">
+          <Title headingLevel="h4" className="pf-v6-u-mb-sm">
             {t('Description tag')}
           </Title>
-          <Text>{descriptionTag}</Text>
+          <Content>{descriptionTag}</Content>
         </CardBody>
       </Card>
     </GridItem>

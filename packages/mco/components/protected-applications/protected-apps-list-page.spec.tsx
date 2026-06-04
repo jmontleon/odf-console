@@ -361,9 +361,11 @@ describe('Test protected applications list page table row (ProtectedAppsTableRow
 
     const kebabButton = screen.getByRole('button', { name: /Kebab toggle/i });
     await user.click(kebabButton);
-    expect(screen.getByText('Edit configuration')).toBeVisible();
-    expect(screen.getByText('Failover')).toBeVisible();
-    expect(screen.getByText('Relocate')).toBeVisible();
+    await waitFor(() => {
+      expect(screen.getByText('Edit configuration')).toBeVisible();
+      expect(screen.getByText('Failover')).toBeVisible();
+      expect(screen.getByText('Relocate')).toBeVisible();
+    });
   });
 
   it('"FailingOver DRPC" expands to show namespaces when expand button is clicked', async () => {

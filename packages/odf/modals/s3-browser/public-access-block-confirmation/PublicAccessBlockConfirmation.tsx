@@ -4,14 +4,13 @@ import { CommonModalProps } from '@odf/shared/modals';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import {
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
   Button,
   ButtonVariant,
-  Text,
-  TextContent,
-  TextList,
-  TextListItem,
-  TextVariants,
+  Content,
 } from '@patternfly/react-core';
 
 type PublicAccessBlockConfirmationProps = {
@@ -26,12 +25,34 @@ const PublicAccessBlockConfirmation: React.FC<
 
   return (
     <Modal
-      title={t('Confirm changes?')}
-      titleIconVariant="warning"
       isOpen={isOpen}
       onClose={closeModal}
       variant={ModalVariant.small}
-      actions={[
+    >
+      <ModalHeader
+        title={t('Confirm changes?')}
+        titleIconVariant="warning"
+      />
+      <ModalBody>
+        <Content>
+          <dl>
+            <p>
+              {t('You are about to disable')}
+            </p>
+            {configText.map((text) => (
+              <dd className="pf-v6-u-ml-md">
+                <b>{text}</b>
+              </dd>
+            ))}
+            <p className="pf-v6-u-mt-md">
+              {t(
+                "This action may expose the bucket's contents to the public and introduce potential risks. Are you sure you want to proceed?"
+              )}
+            </p>
+          </dl>
+        </Content>
+      </ModalBody>
+      <ModalFooter>
         <ButtonBar inProgress={false} errorMessage={null}>
           <span>
             <Button
@@ -47,26 +68,8 @@ const PublicAccessBlockConfirmation: React.FC<
               {t('Cancel')}
             </Button>
           </span>
-        </ButtonBar>,
-      ]}
-    >
-      <TextContent>
-        <TextList>
-          <Text component={TextVariants.p}>
-            {t('You are about to disable')}
-          </Text>
-          {configText.map((text) => (
-            <TextListItem className="pf-v5-u-ml-md">
-              <b>{text}</b>
-            </TextListItem>
-          ))}
-          <Text component={TextVariants.p} className="pf-v5-u-mt-md">
-            {t(
-              "This action may expose the bucket's contents to the public and introduce potential risks. Are you sure you want to proceed?"
-            )}
-          </Text>
-        </TextList>
-      </TextContent>
+        </ButtonBar>
+      </ModalFooter>
     </Modal>
   );
 };

@@ -20,7 +20,7 @@ import { ModalBody, ModalFooter, ModalHeader, CommonModalProps } from './Modal';
 const header = (t: TFunction) => (
   <ModalHeader>
     <ExclamationTriangleIcon
-      color="var(--pf-v5-global--warning-color--100)"
+      color="var(--pf-t--global--color--status--warning--default)"
       className="icon--spacer"
     />
     {t('Managed resource')}
@@ -43,12 +43,10 @@ const ManagedResourceSaveModal: React.FC<ManagedResourceSaveModalProps> = ({
     <Modal
       position="top"
       variant={ModalVariant.small}
-      header={header(t)}
       isOpen={isOpen}
       onClose={closeModal}
-      showClose={false}
-      hasNoBodyWrapper={true}
     >
+      {header(t)}
       <ModalBody>
         <Trans t={t}>
           This resource is managed by{' '}

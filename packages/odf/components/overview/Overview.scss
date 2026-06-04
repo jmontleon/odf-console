@@ -9,7 +9,7 @@
     padding-right: shared.$pf-v5-global-gutter--md;
   }
 
-  .pf-v5-c-card {
+  .pf-v6-c-card {
     border-radius: 15px;
     height: 100%;
     @media screen and (min-width: shared.$pf-v5-global--breakpoint--2xl) {
@@ -17,11 +17,11 @@
     }
   }
 
-  .pf-v5-c-card__title-text {
-    font-size: var(--pf-v5-global--FontSize--lg);
+  .pf-v6-c-card__title-text {
+    font-size: var(--pf-t--global--font--size--lg);
   }
 
-  .pf-v5-c-description-list {
-    --pf-v5-c-description-list__term--FontWeight: 500;
+  .pf-v6-c-description-list {
+    --pf-v6-c-description-list__term--FontWeight: 500;
   }
 }

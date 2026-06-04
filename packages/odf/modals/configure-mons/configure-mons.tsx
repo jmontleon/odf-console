@@ -7,7 +7,7 @@ import {
   useCustomTranslation,
 } from '@odf/shared';
 import { LoadingInline } from '@odf/shared/generic/Loading';
-import { ModalBody, ModalFooter, ModalHeader } from '@odf/shared/modals/Modal';
+import { ModalBody, ModalFooter } from '@odf/shared/modals/Modal';
 import { k8sPatch } from '@openshift-console/dynamic-plugin-sdk';
 import { ModalComponent } from '@openshift-console/dynamic-plugin-sdk/lib/app/modal-support/ModalProvider';
 import { useSelector } from 'react-redux';
@@ -15,12 +15,13 @@ import { compose } from 'redux';
 import {
   Alert,
   Button,
+  Content,
+  ContentVariants,
   Flex,
   FlexItem,
   Modal,
+  ModalHeader,
   ModalVariant,
-  Text,
-  TextVariants,
 } from '@patternfly/react-core';
 import { useSafeK8sGet } from '../../hooks';
 import { getODFSystemFlags } from '../../redux';
@@ -57,7 +58,6 @@ const LowMonAlertModal: ModalComponent = ({ closeModal }) => {
     );
 
   const failureDomains = storageCluster?.status?.failureDomainValues?.length;
-  const Header = <ModalHeader>{t('Configure Ceph Monitor')}</ModalHeader>;
 
   const monitorCount = getMonitorCount(storageCluster);
 
@@ -88,8 +88,8 @@ const LowMonAlertModal: ModalComponent = ({ closeModal }) => {
       onClose={closeModal}
       isOpen={true}
       variant={ModalVariant.small}
-      header={Header}
     >
+      <ModalHeader title={t('Configure Ceph Monitor')} />
       <ModalBody>
         <Flex
           direction={{ default: 'column' }}
@@ -124,9 +124,9 @@ const LowMonAlertModal: ModalComponent = ({ closeModal }) => {
             </Flex>
           </FlexItem>
           <FlexItem>
-            <Text component={TextVariants.h6}>
+            <Content component={ContentVariants.h6}>
               {t('Recommended Ceph Monitor count: 5')}
-            </Text>
+            </Content>
           </FlexItem>
         </Flex>
         {!!errorMessage && (

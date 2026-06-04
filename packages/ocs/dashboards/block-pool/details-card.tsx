@@ -8,6 +8,7 @@ import {
   CardHeader,
   CardTitle,
   DescriptionList,
+  DescriptionListGroup,
 } from '@patternfly/react-core';
 import { BlockPoolDashboardContext } from './block-pool-dashboard-context';
 
@@ -24,18 +25,20 @@ export const DetailsCard: React.FC = () => {
       </CardHeader>
       <CardBody>
         <DescriptionList>
-          <DetailItem isLoading={!obj} title={t('Pool name')}>
-            {obj.metadata?.name}
-          </DetailItem>
-          <DetailItem isLoading={!obj} title={t('Volume type')}>
-            {volumeType}
-          </DetailItem>
-          <DetailItem isLoading={!obj} title={t('Device type')}>
-            {deviceType}
-          </DetailItem>
-          <DetailItem isLoading={!obj} title={t('Replicas')}>
-            {obj.spec?.replicated?.size}
-          </DetailItem>
+          <DescriptionListGroup>
+            <DetailItem isLoading={!obj} title={t('Pool name')}>
+              {obj.metadata?.name}
+            </DetailItem>
+            <DetailItem isLoading={!obj} title={t('Volume type')}>
+              {volumeType}
+            </DetailItem>
+            <DetailItem isLoading={!obj} title={t('Device type')}>
+              {deviceType}
+            </DetailItem>
+            <DetailItem isLoading={!obj} title={t('Replicas')}>
+              {obj.spec?.replicated?.size}
+            </DetailItem>
+          </DescriptionListGroup>
         </DescriptionList>
       </CardBody>
     </Card>

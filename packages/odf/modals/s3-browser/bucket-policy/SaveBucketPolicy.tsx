@@ -5,6 +5,9 @@ import { S3Commands } from '@odf/shared/s3';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import {
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
   Button,
   ButtonVariant,
@@ -49,19 +52,23 @@ const SaveBucketPolicyModal: React.FC<
 
   return (
     <Modal
-      title={t('Confirm save changes?')}
-      titleIconVariant="warning"
       isOpen={isOpen}
       onClose={closeModal}
-      description={
-        <div className="text-muted">
-          {t(
-            'This action will overwrite the existing configuration, and any updates will immediately affect access permissions for users and applications. Review your changes carefully before proceeding.'
-          )}
-        </div>
-      }
       variant={ModalVariant.medium}
-      actions={[
+    >
+      <ModalHeader
+        title={t('Confirm save changes?')}
+        titleIconVariant="warning"
+        description={
+          <div className="text-muted">
+            {t(
+              'This action will overwrite the existing configuration, and any updates will immediately affect access permissions for users and applications. Review your changes carefully before proceeding.'
+            )}
+          </div>
+        }
+      />
+      <ModalBody />
+      <ModalFooter>
         <ButtonBar
           inProgress={inProgress}
           errorMessage={error?.message || JSON.stringify(error)}
@@ -71,22 +78,20 @@ const SaveBucketPolicyModal: React.FC<
               variant={ButtonVariant.primary}
               onClick={onSave}
               isDisabled={!!error || inProgress}
-              className="pf-v5-u-mr-xs"
+              className="pf-v6-u-mr-xs"
             >
               {t('Update policy')}
             </Button>
             <Button
               variant={ButtonVariant.link}
               onClick={closeModal}
-              className="pf-v5-u-ml-xs"
+              className="pf-v6-u-ml-xs"
             >
               {t('Cancel')}
             </Button>
           </span>
-        </ButtonBar>,
-      ]}
-    >
-      {' '}
+        </ButtonBar>
+      </ModalFooter>
     </Modal>
   );
 };

@@ -264,9 +264,8 @@ export const FlashSystemConnectionDetails: React.FC = () => {
                       <Button
                         variant="control"
                         onClick={() => setReveal(!reveal)}
-                      >
-                        {reveal ? <EyeSlashIcon /> : <EyeIcon />}
-                      </Button>
+                        icon={reveal ? <EyeSlashIcon /> : <EyeIcon />}
+                      />
                     </Tooltip>
                   </InputGroupItem>
                 </InputGroup>

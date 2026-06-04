@@ -147,7 +147,7 @@ export const PropertyPath: React.FC<{
 }> = ({ kind, path }) => {
   const pathArray: string[] = _.toPath(path);
   return (
-    <Breadcrumb className="pf-v5-c-breadcrumb--no-padding-top">
+    <Breadcrumb className="pf-v6-c-breadcrumb--no-padding-top">
       <BreadcrumbItem>{kind}</BreadcrumbItem>
       {pathArray.map((property, i) => {
         const isLast = i === pathArray.length - 1;
@@ -178,9 +178,9 @@ const EditButton: React.FC<EditButtonProps> = (props) => {
           ? `${props.testId}-details-item__edit-button`
           : 'details-item__edit-button'
       }
+      icon={<PencilAltIcon className="co-icon-space-l pf-v6-c-button-icon--plain" />}
     >
       {props.children}
-      <PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />
     </Button>
   );
 };
@@ -258,7 +258,7 @@ export const DetailsItem: React.FC<DetailsItemProps> = ({
           {editable && editAsGroup && (
             <>
               <SplitItem isFilled />
-              <SplitItem className="pf-v5-u-ml-sm">
+              <SplitItem className="pf-v6-u-ml-sm">
                 <EditButton testId={label} onClick={onEdit}>
                   {t('Edit')}
                 </EditButton>
@@ -367,11 +367,11 @@ export const ResourceSummary: React.FC<ResourceSummaryProps> = ({
                 })
               }
               variant="link"
+              icon={<PencilAltIcon className="co-icon-space-l pf-v6-c-button-icon--plain" />}
             >
               {t('{{count}} annotation', {
                 count: _.size(metadata.annotations),
               })}
-              <PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />
             </Button>
           ) : (
             t('{{count}} annotation', {

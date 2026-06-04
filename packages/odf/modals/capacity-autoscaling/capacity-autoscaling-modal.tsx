@@ -116,11 +116,11 @@ const CapacityAutoscalingCurrentStatus: React.FC<
   }
 
   return (
-    <div className="pf-v5-u-mt-sm pf-v5-u-font-size-sm">
-      <span className="pf-v5-u-font-family-heading pf-v5-u-mr-sm">
+    <div className="pf-v6-u-mt-sm pf-v6-u-font-size-sm">
+      <span className="pf-v6-u-font-family-heading pf-v6-u-mr-sm">
         {t('Current status:')}
       </span>
-      <StatusIcon className="pf-v5-u-mr-sm" />
+      <StatusIcon className="pf-v6-u-mr-sm" />
       {statusText}
     </div>
   );
@@ -284,18 +284,15 @@ const CapacityAutoscalingModal: React.FC<StorageClusterActionModalProps> = ({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [alreadyEnabled, validate]);
-  const Header = <ModalHeader>{t('Automatic capacity scaling')}</ModalHeader>;
   return (
     <Modal
       aria-label={t('Automatic capacity scaling')}
       className="odf-capacity-autoscaling__modal"
-      header={Header}
       isOpen={isOpen}
       onClose={closeModal}
-      showClose={false}
-      hasNoBodyWrapper={true}
       variant={ModalVariant.large}
     >
+      <ModalHeader>{t('Automatic capacity scaling')}</ModalHeader>
       <ModalBody>
         {canEdit ? (
           <>
@@ -312,7 +309,7 @@ const CapacityAutoscalingModal: React.FC<StorageClusterActionModalProps> = ({
               enable &&
               storageAutoScaler.status?.storageCapacityLimitReached && (
                 <Alert
-                  className="pf-v5-u-mt-md"
+                  className="pf-v6-u-mt-md"
                   isInline
                   variant={AlertVariant.warning}
                   title={t('Cluster has reached its expansion limit.')}
@@ -331,7 +328,7 @@ const CapacityAutoscalingModal: React.FC<StorageClusterActionModalProps> = ({
             )}
             {alreadyEnabled && !enable && (
               <Alert
-                className="pf-v5-u-mt-md"
+                className="pf-v6-u-mt-md"
                 isInline
                 variant={AlertVariant.warning}
                 title={t('Disable automatic capacity scaling?')}
@@ -343,7 +340,7 @@ const CapacityAutoscalingModal: React.FC<StorageClusterActionModalProps> = ({
             )}
             {validation && (
               <Alert
-                className="pf-v5-u-mt-md"
+                className="pf-v6-u-mt-md"
                 isInline
                 variant={AlertVariant.danger}
                 title={validation}
@@ -351,7 +348,7 @@ const CapacityAutoscalingModal: React.FC<StorageClusterActionModalProps> = ({
             )}
             {errorMessage && (
               <Alert
-                className="pf-v5-u-mt-md"
+                className="pf-v6-u-mt-md"
                 isInline
                 variant={AlertVariant.danger}
                 title={t('An error occurred')}
@@ -364,7 +361,7 @@ const CapacityAutoscalingModal: React.FC<StorageClusterActionModalProps> = ({
           <StatusBox loaded={isLoaded} loadError={isLoadError} />
         ) : (
           <Alert
-            className="pf-v5-u-mt-md"
+            className="pf-v6-u-mt-md"
             isInline
             variant={AlertVariant.danger}
             title={t(

@@ -58,9 +58,8 @@ export const VaultTokenConfigure: React.FC<VaultAuthMethodProps> = ({
             <Button
               variant="control"
               onClick={() => setRevealToken(!revealToken)}
-            >
-              {revealToken ? <EyeSlashIcon /> : <EyeIcon />}
-            </Button>
+              icon={revealToken ? <EyeSlashIcon /> : <EyeIcon />}
+            />
           </Tooltip>
         </InputGroupItem>
       </InputGroup>

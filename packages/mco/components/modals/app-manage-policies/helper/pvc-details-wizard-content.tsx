@@ -155,10 +155,7 @@ const PairElement: React.FC<PairElementProps> = ({
   // Disable already protected placements for edit mode
   const isDisabled = protectedPlacementNames.includes(selectedPlacement);
   const deleteIcon = (
-    <>
-      <MinusCircleIcon className="pairs-list__side-btn pairs-list__delete-icon" />
-      <span className="sr-only">{t('Delete')}</span>
-    </>
+    <MinusCircleIcon className="pairs-list__side-btn pairs-list__delete-icon" />
   );
 
   const onChangePlacement = React.useCallback(
@@ -242,9 +239,9 @@ const PairElement: React.FC<PairElementProps> = ({
             onClick={onRemove}
             isDisabled={(isEmpty && !alwaysAllowRemove) || isDisabled}
             variant="plain"
-          >
-            {deleteIcon}
-          </Button>
+            aria-label={t('Delete')}
+            icon={deleteIcon}
+          />
         </FormGroup>
       </GridItem>
     </Grid>

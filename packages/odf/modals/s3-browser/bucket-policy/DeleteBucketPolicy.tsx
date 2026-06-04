@@ -6,6 +6,9 @@ import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { TFunction, Trans } from 'react-i18next';
 import {
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
   Button,
   ButtonVariant,
@@ -62,19 +65,37 @@ const DeleteBucketPolicyModal: React.FC<
 
   return (
     <Modal
-      title={t('Confirm delete bucket policy?')}
-      titleIconVariant="warning"
       isOpen={isOpen}
       onClose={closeModal}
-      description={
-        <div className="text-muted">
-          {t(
-            'This action will remove all associated access permissions, and any users or applications relying on this policy may lose access. This change cannot be undone.'
-          )}
-        </div>
-      }
       variant={ModalVariant.medium}
-      actions={[
+    >
+      <ModalHeader
+        title={t('Confirm delete bucket policy?')}
+        titleIconVariant="warning"
+        description={
+          <div className="text-muted">
+            {t(
+              'This action will remove all associated access permissions, and any users or applications relying on this policy may lose access. This change cannot be undone.'
+            )}
+          </div>
+        }
+      />
+      <ModalBody>
+        <FormGroup
+          label={getTextInputLabel(t)}
+          fieldId="delete-objects"
+          className="pf-v6-u-mt-lg pf-v6-u-mb-sm"
+        >
+          <TextInput
+            value={deleteText}
+            id="delete-policy"
+            onChange={(_event, value) => setDeleteText(value)}
+            type={TextInputTypes.text}
+            placeholder={DELETE}
+          />
+        </FormGroup>
+      </ModalBody>
+      <ModalFooter>
         <ButtonBar
           inProgress={inProgress}
           errorMessage={error?.message || JSON.stringify(error)}
@@ -84,34 +105,20 @@ const DeleteBucketPolicyModal: React.FC<
               variant={ButtonVariant.danger}
               onClick={onDelete}
               isDisabled={deleteText !== DELETE || !!error}
-              className="pf-v5-u-mr-xs"
+              className="pf-v6-u-mr-xs"
             >
               {t('Confirm delete')}
             </Button>
             <Button
               variant={ButtonVariant.link}
               onClick={closeModal}
-              className="pf-v5-u-ml-xs"
+              className="pf-v6-u-ml-xs"
             >
               {t('Cancel')}
             </Button>
           </span>
-        </ButtonBar>,
-      ]}
-    >
-      <FormGroup
-        label={getTextInputLabel(t)}
-        fieldId="delete-objects"
-        className="pf-v5-u-mt-lg pf-v5-u-mb-sm"
-      >
-        <TextInput
-          value={deleteText}
-          id="delete-policy"
-          onChange={(_event, value) => setDeleteText(value)}
-          type={TextInputTypes.text}
-          placeholder={DELETE}
-        />
-      </FormGroup>
+        </ButtonBar>
+      </ModalFooter>
     </Modal>
   );
 };

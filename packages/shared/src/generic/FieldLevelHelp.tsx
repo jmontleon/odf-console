@@ -23,9 +23,9 @@ export const FieldLevelHelp: React.FC<FieldLevelHelpProps> = React.memo(
           isInline
           className="odf-field-level-help"
           data-test-id={testId || null}
+          icon={<OutlinedQuestionCircleIcon className="odf-field-level-help__icon" />}
         >
           {!!buttonText && buttonText + ' '}
-          <OutlinedQuestionCircleIcon className="odf-field-level-help__icon" />
         </Button>
       </Popover>
     );

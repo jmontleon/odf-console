@@ -129,7 +129,7 @@ const RemoveClientModal: React.FC<RemoveClientModalProps> = (props) => {
         <input
           type="text"
           data-test="project-name-input"
-          className="pf-v5-c-form-control"
+          className="pf-v6-c-form-control"
           onKeyUp={onKeyUp}
           placeholder={t('Enter name')}
           aria-label={t('Type client name to confirm {{label}}', {

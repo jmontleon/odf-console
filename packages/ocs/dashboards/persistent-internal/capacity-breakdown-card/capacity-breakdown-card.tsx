@@ -232,24 +232,22 @@ const BreakdownCard: React.FC = () => {
 
   return (
     <Card>
-      <CardHeader>
-        <div className="ceph-capacity-breakdown-card__header">
-          <CardTitle id="breakdown-card-title">
-            <TitleWithHelp />
-          </CardTitle>
-          <Select
-            id="breakdown-card-metrics-dropdown"
-            onSelect={handleMetricsChange}
-            isOpen={isOpenBreakdownSelect}
-            selected={metricType}
-            toggle={toggle}
-            shouldFocusToggleOnSelect
-            popperProps={{ width: 'trigger' }}
-            onOpenChange={(isOpen) => setBreakdownSelect(isOpen)}
-          >
-            <SelectList>{breakdownSelectItems}</SelectList>
-          </Select>
-        </div>
+      <CardHeader className="ceph-capacity-breakdown-card__header">
+        <CardTitle id="breakdown-card-title">
+          <TitleWithHelp />
+        </CardTitle>
+        <Select
+          id="breakdown-card-metrics-dropdown"
+          onSelect={handleMetricsChange}
+          isOpen={isOpenBreakdownSelect}
+          selected={metricType}
+          toggle={toggle}
+          shouldFocusToggleOnSelect
+          popperProps={{ width: 'trigger', appendTo: 'inline' }}
+          onOpenChange={(isOpen) => setBreakdownSelect(isOpen)}
+        >
+          <SelectList>{breakdownSelectItems}</SelectList>
+        </Select>
       </CardHeader>
       {metricType === BreakdownCardFieldsWithParams.PVCS && (
         <NamespaceDropdown setPVCNamespace={setPVCNamespace} />

@@ -44,7 +44,7 @@ import { compose } from 'redux';
 import {
   FormGroup,
   TextInput,
-  TextContent,
+  Content,
   Button,
   Modal,
   Alert,
@@ -200,14 +200,14 @@ const RawCapacity: React.FC<RawCapacityProps> = ({
     <FormGroup
       fieldId="request-size"
       label={t('Raw Capacity')}
-      labelIcon={<FieldLevelHelp>{requestedCapacityTooltip(t)}</FieldLevelHelp>}
+      labelHelp={<FieldLevelHelp>{requestedCapacityTooltip(t)}</FieldLevelHelp>}
     >
-      <div className="pf-v5-u-display-flex pf-v5-u-pt-sm pf-v5-u-pl-xs">
+      <div className="pf-v6-u-display-flex pf-v6-u-pt-sm pf-v6-u-pl-xs">
         <TextInput
           isDisabled
           id="request-size"
           className={classNames(
-            'pf-v5-c-form-control',
+            'pf-v6-c-form-control',
             'ceph-add-capacity__input'
           )}
           type="number"
@@ -216,7 +216,7 @@ const RawCapacity: React.FC<RawCapacityProps> = ({
           aria-label="requestSize"
           data-test="requestSize"
         />
-        <TextContent className="ceph-add-capacity__provisioned-capacity pf-v5-u-ml-xs">
+        <Content className="ceph-add-capacity__provisioned-capacity pf-v6-u-ml-xs">
           {' '}
           {t('x {{ replica, number }} replicas =', {
             replica,
@@ -224,7 +224,7 @@ const RawCapacity: React.FC<RawCapacityProps> = ({
           <strong data-test="provisioned-capacity">
             {provisionedCapacity}&nbsp;TiB
           </strong>
-        </TextContent>
+        </Content>
       </div>
     </FormGroup>
   );
@@ -459,15 +459,13 @@ const AddCapacityModal: React.FC<StorageClusterActionModalProps> = ({
   const Header = <ModalHeader>{t('Add Capacity')}</ModalHeader>;
   return (
     <Modal
-      header={Header}
       isOpen={isOpen}
       onClose={closeModal}
-      showClose={false}
-      hasNoBodyWrapper={true}
       variant={ModalVariant.small}
       className="add-capacity-modal"
       aria-label="Add Capacity"
     >
+      {Header}
       <NamespaceSafetyBox>
         <ModalBody className="add-capacity-modal--overflow">
           <Trans
@@ -479,11 +477,11 @@ const AddCapacityModal: React.FC<StorageClusterActionModalProps> = ({
             increase your expenses.
           </Trans>
           <FormGroup
-            className="pf-v5-u-pt-md pf-v5-u-pb-sm"
+            className="pf-v6-u-pt-md pf-v6-u-pb-sm"
             id="add-cap-sc-dropdown__FormGroup"
             fieldId="add-capacity-dropdown"
             label={t('StorageClass')}
-            labelIcon={
+            labelHelp={
               <FieldLevelHelp>{storageClassTooltip(t)}</FieldLevelHelp>
             }
             isRequired
@@ -505,10 +503,10 @@ const AddCapacityModal: React.FC<StorageClusterActionModalProps> = ({
           </FormGroup>
           {hasMultiDeviceClasses && (
             <FormGroup
-              className="pf-v5-u-pt-md pf-v5-u-pb-sm"
+              className="pf-v6-u-pt-md pf-v6-u-pb-sm"
               label={t('Device class')}
               fieldId="device-class"
-              labelIcon={
+              labelHelp={
                 <FieldLevelHelp>{deviceClassTooltip(t)}</FieldLevelHelp>
               }
             >
@@ -540,10 +538,10 @@ const AddCapacityModal: React.FC<StorageClusterActionModalProps> = ({
                     osdSizeWithoutUnit={osdSizeWithoutUnit}
                   />
                 )}
-                <TextContent className="ceph-add-capacity__current-capacity pf-v5-u-mt-sm">
+                <Content className="ceph-add-capacity__current-capacity pf-v6-u-mt-sm">
                   {t('Currently Used:')}&nbsp;
                   {currentCapacity}
-                </TextContent>
+                </Content>
               </>
             ))}
           {errorMessage && (

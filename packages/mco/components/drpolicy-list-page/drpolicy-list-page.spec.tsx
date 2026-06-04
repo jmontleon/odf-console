@@ -65,9 +65,8 @@ describe('Test drpolicy list page', () => {
     expect(
       screen.getByText('No disaster recovery policies yet')
     ).toBeInTheDocument();
-    expect(screen.getByLabelText('Empty Page')).toHaveAttribute(
-      'aria-disabled',
-      'false'
+    expect(screen.getByLabelText('Empty Page')).not.toHaveAttribute(
+      'aria-disabled'
     );
   });
 
@@ -78,10 +77,7 @@ describe('Test drpolicy list page', () => {
     expect(
       screen.getByText('No disaster recovery policies yet')
     ).toBeInTheDocument();
-    expect(screen.getByLabelText('Empty Page')).toHaveAttribute(
-      'aria-disabled',
-      'true'
-    );
+    expect(screen.getByLabelText('Empty Page')).toBeDisabled();
     // Tooltip content check
     await user.hover(screen.getByLabelText('Empty Page'));
     expect(

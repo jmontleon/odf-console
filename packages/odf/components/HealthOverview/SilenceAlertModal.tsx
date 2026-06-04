@@ -4,6 +4,9 @@ import { consoleFetch } from '@openshift-console/dynamic-plugin-sdk';
 import {
   Modal,
   ModalVariant,
+  ModalBody,
+  ModalHeader,
+  ModalFooter,
   Button,
   ButtonVariant,
   FormGroup,
@@ -84,7 +87,7 @@ export const SilenceAlertModal: React.FC<SilenceAlertModalProps> = ({
 
   // Callbacks
   const handleUnitSelect = React.useCallback(
-    (_event: React.MouseEvent | undefined, selection: string) => {
+    (_event: React.MouseEvent | undefined, selection: string | number | undefined) => {
       setDurationUnit(selection as DurationUnit);
       setIsUnitSelectOpen(false);
     },
@@ -202,15 +205,89 @@ export const SilenceAlertModal: React.FC<SilenceAlertModalProps> = ({
   return (
     <Modal
       variant={ModalVariant.small}
-      title={
-        <span>
-          <BellIcon className="pf-v5-u-mr-sm" />
-          {t('Silence alert')}
-        </span>
-      }
       isOpen={isOpen}
       onClose={handleClose}
-      actions={[
+    >
+      <ModalHeader
+        title={
+          <span>
+            <BellIcon className="pf-v6-u-mr-sm" />
+            {t('Silence alert')}
+          </span>
+        }
+      />
+      <ModalBody>
+        <div ref={modalContentRef}>
+          <p className="pf-v6-u-mb-md">
+            {t(
+              'Temporarily mute alerts matching the selected checks and conditions. Silenced alerts will not appear in the table or affect the health score.'
+            )}
+          </p>
+
+          {error && (
+            <Alert
+              variant={AlertVariant.danger}
+              isInline
+              title={t('Error creating silence')}
+              className="pf-v6-u-mb-md"
+            >
+              {error}
+            </Alert>
+          )}
+
+          <FormGroup label={t('Duration')} isRequired>
+            <InputGroup>
+              <InputGroupItem isFill>
+                <NumberInput
+                  value={durationValue}
+                  onChange={handleDurationChange}
+                  onMinus={handleMinus}
+                  onPlus={handlePlus}
+                  min={0}
+                  inputName="duration"
+                  inputAriaLabel={t('Duration value')}
+                  minusBtnAriaLabel={t('Decrease duration')}
+                  plusBtnAriaLabel={t('Increase duration')}
+                  widthChars={10}
+                  isDisabled={isSubmitting}
+                />
+              </InputGroupItem>
+              <InputGroupItem>
+                <Select
+                  isOpen={isUnitSelectOpen}
+                  selected={durationUnit}
+                  onSelect={handleUnitSelect}
+                  onOpenChange={setIsUnitSelectOpen}
+                  toggle={unitToggle}
+                  shouldFocusFirstItemOnOpen
+                  shouldFocusToggleOnSelect
+                >
+                  <SelectList>
+                    {durationUnitOptions.map((option) => (
+                      <SelectOption key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectOption>
+                    ))}
+                  </SelectList>
+                </Select>
+              </InputGroupItem>
+            </InputGroup>
+          </FormGroup>
+
+          {selectedAlerts.length > 0 && (
+            <Alert
+              variant={AlertVariant.info}
+              isInline
+              isPlain
+              title={t('{{count}} alert(s) will be silenced', {
+                count: selectedAlerts.length,
+              })}
+              className="pf-v6-u-mt-md"
+            />
+          )}
+        </div>
+      </ModalBody>
+      <ModalFooter>
         <Button
           key="silence"
           variant={ButtonVariant.primary}
@@ -219,7 +296,7 @@ export const SilenceAlertModal: React.FC<SilenceAlertModalProps> = ({
           isLoading={isSubmitting}
         >
           {t('Silence')}
-        </Button>,
+        </Button>
         <Button
           key="cancel"
           variant={ButtonVariant.link}
@@ -227,79 +304,8 @@ export const SilenceAlertModal: React.FC<SilenceAlertModalProps> = ({
           isDisabled={isSubmitting}
         >
           {t('Cancel')}
-        </Button>,
-      ]}
-    >
-      <div ref={modalContentRef}>
-        <p className="pf-v5-u-mb-md">
-          {t(
-            'Temporarily mute alerts matching the selected checks and conditions. Silenced alerts will not appear in the table or affect the health score.'
-          )}
-        </p>
-
-        {error && (
-          <Alert
-            variant={AlertVariant.danger}
-            isInline
-            title={t('Error creating silence')}
-            className="pf-v5-u-mb-md"
-          >
-            {error}
-          </Alert>
-        )}
-
-        <FormGroup label={t('Duration')} isRequired>
-          <InputGroup>
-            <InputGroupItem isFill>
-              <NumberInput
-                value={durationValue}
-                onChange={handleDurationChange}
-                onMinus={handleMinus}
-                onPlus={handlePlus}
-                min={0}
-                inputName="duration"
-                inputAriaLabel={t('Duration value')}
-                minusBtnAriaLabel={t('Decrease duration')}
-                plusBtnAriaLabel={t('Increase duration')}
-                widthChars={10}
-                isDisabled={isSubmitting}
-              />
-            </InputGroupItem>
-            <InputGroupItem>
-              <Select
-                isOpen={isUnitSelectOpen}
-                selected={durationUnit}
-                onSelect={handleUnitSelect}
-                onOpenChange={setIsUnitSelectOpen}
-                toggle={unitToggle}
-                isDisabled={isSubmitting}
-                shouldFocusFirstItemOnOpen
-                shouldFocusToggleOnSelect
-              >
-                <SelectList>
-                  {durationUnitOptions.map((option) => (
-                    <SelectOption key={option.value} value={option.value}>
-                      {option.label}
-                    </SelectOption>
-                  ))}
-                </SelectList>
-              </Select>
-            </InputGroupItem>
-          </InputGroup>
-        </FormGroup>
-
-        {selectedAlerts.length > 0 && (
-          <Alert
-            variant={AlertVariant.info}
-            isInline
-            isPlain
-            title={t('{{count}} alert(s) will be silenced', {
-              count: selectedAlerts.length,
-            })}
-            className="pf-v5-u-mt-md"
-          />
-        )}
-      </div>
+        </Button>
+      </ModalFooter>
     </Modal>
   );
 };

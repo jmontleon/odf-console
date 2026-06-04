@@ -8,17 +8,19 @@ import { CommonModalProps } from '@odf/shared/modals';
 import { TFunction, Trans } from 'react-i18next';
 import {
   Modal,
+  ModalBody,
+  ModalHeader,
+  ModalFooter,
   ModalVariant,
   Button,
   ButtonVariant,
-  TextContent,
-  TextVariants,
+  Content,
+  ContentVariants,
   FormGroup,
   TextInput,
   TextInputTypes,
   Alert,
   AlertVariant,
-  Text,
   ActionGroup,
 } from '@patternfly/react-core';
 
@@ -120,14 +122,68 @@ const DeleteAccessKeyModal: React.FC<
 
   return (
     <Modal
-      title={t('Delete access key?')}
-      titleIconVariant="warning"
       isOpen={isOpen}
       onClose={closeModal}
       variant={ModalVariant.medium}
-      actions={[
+    >
+      <ModalHeader
+        title={t('Delete access key?')}
+        titleIconVariant="warning"
+      />
+      <ModalBody>
+        <Content className="text-muted">
+          <Content component={ContentVariants.p}>
+            {t(
+              'Delete the access key? All policies and permissions under this access key will be deleted.'
+            )}
+          </Content>
+          <Content component={ContentVariants.p}>
+            {t('This action cannot be undone')}
+          </Content>
+          {accessKeyCard.Status === AccessKeyStatus.ACTIVE &&
+            !deactivateSuccess && (
+              <>
+                <Content component={ContentVariants.p}>
+                  {t(
+                    'You must deactivate the access key before you can delete it. We recommend analyzing the impact of deactivating the access key before permanently deleting it.'
+                  )}
+                </Content>
+                <Button
+                  variant="warning"
+                  onClick={onDeactivate}
+                  isDisabled={inProgress}
+                >
+                  {t('Deactivate')}
+                </Button>
+              </>
+            )}
+        </Content>
+        {deactivateSuccess && (
+          <Alert
+            variant={AlertVariant.success}
+            isInline
+            title={t('Access key deactivated successfully')}
+            className="pf-v6-u-mt-md"
+          >
+            {t('You can now delete the access key.')}
+          </Alert>
+        )}
+        <FormGroup
+          label={getTextInputLabel(t)}
+          className="pf-v6-u-mt-2xl pf-v6-u-mb-sm"
+          fieldId="delete-bucket"
+        >
+          <TextInput
+            value={inputValue}
+            type={TextInputTypes.text}
+            onChange={(_event, value) => setInputValue(value)}
+            aria-label={t('Delete access key')}
+            placeholder={t('delete')}
+          />
+        </FormGroup>
+      </ModalBody>
+      <ModalFooter>
         <ButtonBar
-          key="actions"
           inProgress={inProgress}
           errorMessage={deleteError?.message}
         >
@@ -143,59 +199,8 @@ const DeleteAccessKeyModal: React.FC<
               {t('Cancel')}
             </Button>
           </ActionGroup>
-        </ButtonBar>,
-      ]}
-    >
-      <TextContent className="text-muted">
-        <Text component={TextVariants.p}>
-          {t(
-            'Delete the access key? All policies and permissions under this access key will be deleted.'
-          )}
-        </Text>
-        <Text component={TextVariants.p}>
-          {t('This action cannot be undone')}
-        </Text>
-        {accessKeyCard.Status === AccessKeyStatus.ACTIVE &&
-          !deactivateSuccess && (
-            <>
-              <Text component={TextVariants.p}>
-                {t(
-                  'You must deactivate the access key before you can delete it. We recommend analyzing the impact of deactivating the access key before permanently deleting it.'
-                )}
-              </Text>
-              <Button
-                variant="warning"
-                onClick={onDeactivate}
-                isDisabled={inProgress}
-              >
-                {t('Deactivate')}
-              </Button>
-            </>
-          )}
-      </TextContent>
-      {deactivateSuccess && (
-        <Alert
-          variant={AlertVariant.success}
-          isInline
-          title={t('Access key deactivated successfully')}
-          className="pf-v5-u-mt-md"
-        >
-          {t('You can now delete the access key.')}
-        </Alert>
-      )}
-      <FormGroup
-        label={getTextInputLabel(t)}
-        className="pf-v5-u-mt-2xl pf-v5-u-mb-sm"
-        fieldId="delete-bucket"
-      >
-        <TextInput
-          value={inputValue}
-          type={TextInputTypes.text}
-          onChange={(_event, value) => setInputValue(value)}
-          aria-label={t('Delete access key')}
-          placeholder={t('delete')}
-        />
-      </FormGroup>
+        </ButtonBar>
+      </ModalFooter>
     </Modal>
   );
 };

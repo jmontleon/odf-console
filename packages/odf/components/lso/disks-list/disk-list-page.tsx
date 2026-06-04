@@ -40,7 +40,7 @@ import {
 import cx from 'classnames';
 import * as _ from 'lodash-es';
 import { TFunction } from 'react-i18next';
-import { Button, EmptyState, EmptyStateVariant } from '@patternfly/react-core';
+import { Button, EmptyState, EmptyStateFooter, EmptyStateVariant } from '@patternfly/react-core';
 import { sortable, wrappable } from '@patternfly/react-table';
 
 export const tableColumnInfo = [
@@ -225,21 +225,22 @@ export const NodesDisksListPage: React.FC<{ obj: NodeKind }> = ({ obj }) => {
 
   const EmptyMsg = React.useCallback(
     () => (
-      <EmptyState variant={EmptyStateVariant.lg}>
-        <p>{t('Disks Not Found')}</p>
+      <EmptyState variant={EmptyStateVariant.lg} titleText={t('Disks Not Found')}>
         {csvName &&
           operatorNs &&
           !nodeRole.includes('control-plane') &&
           _.isEmpty(diskData) && (
-            <Button
-              isDisabled={lvdRequestInProgress}
-              isLoading={lvdRequestInProgress}
-              className="pf-v5-u-mt-0"
-              onClick={() => makeLocalVolumeDiscoverRequest(operatorNs)}
-              variant="primary"
-            >
-              {t('Discover Disks')}
-            </Button>
+            <EmptyStateFooter>
+              <Button
+                isDisabled={lvdRequestInProgress}
+                isLoading={lvdRequestInProgress}
+                className="pf-v6-u-mt-0"
+                onClick={() => makeLocalVolumeDiscoverRequest(operatorNs)}
+                variant="primary"
+              >
+                {t('Discover Disks')}
+              </Button>
+            </EmptyStateFooter>
           )}
       </EmptyState>
     ),

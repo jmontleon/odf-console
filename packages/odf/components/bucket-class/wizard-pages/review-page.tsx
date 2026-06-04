@@ -16,9 +16,8 @@ import {
   AlertVariant,
   Split,
   SplitItem,
-  TextVariants,
-  Text,
-  TextContent,
+  ContentVariants,
+  Content,
   DescriptionList,
   DescriptionListDescription,
   DescriptionListGroup,
@@ -48,11 +47,9 @@ const REVIEW_ICON_MAP = {
  */
 const ReviewListTitle: React.FC<{ text: string }> = ({ text }) => (
   <DescriptionListTerm>
-    <TextContent className="ocs-install-wizard__text-content">
-      <Text component={TextVariants.h3} className="ocs-install-wizard__h3 ">
-        {text}
-      </Text>
-    </TextContent>
+    <Content component={ContentVariants.h3} className="ocs-install-wizard__text-content ocs-install-wizard__h3 ">
+      {text}
+    </Content>
   </DescriptionListTerm>
 );
 
@@ -215,31 +212,33 @@ const ReviewPage: React.FC<ReviewPageProps> = ({ state }) => {
         {t('Review BucketClass')}
       </Title>
       <DescriptionList>
-        <ReviewListTitle text={t('General')} />
-        <br />
-        <div className="nb-create-bc-list--indent">
-          <ReviewListBody hideIcon>
-            <span>{t('BucketClass type: ')}</span>&nbsp;
-            <span className="text-secondary">{bucketClassType}</span>
-          </ReviewListBody>
-          <ReviewListBody hideIcon>
-            <span>{t('BucketClass name: ')}</span>&nbsp;
-            <span data-test="bc-name" className="text-secondary">
-              {bucketClassName}
-            </span>
-          </ReviewListBody>
-          {!!description && (
+        <DescriptionListGroup>
+          <ReviewListTitle text={t('General')} />
+          <br />
+          <div className="nb-create-bc-list--indent">
             <ReviewListBody hideIcon>
-              <span>{t('Description: ')}</span>&nbsp;
-              <span data-test="bc-desc" className="text-secondary">
-                {description}
+              <span>{t('BucketClass type: ')}</span>&nbsp;
+              <span className="text-secondary">{bucketClassType}</span>
+            </ReviewListBody>
+            <ReviewListBody hideIcon>
+              <span>{t('BucketClass name: ')}</span>&nbsp;
+              <span data-test="bc-name" className="text-secondary">
+                {bucketClassName}
               </span>
             </ReviewListBody>
-          )}
-          {bucketClassType === BucketClassType.NAMESPACE
-            ? getReviewForNamespaceStore()
-            : getReviewForBackingStore()}
-        </div>
+            {!!description && (
+              <ReviewListBody hideIcon>
+                <span>{t('Description: ')}</span>&nbsp;
+                <span data-test="bc-desc" className="text-secondary">
+                  {description}
+                </span>
+              </ReviewListBody>
+            )}
+            {bucketClassType === BucketClassType.NAMESPACE
+              ? getReviewForNamespaceStore()
+              : getReviewForBackingStore()}
+          </div>
+        </DescriptionListGroup>
       </DescriptionList>
       {isLoading && <LoadingInline />}
       {!!error && (

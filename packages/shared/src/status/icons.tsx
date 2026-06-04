@@ -1,11 +1,11 @@
 import * as React from 'react';
-import { global_danger_color_100 as dangerColor } from '@patternfly/react-tokens/dist/js/global_danger_color_100';
-import { global_disabled_color_100 as disabledColor } from '@patternfly/react-tokens/dist/js/global_disabled_color_100';
-import { global_info_color_100 as blueDefaultColor } from '@patternfly/react-tokens/dist/js/global_info_color_100';
-import { global_palette_black_600 as GrayInfoColor } from '@patternfly/react-tokens/dist/js/global_palette_black_600';
-import { global_palette_blue_300 as blueInfoColor } from '@patternfly/react-tokens/dist/js/global_palette_blue_300';
-import { global_palette_green_500 as okColor } from '@patternfly/react-tokens/dist/js/global_palette_green_500';
-import { global_warning_color_100 as warningColor } from '@patternfly/react-tokens/dist/js/global_warning_color_100';
+import { t_global_color_status_danger_default as dangerColor } from '@patternfly/react-tokens/dist/js/t_global_color_status_danger_default';
+import { t_global_text_color_disabled as disabledColor } from '@patternfly/react-tokens/dist/js/t_global_text_color_disabled';
+import { t_global_color_status_info_default as blueDefaultColor } from '@patternfly/react-tokens/dist/js/t_global_color_status_info_default';
+import { t_color_gray_50 as GrayInfoColor } from '@patternfly/react-tokens/dist/js/t_color_gray_50';
+import { t_color_blue_40 as blueInfoColor } from '@patternfly/react-tokens/dist/js/t_color_blue_40';
+import { t_color_green_60 as okColor } from '@patternfly/react-tokens/dist/js/t_color_green_60';
+import { t_global_color_status_warning_default as warningColor } from '@patternfly/react-tokens/dist/js/t_global_color_status_warning_default';
 import {
   CheckCircleIcon,
   InfoCircleIcon,

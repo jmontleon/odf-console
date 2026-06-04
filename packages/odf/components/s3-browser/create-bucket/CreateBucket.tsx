@@ -5,11 +5,13 @@ import { S3Provider } from '@odf/core/components/s3-browser/s3-context';
 import { useCustomTranslation } from '@odf/shared';
 import {
   Alert,
+  Card,
+  CardBody,
+  CardHeader,
+  CardTitle,
+  Content,
+  ContentVariants,
   FormGroup,
-  Tile,
-  TextContent,
-  Text,
-  TextVariants,
 } from '@patternfly/react-core';
 import '../../../style.scss';
 
@@ -27,9 +29,7 @@ const CreateBucket: React.FC<{}> = () => {
   return (
     <>
       <div className="odf-create-operand__header">
-        <TextContent className="odf-create-operand__header-text">
-          <Text component={TextVariants.h1}>{t('Create Bucket')}</Text>
-        </TextContent>
+        <Content component={ContentVariants.h1} className="odf-create-operand__header-text">{t('Create Bucket')}</Content>
         <p>
           {t(
             'An object bucket is a cloud storage container that organizes and manages files (objects), allowing users to store, retrieve and control access to data efficiently.'
@@ -37,32 +37,54 @@ const CreateBucket: React.FC<{}> = () => {
         </p>
       </div>
       <div className="odf-m-pane__body">
-        <div className="pf-v5-c-form">
+        <div className="pf-v6-c-form">
           <FormGroup
             label={t('Select bucket creation method')}
             isRequired
-            className="pf-v5-u-mb-md"
+            className="pf-v6-u-mb-md"
           >
-            <Tile
-              title={t('Create via Object Bucket Claim')}
+            <Card
+              isSelectable
               isSelected={method === CreationMethod.OBC}
-              onClick={() => setMethod(CreationMethod.OBC)}
-              className="pf-v5-u-w-50 pf-v5-u-w-33-on-2xl pf-v5-u-mr-md-on-2xl"
+              isClickable
+              isCompact
+              className="pf-v6-u-w-50 pf-v6-u-w-33-on-2xl pf-v6-u-mr-md-on-2xl"
             >
-              {t(
-                'Ideal for Kubernetes environments providing a more abstracted approach to managing storage resources and leveraging dynamic provisioning.'
-              )}
-            </Tile>
-            <Tile
-              title={t('Create via S3 API')}
+              <CardHeader
+                selectableActions={{
+                  onClickAction: () => setMethod(CreationMethod.OBC),
+                  selectableActionAriaLabel: t('Create via Object Bucket Claim'),
+                }}
+              >
+                <CardTitle>{t('Create via Object Bucket Claim')}</CardTitle>
+              </CardHeader>
+              <CardBody>
+                {t(
+                  'Ideal for Kubernetes environments providing a more abstracted approach to managing storage resources and leveraging dynamic provisioning.'
+                )}
+              </CardBody>
+            </Card>
+            <Card
+              isSelectable
               isSelected={method === CreationMethod.S3}
-              onClick={() => setMethod(CreationMethod.S3)}
-              className="pf-v5-u-w-50 pf-v5-u-w-33-on-2xl"
+              isClickable
+              isCompact
+              className="pf-v6-u-w-50 pf-v6-u-w-33-on-2xl"
             >
-              {t(
-                'Ideal for applications and systems that need to interact directly with S3-compatible storage.'
-              )}
-            </Tile>
+              <CardHeader
+                selectableActions={{
+                  onClickAction: () => setMethod(CreationMethod.S3),
+                  selectableActionAriaLabel: t('Create via S3 API'),
+                }}
+              >
+                <CardTitle>{t('Create via S3 API')}</CardTitle>
+              </CardHeader>
+              <CardBody>
+                {t(
+                  'Ideal for applications and systems that need to interact directly with S3-compatible storage.'
+                )}
+              </CardBody>
+            </Card>
           </FormGroup>
         </div>
         {method === CreationMethod.OBC && (
@@ -73,9 +95,9 @@ const CreateBucket: React.FC<{}> = () => {
               title={t(
                 'OBC references a StorageClass with a provisioner that interacts with the S3 API to create the bucket. Kubernetes then binds the OBC, making the bucket accessible to applications.'
               )}
-              className="pf-v5-u-mb-md"
+              className="pf-v6-u-mb-md"
             />
-            <CreateOBC className="pf-v5-u-w-50" showNamespaceSelector={true} />
+            <CreateOBC className="pf-v6-u-w-50" showNamespaceSelector={true} />
           </>
         )}
         {method === CreationMethod.S3 && (

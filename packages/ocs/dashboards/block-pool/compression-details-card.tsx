@@ -142,15 +142,11 @@ export const CompressionDetailsCard: React.FC = () => {
         </DescriptionList>
         {compressionEnabled && (
           <DescriptionList>
-            <div>
-              <DescriptionList>
-                <DetailItem isLoading={loading} title={t('Storage efficiency')}>
-                  <EfficiencyItemBody {...compressionEligibilityProps} />
-                  <EfficiencyItemBody {...compressionRatioProps} />
-                  <EfficiencyItemBody {...compressionSavingsProps} />
-                </DetailItem>
-              </DescriptionList>
-            </div>
+            <DetailItem isLoading={loading} title={t('Storage efficiency')}>
+              <EfficiencyItemBody {...compressionEligibilityProps} />
+              <EfficiencyItemBody {...compressionRatioProps} />
+              <EfficiencyItemBody {...compressionSavingsProps} />
+            </DetailItem>
           </DescriptionList>
         )}
       </CardBody>

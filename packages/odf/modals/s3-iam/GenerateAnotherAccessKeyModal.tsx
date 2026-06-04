@@ -6,12 +6,15 @@ import { useModal } from '@openshift-console/dynamic-plugin-sdk';
 import { ModalComponent } from '@openshift-console/dynamic-plugin-sdk/lib/app/modal-support/ModalProvider';
 import {
   Modal,
+  ModalBody,
+  ModalHeader,
+  ModalFooter,
   Button,
   ModalVariant,
   ButtonVariant,
   FormGroup,
   TextInput,
-  Text,
+  Content,
   FormHelperText,
   HelperText,
   HelperTextItem,
@@ -109,10 +112,53 @@ export const GenerateAnotherAccessKeyModal: GenerateAnotherAccessKeyModalProps =
         isOpen={isOpen}
         onClose={closeModal}
         variant={ModalVariant.medium}
-        title={MODAL_TITLE}
-        actions={[
+      >
+        <ModalHeader title={MODAL_TITLE} />
+        <ModalBody>
+          <FormGroup label={t('Username')} fieldId="username-input">
+            <Content id="username-input">{userName}</Content>
+          </FormGroup>
+          <FormGroup
+            label={t('Description tag')}
+            fieldId="description-input"
+            className="pf-v6-u-mt-md"
+          >
+            <TextInput
+              id="description-input"
+              type="text"
+              value={description}
+              onChange={(_event, value) => setDescription(value)}
+              placeholder={t('Enter description')}
+              aria-label={t('Description')}
+              isDisabled={inProgress}
+              validated={descriptionValidationState}
+            />
+            {descriptionValidationState === ValidatedOptions.error && (
+              <FormHelperText>
+                <HelperText>
+                  <HelperTextItem variant={ValidatedOptions.error}>
+                    {t('No more than {{maxLength}} characters', {
+                      maxLength: MAX_DESCRIPTION_LENGTH,
+                    })}
+                  </HelperTextItem>
+                </HelperText>
+              </FormHelperText>
+            )}
+            {descriptionValidationState !== ValidatedOptions.error && (
+              <FormHelperText>
+                <HelperText>
+                  <HelperTextItem>
+                    {t(
+                      'Maximum 256 characters. Use a combination of letters, numbers, spaces and special characters.'
+                    )}
+                  </HelperTextItem>
+                </HelperText>
+              </FormHelperText>
+            )}
+          </FormGroup>
+        </ModalBody>
+        <ModalFooter>
           <ButtonBar
-            key="actions"
             inProgress={inProgress}
             errorMessage={error?.message}
           >
@@ -135,50 +181,8 @@ export const GenerateAnotherAccessKeyModal: GenerateAnotherAccessKeyModalProps =
                 {t('Cancel')}
               </Button>
             </ActionGroup>
-          </ButtonBar>,
-        ]}
-      >
-        <FormGroup label={t('Username')} fieldId="username-input">
-          <Text id="username-input">{userName}</Text>
-        </FormGroup>
-        <FormGroup
-          label={t('Description tag')}
-          fieldId="description-input"
-          className="pf-v5-u-mt-md"
-        >
-          <TextInput
-            id="description-input"
-            type="text"
-            value={description}
-            onChange={(_event, value) => setDescription(value)}
-            placeholder={t('Enter description')}
-            aria-label={t('Description')}
-            isDisabled={inProgress}
-            validated={descriptionValidationState}
-          />
-          {descriptionValidationState === ValidatedOptions.error && (
-            <FormHelperText>
-              <HelperText>
-                <HelperTextItem variant={ValidatedOptions.error}>
-                  {t('No more than {{maxLength}} characters', {
-                    maxLength: MAX_DESCRIPTION_LENGTH,
-                  })}
-                </HelperTextItem>
-              </HelperText>
-            </FormHelperText>
-          )}
-          {descriptionValidationState !== ValidatedOptions.error && (
-            <FormHelperText>
-              <HelperText>
-                <HelperTextItem>
-                  {t(
-                    'Maximum 256 characters. Use a combination of letters, numbers, spaces and special characters.'
-                  )}
-                </HelperTextItem>
-              </HelperText>
-            </FormHelperText>
-          )}
-        </FormGroup>
+          </ButtonBar>
+        </ModalFooter>
       </Modal>
     );
   };

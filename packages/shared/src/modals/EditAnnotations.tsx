@@ -5,9 +5,8 @@ import * as _ from 'lodash-es';
 import {
   Button,
   Modal,
+  ModalHeader,
   ModalVariant,
-  Title,
-  TitleSizes,
 } from '@patternfly/react-core';
 import FormAlertInline from '../generic/FormAlertInline';
 import { LoadingInline } from '../generic/Loading';
@@ -86,18 +85,12 @@ export const AnnotationsModal: React.FC<AnnotationsModalProps> = ({
       });
   };
 
-  const header = (
-    <Title headingLevel="h1" size={TitleSizes['2xl']}>
-      {t('Edit annotations')}
-    </Title>
-  );
   return (
     <Modal
       isOpen={isOpen}
-      header={header}
       variant={ModalVariant.small}
-      showClose={false}
     >
+      <ModalHeader title={t('Edit annotations')} />
       <ModalBody className="modalBody">
         <LazyNameValueEditor
           nameValuePairs={tags}

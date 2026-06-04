@@ -22,6 +22,8 @@ import {
 import * as _ from 'lodash-es';
 import {
   Modal,
+  ModalBody,
+  ModalHeader,
   Flex,
   FlexItem,
   Button,
@@ -213,12 +215,13 @@ export const DistributeResourceModal: React.FC<
   };
   return (
     <Modal
-      title={t('Manage distribution of resources')}
       isOpen
       onClose={closeModal}
       open={isOpen}
       variant="medium"
     >
+      <ModalHeader title={t('Manage distribution of resources')} />
+      <ModalBody>
       <Tabs activeKey={activeTabKey} onSelect={handleTabClick}>
         <Tab
           eventKey={0}
@@ -259,6 +262,7 @@ export const DistributeResourceModal: React.FC<
           />
         </Tab>
       </Tabs>
+      </ModalBody>
       <ModalFooter inProgress={inProgress} errorMessage={error}>
         <Flex direction={{ default: 'row' }}>
           <FlexItem>

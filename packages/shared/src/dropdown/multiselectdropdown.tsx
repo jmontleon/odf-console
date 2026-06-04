@@ -12,8 +12,8 @@ import {
   Button,
   SelectProps,
   MenuToggleStatus,
-  ChipGroup,
-  Chip,
+  LabelGroup,
+  Label,
 } from '@patternfly/react-core';
 import { useCustomTranslation } from '../useCustomTranslationHook';
 import './multiselectdropdown.scss';
@@ -236,9 +236,9 @@ export const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
             }
           >
             {hasSelection && variant === 'typeahead' && (
-              <ChipGroup aria-label={t('Current selections')}>
+              <LabelGroup aria-label={t('Current selections')}>
                 {selections.map((sel) => (
-                  <Chip
+                  <Label
                     key={sel}
                     onClick={(ev: React.MouseEvent | React.ChangeEvent) => {
                       ev.stopPropagation();
@@ -246,9 +246,9 @@ export const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
                     }}
                   >
                     {sel}
-                  </Chip>
+                  </Label>
                 ))}
-              </ChipGroup>
+              </LabelGroup>
             )}
           </TextInputGroupMain>
           <TextInputGroupUtilities
@@ -258,9 +258,8 @@ export const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
               variant="plain"
               onClick={onClearAll}
               aria-label={t('Clear input value')}
-            >
-              <TimesIcon aria-hidden />
-            </Button>
+              icon={<TimesIcon aria-hidden />}
+            />
           </TextInputGroupUtilities>
         </TextInputGroup>
       </MenuToggle>

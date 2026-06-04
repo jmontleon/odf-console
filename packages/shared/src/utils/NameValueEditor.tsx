@@ -107,12 +107,6 @@ const PairElement: React.FC<PairElementProps> = ({
   valueMaxLength,
 }) => {
   const { t } = useCustomTranslation();
-  const deleteIcon = (
-    <>
-      <MinusCircleIcon className="pairs-list__side-btn pairs-list__delete-icon" />
-      <span className="sr-only">{t('Delete')}</span>
-    </>
-  );
   const dragButton = (
     <div>
       <Button
@@ -121,9 +115,8 @@ const PairElement: React.FC<PairElementProps> = ({
         isDisabled={disableReorder}
         variant="plain"
         aria-label={t('Drag to reorder')}
-      >
-        <GripVerticalIcon className="pairs-list__action-icon--reorder" />
-      </Button>
+        icon={<GripVerticalIcon className="pairs-list__action-icon--reorder" />}
+      />
     </div>
   );
 
@@ -162,7 +155,7 @@ const PairElement: React.FC<PairElementProps> = ({
         <input
           type="text"
           data-test="pairs-list-name"
-          className="pf-v5-c-form-control"
+          className="pf-v6-c-form-control"
           placeholder={nameString}
           value={pair[NameValueEditorPair.Name]}
           onChange={onChangeName}
@@ -174,7 +167,7 @@ const PairElement: React.FC<PairElementProps> = ({
         <input
           type="text"
           data-test="pairs-list-value"
-          className="pf-v5-c-form-control"
+          className="pf-v6-c-form-control"
           placeholder={valueString}
           value={pair[NameValueEditorPair.Value] || ''}
           onChange={onChangeValue}
@@ -194,8 +187,9 @@ const PairElement: React.FC<PairElementProps> = ({
               onClick={onRemove}
               isDisabled={isEmpty && !alwaysAllowRemove}
               variant="plain"
+              icon={<MinusCircleIcon className="pairs-list__side-btn pairs-list__delete-icon" />}
             >
-              {deleteIcon}
+              <span className="sr-only">{t('Delete')}</span>
             </Button>
           </Tooltip>
         </div>
@@ -351,11 +345,11 @@ export const NameValueEditor: React.FC<NameValueEditorProps> =
                     type="button"
                     variant="link"
                     isDisabled={isAddDisabled}
-                  >
-                    <IconComponent
+                    icon={<IconComponent
                       data-test-id="pairs-list__add-icon"
                       className="co-icon-space-r"
-                    />
+                    />}
+                  >
                     {addString ? addString : t('Add more')}
                   </Button>
                 </div>

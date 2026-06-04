@@ -65,13 +65,13 @@ export const CopyToClipboard: React.FC<CopyToClipboardProps> = React.memo(
               onMouseEnter={() => setCopied(false)}
               className={cn(
                 'odf-copy-to-clipboard__btn',
-                'pf-v5-c-clipboard-copy__group-copy',
+                'pf-v6-c-clipboard-copy__group-copy',
                 { 'odf-copy-to-clipboard__btn--icon-only': props.iconOnly }
               )}
               type="button"
               data-test="copy-to-clipboard-btn"
+              icon={<CopyIcon />}
             >
-              <CopyIcon />
               <span className="sr-only">{t('Copy to clipboard')}</span>
             </Button>
           </CTC>

@@ -5,6 +5,8 @@ import { CommonModalProps } from '@odf/shared/modals';
 import {
   Modal,
   ModalVariant,
+  ModalHeader,
+  ModalBody,
   Bullseye,
   Spinner,
   Alert,
@@ -26,17 +28,19 @@ export const AppManagePoliciesModalWrapper: React.FC<
         variant={ModalVariant.small}
         isOpen={isOpen}
         onClose={closeModal}
-        title="Manage disaster recovery"
       >
-        {!loaded ? (
-          <Bullseye>
-            <Spinner size="lg" />
-          </Bullseye>
-        ) : (
-          <Alert variant="danger" title="Failed to fetch application">
-            {error?.message}
-          </Alert>
-        )}
+        <ModalHeader title="Manage disaster recovery" />
+        <ModalBody>
+          {!loaded ? (
+            <Bullseye>
+              <Spinner size="lg" />
+            </Bullseye>
+          ) : (
+            <Alert variant="danger" title="Failed to fetch application">
+              {error?.message}
+            </Alert>
+          )}
+        </ModalBody>
       </Modal>
     );
   }

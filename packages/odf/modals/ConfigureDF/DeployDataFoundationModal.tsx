@@ -11,10 +11,10 @@ import {
   EmptyStateActions,
   EmptyStateBody,
   EmptyStateFooter,
-  EmptyStateHeader,
-  EmptyStateIcon,
   EmptyStateVariant,
   Modal,
+  ModalBody,
+  ModalHeader,
   Button,
   ButtonVariant,
   ModalVariant,
@@ -35,17 +35,18 @@ export const DeployDataFoundationModal: ModalComponent = ({ closeModal }) => {
 
   return (
     <Modal
-      title={t('Deploy Data Foundation')}
       isOpen={true}
       onClose={closeModal}
       variant={ModalVariant.small}
     >
-      <EmptyState variant={EmptyStateVariant.sm}>
-        <EmptyStateHeader
-          titleText={t('Deploy Data Foundation on IBM FlashSystem')}
-          headingLevel="h4"
-          icon={<EmptyStateIcon icon={GreenCheckCircleIcon} />}
-        />
+      <ModalHeader title={t('Deploy Data Foundation')} />
+      <ModalBody>
+      <EmptyState
+        variant={EmptyStateVariant.sm}
+        titleText={t('Deploy Data Foundation on IBM FlashSystem')}
+        headingLevel="h4"
+        icon={GreenCheckCircleIcon}
+      >
         <EmptyStateBody>
           <Trans t={t}>
             Your IBM FlashSystem has been successfully configured. To enable
@@ -63,6 +64,7 @@ export const DeployDataFoundationModal: ModalComponent = ({ closeModal }) => {
           </EmptyStateActions>
         </EmptyStateFooter>
       </EmptyState>
+      </ModalBody>
     </Modal>
   );
 };

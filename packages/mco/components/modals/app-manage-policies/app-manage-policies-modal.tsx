@@ -6,7 +6,7 @@ import { getName, getNamespace } from '@odf/shared/selectors';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { Trans } from 'react-i18next';
-import { Modal, ModalVariant } from '@patternfly/react-core';
+import { Modal, ModalHeader, ModalVariant } from '@patternfly/react-core';
 import { AppManagePoliciesModalBody } from './app-manage-policies-modal-body';
 import { ModalViewContext } from './utils/reducer';
 
@@ -49,14 +49,13 @@ export const AppManagePoliciesModal: React.FC<AppManagePoliciesModalProps> = ({
 
   return (
     <Modal
-      title={title}
-      description={description}
       variant={ModalVariant.large}
       isOpen={isOpen}
       aria-label="Manage policy modal"
       aria-describedby="manage-policy-modal"
       onClose={close}
     >
+      <ModalHeader title={title} description={description} />
       <AppManagePoliciesModalBody
         application={application}
         cluster={cluster}

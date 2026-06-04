@@ -2,8 +2,8 @@
 
 .mco-dashboard {
     &__title {
-        font-weight: var(--pf-v5-c-card__title--FontWeight);
-        margin-bottom: var(--pf-v5-global--spacer--xs);
+        font-weight: var(--pf-v6-c-card__title--FontWeight);
+        margin-bottom: var(--pf-t--global--spacer--100);
     }
 
     &__contentRow {
@@ -24,13 +24,13 @@
         width: 100%;
     }
     &__statusText--weight {
-        font-weight: var(--pf-v5-global--FontWeight--bold)
+        font-weight: var(--pf-t--global--FontWeight--bold)
     }
     &__statusText--size {
-        font-size: var(--pf-v5-global--FontSize--md);
+        font-size: var(--pf-t--global--FontSize--md);
     }
     &__statusText--margin {
-        margin-bottom: var(--pf-v5-global--spacer--sm);
+        margin-bottom: var(--pf-t--global--spacer--200);
     }
 }
 

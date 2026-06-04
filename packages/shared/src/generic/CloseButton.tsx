@@ -25,9 +25,8 @@ const CloseButton: React.FC<CloseButtonProps> = ({
       data-test-id={dataTestID}
       onClick={onClick}
       variant="plain"
-    >
-      <CloseIcon />
-    </Button>
+      icon={<CloseIcon />}
+    />
   );
 };
 

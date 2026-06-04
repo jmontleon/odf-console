@@ -14,6 +14,9 @@ import {
   HelperText,
   HelperTextItem,
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
   TextInput,
   TextInputTypes,
@@ -89,17 +92,44 @@ const EditDescriptionTagModal: React.FC<
       variant={ModalVariant.medium}
       isOpen={isOpen}
       onClose={handleClose}
-      title={t('Edit description tag')}
-      description={
-        <div className="text-muted">
-          {t(
-            'Description tag will be attached to the access key for this user'
-          )}
-        </div>
-      }
-      actions={[
+    >
+      <ModalHeader
+        title={t('Edit description tag')}
+        description={
+          <div className="text-muted">
+            {t(
+              'Description tag will be attached to the access key for this user'
+            )}
+          </div>
+        }
+      />
+      <ModalBody>
+        <Form>
+          <FormGroup label={t('Description tag')}>
+            <TextInput
+              type={TextInputTypes.text}
+              placeholder={t('Input field')}
+              value={descriptionTagValue}
+              className="pf-v6-u-w-50"
+              validated={validationVariant}
+              onChange={(_event, value) => {
+                setDescriptionTagValue(value);
+              }}
+            />
+
+            <FormHelperText>
+              <HelperText>
+                <HelperTextItem variant={validationVariant}>
+                  {helperText}
+                </HelperTextItem>
+              </HelperText>
+            </FormHelperText>
+          </FormGroup>
+        </Form>
+      </ModalBody>
+      <ModalFooter>
         <ButtonBar
-          className="pf-v5-u-w-100"
+          className="pf-v6-u-w-100"
           inProgress={inProgress}
           errorMessage={error ? error?.message || JSON.stringify(error) : ''}
         >
@@ -126,31 +156,8 @@ const EditDescriptionTagModal: React.FC<
               </Button>
             </FlexItem>
           </Flex>
-        </ButtonBar>,
-      ]}
-    >
-      <Form>
-        <FormGroup label={t('Description tag')}>
-          <TextInput
-            type={TextInputTypes.text}
-            placeholder={t('Input field')}
-            value={descriptionTagValue}
-            className="pf-v5-u-w-50"
-            validated={validationVariant}
-            onChange={(_event, value) => {
-              setDescriptionTagValue(value);
-            }}
-          />
-
-          <FormHelperText>
-            <HelperText>
-              <HelperTextItem variant={validationVariant}>
-                {helperText}
-              </HelperTextItem>
-            </HelperText>
-          </FormHelperText>
-        </FormGroup>
-      </Form>
+        </ButtonBar>
+      </ModalFooter>
     </Modal>
   );
 };

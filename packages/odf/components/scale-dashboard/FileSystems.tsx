@@ -17,13 +17,10 @@ import {
   CardHeader,
   CardTitle,
   pluralize,
-  TextContent,
-  TextVariants,
-  Text,
+  Content,
+  ContentVariants,
   EmptyState,
-  EmptyStateIcon,
   EmptyStateVariant,
-  Title,
 } from '@patternfly/react-core';
 import { CubesIcon } from '@patternfly/react-icons';
 import { Thead, Tr, Th, Tbody, Table, Td } from '@patternfly/react-table';
@@ -82,9 +79,9 @@ const FileSystemsTable: React.FC = () => {
   const externalSystemName = location.pathname.split('/')[3];
   return (
     <div>
-      <TextContent className="pf-v5-u-my-xl">
-        <Text component={TextVariants.h2}>
-          <span className="pf-v5-u-mr-sm">
+      <Content className="pf-v6-u-my-xl">
+        <Content component={ContentVariants.h2}>
+          <span className="pf-v6-u-mr-sm">
             <FileSystemStatusIcon
               fileSystems={filteredFileSystems}
               loading={!fileSystemsLoaded}
@@ -97,8 +94,8 @@ const FileSystemsTable: React.FC = () => {
               t('filesystem')
             ),
           })}
-        </Text>
-      </TextContent>
+        </Content>
+      </Content>
       {filteredFileSystems?.length > 0 ? (
         <Table aria-label={t('File systems table')} variant="compact">
           <Thead>
@@ -125,12 +122,7 @@ const FileSystemsTable: React.FC = () => {
           </Tbody>
         </Table>
       ) : (
-        <EmptyState variant={EmptyStateVariant.sm}>
-          <EmptyStateIcon icon={CubesIcon} />
-          <Title headingLevel="h5" size="lg">
-            {t('No file systems found')}
-          </Title>
-        </EmptyState>
+        <EmptyState variant={EmptyStateVariant.sm} icon={CubesIcon} headingLevel="h5" titleText={t('No file systems found')} />
       )}
     </div>
   );

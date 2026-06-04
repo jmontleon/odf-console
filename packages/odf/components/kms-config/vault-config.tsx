@@ -3,7 +3,7 @@ import { useDeepCompareMemoize } from '@odf/shared/hooks/deep-compare-memoize';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { getValidatedProp } from '@odf/shared/utils';
 import { useModal } from '@openshift-console/dynamic-plugin-sdk';
-import { global_palette_blue_300 as blueInfoColor } from '@patternfly/react-tokens/dist/js/global_palette_blue_300';
+import { t_color_blue_40 as blueInfoColor } from '@patternfly/react-tokens/dist/js/t_color_blue_40';
 import * as _ from 'lodash-es';
 import { TFunction } from 'react-i18next';
 import {
@@ -15,7 +15,6 @@ import {
   HelperText,
   HelperTextItem,
   ValidatedOptions,
-  Icon,
 } from '@patternfly/react-core';
 import { PencilAltIcon } from '@patternfly/react-icons';
 import { ProviderStateMap } from '../../constants';
@@ -250,18 +249,18 @@ const ValutConnectionForm: React.FC<ValutConnectionFormProps> = ({
         className={`${className}__form-body`}
         onClick={openAdvancedModal}
         data-test="kms-advanced-settings-link"
-      >
-        {t('Advanced settings')}{' '}
-        {(vaultState.backend ||
-          vaultState.caCert ||
-          vaultState.tls ||
-          vaultState.clientCert ||
-          vaultState.clientKey ||
-          vaultState.providerNamespace) && (
-          <Icon size="sm">
+        icon={
+          (vaultState.backend ||
+            vaultState.caCert ||
+            vaultState.tls ||
+            vaultState.clientCert ||
+            vaultState.clientKey ||
+            vaultState.providerNamespace) ? (
             <PencilAltIcon data-test="edit-icon" color={blueInfoColor.value} />
-          </Icon>
-        )}
+          ) : undefined
+        }
+      >
+        {t('Advanced settings')}
       </Button>
     </>
   );

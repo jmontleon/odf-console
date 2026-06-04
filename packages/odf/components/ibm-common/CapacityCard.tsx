@@ -181,10 +181,10 @@ export const CapacityCardInternal: React.FC<CapacityCardInternalProps> = ({
   return (
     <Card>
       <CardHeader>
+        <CardTitle id="breakdown-card-title">
+          {t('Requested Capacity - Namespace (5)')}
+        </CardTitle>
         <div className="scale-capacity-breakdown-card__header">
-          <CardTitle id="breakdown-card-title">
-            {t('Requested Capacity - Namespace (5)')}
-          </CardTitle>
           <Select
             id="breakdown-card-metrics-dropdown"
             selected={storageClassName}

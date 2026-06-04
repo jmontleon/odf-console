@@ -136,12 +136,10 @@ const DeleteModal: React.FC<CommonModalProps<DeleteModalExtraProps>> = ({
   return (
     <Modal
       variant={ModalVariant.small}
-      header={header}
       isOpen={isOpen}
       onClose={closeModal}
-      showClose={false}
-      hasNoBodyWrapper={true}
     >
+      {header}
       <ModalBody>
         {isNamespaced ? (
           <Trans t={t}>

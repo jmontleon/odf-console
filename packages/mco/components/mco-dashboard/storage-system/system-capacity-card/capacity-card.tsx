@@ -131,7 +131,7 @@ const metricsSort = (
 const headerColumns = (t: TFunction) => [
   {
     columnName: t('plugin__odf-console~Name'),
-    className: 'pf-v5-u-w-25',
+    className: 'pf-v6-u-w-25',
     sortFunction: systemNameSort,
   },
   {
@@ -141,7 +141,7 @@ const headerColumns = (t: TFunction) => [
   },
   {
     columnName: t('plugin__odf-console~Used Capacity %'),
-    className: 'pf-v5-u-w-25',
+    className: 'pf-v6-u-w-25',
     sortFunction: metricsSort,
   },
   {
@@ -371,15 +371,13 @@ const SystemCapacityCard: React.FC = () => {
   return (
     <Card data-test="capacity-card">
       <CardHeader>
+        <CardTitle data-test="capacity-card-title">
+          {t('Storage system capacity')}
+        </CardTitle>
         <Flex
           justifyContent={{ default: 'justifyContentSpaceBetween' }}
           className="odf-capacityCard__header--width"
         >
-          <FlexItem>
-            <CardTitle data-test="capacity-card-title">
-              {t('Storage system capacity')}
-            </CardTitle>
-          </FlexItem>
           <FlexItem>
             <TextInput
               data-test="cluster-name-text"
@@ -394,9 +392,8 @@ const SystemCapacityCard: React.FC = () => {
             <Button
               variant={ButtonVariant.control}
               aria-label={t('cluster name search button')}
-            >
-              <SearchIcon />
-            </Button>
+              icon={<SearchIcon />}
+            />
           </FlexItem>
         </Flex>
       </CardHeader>

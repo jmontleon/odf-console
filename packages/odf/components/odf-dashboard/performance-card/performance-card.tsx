@@ -23,7 +23,6 @@ import {
   Card,
   CardHeader,
   CardTitle,
-  Flex,
   FlexItem,
 } from '@patternfly/react-core';
 import { SortByDirection } from '@patternfly/react-table';
@@ -170,20 +169,20 @@ const PerformanceCard: React.FC = () => {
 
   return (
     <Card>
-      <div ref={ref}>
-        <CardHeader>
-          <Flex
-            justifyContent={{ default: 'justifyContentSpaceBetween' }}
-            className="odf-performanceCard__header--width"
-          >
-            <FlexItem>
-              <CardTitle>{t('Performance')}</CardTitle>
-            </FlexItem>
+      <CardHeader
+        actions={{
+          actions: (
             <FlexItem>
               <UtilizationDurationDropdown />
             </FlexItem>
-          </Flex>
-        </CardHeader>
+          ),
+          hasNoOffset: false,
+          className: undefined,
+        }}
+      >
+        <CardTitle>{t('Performance')}</CardTitle>
+      </CardHeader>
+      <div ref={ref}>
         {!error && !loading && (
           <Table
             columns={headerColumns}

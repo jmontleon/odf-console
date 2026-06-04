@@ -12,7 +12,7 @@ import { useNavigate } from 'react-router-dom-v5-compat';
 import {
   Dropdown,
   DropdownItem,
-  DropdownPopperProps,
+  DropdownList,
   MenuToggle,
   Tooltip,
 } from '@patternfly/react-core';
@@ -143,11 +143,8 @@ export const Kebab: React.FC<KebabProps> & KebabStaticProperties = ({
 }) => {
   const { t } = useCustomTranslation();
   const launchModal = useModal();
-  const eventRef = React.useRef(undefined);
   const dropdownRef = React.useRef();
   const dropdownToggleRef = React.useRef();
-  const [toggleDirection, setToggleDirection] =
-    React.useState<DropdownPopperProps['direction']>('down');
   const [isOpen, setOpen] = React.useState(false);
   const closeDropdown = useCallback(() => setOpen(false), []);
 
@@ -169,20 +166,6 @@ export const Kebab: React.FC<KebabProps> & KebabStaticProperties = ({
   });
 
   const showPermissionTooltip = !canCreate && !createLoading;
-
-  React.useLayoutEffect(() => {
-    const e = eventRef.current;
-    if (toggleType === 'Kebab' && !!e) {
-      const clientY = e?.clientY; // y-coordinate of kebab button onclick
-      const clientHeight = e?.target?.nextSibling?.clientHeight; // height of popper menu, which is a sibling of kebab button
-      const windowHeight =
-        document.getElementsByTagName('body')[0].clientHeight; // height of viewport
-
-      if (clientY + clientHeight >= windowHeight) setToggleDirection('up');
-      else setToggleDirection('down');
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [eventRef.current, toggleType]);
 
   const customKebabItemsMap: CustomKebabItemsMap = React.useMemo(
     () =>
@@ -323,16 +306,13 @@ export const Kebab: React.FC<KebabProps> & KebabStaticProperties = ({
         data-test-id={dataTestId || 'kebab-button'}
         popperProps={{
           preventOverflow: true,
-          direction: toggleDirection,
-          enableFlip: true,
-          position: 'right',
         }}
         shouldFocusFirstItemOnOpen={false}
       >
-        {dropdownItems}
+        <DropdownList>{dropdownItems}</DropdownList>
       </Dropdown>
     </Tooltip>
   );
 };
 
-Kebab.columnClass = 'dropdown-kebab-pf pf-v5-c-table__action pf-v5-u-min-width';
+Kebab.columnClass = 'dropdown-kebab-pf pf-v6-c-table__action pf-v6-u-min-width';

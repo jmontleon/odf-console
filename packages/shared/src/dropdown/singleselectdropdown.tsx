@@ -239,7 +239,7 @@ export const SingleSelectDropdown: React.FC<SingleSelectDropdownProps> = ({
         onOpenChange={(open) => setIsOpen(open)}
         toggle={toggle}
         shouldFocusToggleOnSelect
-        popperProps={{ width: 'trigger' }}
+        popperProps={{ width: 'trigger', appendTo: 'inline' }}
       >
         <SelectList>{allOptions}</SelectList>
       </Select>

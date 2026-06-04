@@ -23,7 +23,7 @@
     display: flex;
     align-items: center;
     justify-content: end;
-    padding: var(--pf-v5-global--spacer--md) var(--pf-v5-global--spacer--lg) 0;
+    padding: var(--pf-t--global--spacer--300) var(--pf-t--global--spacer--400) 0;
   }
   &__dropdown {
     width: -webkit-fill-available;
@@ -39,10 +39,10 @@
     }
   }
   &__title {
-    padding-right: var(--pf-v5-global--spacer--lg);
+    padding-right: var(--pf-t--global--spacer--400);
   }
 }
 
 .odf-capacity-breakdown-card-pvc-description {
-  font-size: var(--pf-v5-global--FontSize--xs);
+  font-size: var(--pf-t--global--font--size--xs);
 }

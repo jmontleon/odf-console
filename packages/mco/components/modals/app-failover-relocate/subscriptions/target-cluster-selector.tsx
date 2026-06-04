@@ -13,6 +13,7 @@ import {
   MenuToggle,
   MenuToggleElement,
 } from '@patternfly/react-core';
+import type { DropdownItemProps } from '@patternfly/react-core';
 import {
   Flex,
   FlexItem,
@@ -167,7 +168,7 @@ export const TargetClusterSelector: React.FC<TargetClusterSelectorProps> = ({
 
   const onSelect = (
     _event?: React.MouseEvent<Element, MouseEvent>,
-    selection?: string | number
+    selection?: DropdownItemProps['value']
   ) => {
     const managedCluster = managedClusterList?.find(
       (cluster) => getName(cluster) === selection
@@ -278,7 +279,7 @@ export const TargetClusterSelector: React.FC<TargetClusterSelectorProps> = ({
           {t('Last available: ')}
           <DateTimeFormat
             dateTime={state.selectedTargetCluster?.lastAvailableTime}
-            className="pf-v5-u-display-inline-block pf-v5-u-ml-sm"
+            className="pf-v6-u-display-inline-block pf-v6-u-ml-sm"
           />
         </HelperTextItem>
       </HelperText>

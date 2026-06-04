@@ -15,6 +15,7 @@ import {
   CardTitle,
   CardBody,
   DescriptionList,
+  DescriptionListGroup,
 } from '@patternfly/react-core';
 
 const storageClusterResource = {
@@ -43,23 +44,27 @@ const AutomaticBackupCard: React.FC = () => {
       <CardBody>
         {!!dbBackup ? (
           <DescriptionList>
-            <DetailItem
-              key="backupFrequency"
-              title={t('Backup frequency')}
-              isLoading={!ocsLoaded}
-              error={ocsError}
-            >
-              {dbBackup.schedule}
-            </DetailItem>
+            <DescriptionListGroup>
+              <DetailItem
+                key="backupFrequency"
+                title={t('Backup frequency')}
+                isLoading={!ocsLoaded}
+                error={ocsError}
+              >
+                {dbBackup.schedule}
+              </DetailItem>
+            </DescriptionListGroup>
 
-            <DetailItem
-              key="backupCopies"
-              title={t('Number of backups to be retained')}
-              isLoading={!ocsLoaded}
-              error={ocsError}
-            >
-              {dbBackup.volumeSnapshot?.maxSnapshots}
-            </DetailItem>
+            <DescriptionListGroup>
+              <DetailItem
+                key="backupCopies"
+                title={t('Number of backups to be retained')}
+                isLoading={!ocsLoaded}
+                error={ocsError}
+              >
+                {dbBackup.volumeSnapshot?.maxSnapshots}
+              </DetailItem>
+            </DescriptionListGroup>
           </DescriptionList>
         ) : (
           <div className="text-secondary">{t('No automatic backup found')}</div>

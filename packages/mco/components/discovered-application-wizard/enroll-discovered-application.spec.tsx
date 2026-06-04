@@ -424,7 +424,7 @@ describe('Test namespace step', () => {
         return (
           content === 'east-1' &&
           element !== null &&
-          element.classList.contains('pf-v5-c-menu-toggle__text')
+          element.classList.contains('pf-v6-c-menu-toggle__text')
         );
       })
     );
@@ -514,7 +514,7 @@ describe('Test configure step', () => {
       return (
         content === 'mock-recipe-1' &&
         element !== null &&
-        element.classList.contains('pf-v5-c-menu-toggle__text')
+        element.classList.contains('pf-v6-c-menu-toggle__text')
       );
     });
   });
@@ -580,7 +580,7 @@ describe('Test replication step', () => {
         return (
           content === 'mock-policy-1' &&
           element !== null &&
-          element.classList.contains('pf-v5-c-menu__item-text')
+          element.classList.contains('pf-v6-c-menu__item-text')
         );
       })
     );
@@ -594,8 +594,14 @@ describe('Test replication step', () => {
     await user.click(screen.getByText('minutes'));
     await user.click(screen.getByText('days'));
     // Ensure unit selection
-    const toggleButton = screen.getByRole('button', { name: /days/i });
-    expect(toggleButton).toBeInTheDocument();
+    const toggleText = screen.getByText((content, element) => {
+      return (
+        content === 'days' &&
+        element !== null &&
+        element.classList.contains('pf-v6-c-menu-toggle__text')
+      );
+    });
+    expect(toggleText).toBeInTheDocument();
   });
 });
 describe('Test review step', () => {

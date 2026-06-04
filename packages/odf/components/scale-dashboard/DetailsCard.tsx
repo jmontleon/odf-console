@@ -21,6 +21,7 @@ import {
   CardHeader,
   CardTitle,
   DescriptionList,
+  DescriptionListGroup,
 } from '@patternfly/react-core';
 
 const DetailsCard: React.FC<{}> = () => {
@@ -54,23 +55,25 @@ const DetailsCard: React.FC<{}> = () => {
       </CardHeader>
       <CardBody>
         <DescriptionList>
-          <DetailItem
-            key="cluster-name"
-            title={t('Cluster name')}
-            isLoading={!clustersLoaded}
-            error={clustersError}
-          >
-            {clusterName || 'N/A'}
-          </DetailItem>
-          <DetailItem key="version" title={t('Version')}>
-            {operatorVersion || 'N/A'}
-          </DetailItem>
-          <DetailItem key="created-on" title={t('Created on')}>
-            {cluster?.metadata?.creationTimestamp}
-          </DetailItem>
-          <DetailItem key="url" title={t('Remote cluster endpoint URL')}>
-            {endpointUrl}
-          </DetailItem>
+          <DescriptionListGroup>
+            <DetailItem
+              key="cluster-name"
+              title={t('Cluster name')}
+              isLoading={!clustersLoaded}
+              error={clustersError}
+            >
+              {clusterName || 'N/A'}
+            </DetailItem>
+            <DetailItem key="version" title={t('Version')}>
+              {operatorVersion || 'N/A'}
+            </DetailItem>
+            <DetailItem key="created-on" title={t('Created on')}>
+              {cluster?.metadata?.creationTimestamp}
+            </DetailItem>
+            <DetailItem key="url" title={t('Remote cluster endpoint URL')}>
+              {endpointUrl}
+            </DetailItem>
+          </DescriptionListGroup>
         </DescriptionList>
       </CardBody>
     </Card>

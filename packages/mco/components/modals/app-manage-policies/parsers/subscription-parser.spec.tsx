@@ -306,11 +306,14 @@ describe('Subscription manage disaster recovery modal', () => {
       expect(screen.getByText('mock-placement-2')).toBeInTheDocument();
     });
 
-    // Find all dropdown buttons and look for the PVC label selector
-    const allButtons = screen.getAllByRole('button');
-    const labelButtons = allButtons.filter(
+    // Find all dropdown toggles and look for the PVC label selector
+    // In PF v6, Select/MenuToggle may no longer render <button> elements,
+    // so query by [aria-expanded] attribute directly instead of role='button'.
+    const allToggles = Array.from(
+      document.querySelectorAll('[aria-expanded]')
+    ) as HTMLElement[];
+    const labelButtons = allToggles.filter(
       (btn) =>
-        btn.getAttribute('aria-expanded') !== null &&
         !btn.textContent?.includes('Next') &&
         !btn.textContent?.includes('Back') &&
         !btn.textContent?.includes('Close') &&

@@ -17,7 +17,6 @@ import {
   HelperTextItem,
   Button,
   TextInputProps,
-  Icon,
   FormHelperText,
   HelperTextItemProps,
 } from '@patternfly/react-core';
@@ -53,17 +52,6 @@ export const getStatusIcon = (status: string) => {
 
     default:
       return <InfoCircleIcon />;
-  }
-};
-
-const getVariant = (status: string) => {
-  switch (status) {
-    case 'error':
-      return 'danger';
-    case 'success':
-      return 'success';
-    default:
-      return 'info';
   }
 };
 
@@ -164,7 +152,7 @@ const TextInputWithFieldRequirements: React.FC<
                   {Object.keys(state.fieldRequirements).map((rule) => {
                     return (
                       <HelperTextItem
-                        isDynamic
+                        icon={getStatusIcon(state.fieldRequirements[rule])}
                         variant={state.fieldRequirements[rule]}
                         component="li"
                         key={rule}
@@ -178,18 +166,14 @@ const TextInputWithFieldRequirements: React.FC<
               withFocusTrap={false}
               {...popoverProps}
             >
-              <Button variant="plain" aria-label="Validation" tabIndex={-1}>
-                <Icon status={getVariant(validated)}>
-                  {getStatusIcon(validated)}
-                </Icon>
-              </Button>
+              <Button variant="plain" aria-label="Validation" tabIndex={-1} icon={getStatusIcon(validated)} />
             </Popover>
           </InputGroupItem>
         </InputGroup>
       </div>
       <FormHelperText>
         <HelperText>
-          <HelperTextItem variant={validated}>{helperText}</HelperTextItem>
+          <HelperTextItem variant={validated} icon={getStatusIcon(validated)}>{helperText}</HelperTextItem>
         </HelperText>
       </FormHelperText>
     </FormGroup>
