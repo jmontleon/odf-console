@@ -162,6 +162,7 @@
     "@typescript-eslint/parser": "^8.32.1",
     "cypress": "^14.4.0",
     "cypress-multi-reporters": "^2.0.5",
+    "echarts": "^5.6.0 || ^6.0.0",
     "eslint": "^8.57.1",
     "eslint-config-airbnb": "^19.0.4",
     "eslint-config-prettier": "^10.1.5",
@@ -187,12 +188,11 @@
     "mochawesome": "^7.1.3",
     "mochawesome-merge": "^4.4.1",
     "prettier": "^3.5.3",
+    "react-router-dom": "5",
     "stylelint": "^16.19.1",
     "stylelint-config-sass-guidelines": "^12.1.0",
     "stylelint-config-standard": "^38.0.0",
     "stylelint-order": "^7.0.0",
-    "webpack-dev-server": "^5.2.1",
-    "echarts": "^5.6.0 || ^6.0.0",
     "victory-area": "^37.3.6",
     "victory-axis": "^37.3.6",
     "victory-bar": "^37.3.6",
@@ -208,9 +208,10 @@
     "victory-stack": "^37.3.6",
     "victory-tooltip": "^37.3.6",
     "victory-voronoi-container": "^37.3.6",
-    "victory-zoom-container": "^37.3.6"
+    "victory-zoom-container": "^37.3.6",
+    "webpack-dev-server": "^5.2.1"
   },
   "engines": {
-    "node": ">=20.19.2"
+    "node": ">=20.11.0"
   }
 }

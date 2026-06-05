@@ -47,7 +47,7 @@ const Wrapper: React.FC<WrapperProps> = ({
 };
 
 const getCheckbox = (rtlScreen: Screen) =>
-  rtlScreen.getByRole<HTMLInputElement>('switch', {
+  rtlScreen.getByRole<HTMLInputElement>('checkbox', {
     name: /enable automatic capacity scaling for your cluster/i,
   });
 const getAdditionalCostsAlert = (rtlScreen: Screen) =>

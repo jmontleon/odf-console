@@ -178,10 +178,10 @@ export const Kebab: React.FC<KebabProps> & KebabStaticProperties = ({
     [customKebabItems]
   );
 
-  const onClick = (event?: React.SyntheticEvent<HTMLDivElement>) => {
+  const onClick = (event?: React.MouseEvent<Element, MouseEvent>) => {
     setOpen(false);
     const modalComponentProps = { extraProps, isOpen: true };
-    const actionKey = event.currentTarget.id;
+    const actionKey = (event?.currentTarget as HTMLElement)?.id;
     const modalComponent =
       customKebabItemsMap[actionKey]?.component || defaultModalMap[actionKey];
     const redirectLink = customKebabItemsMap[actionKey]?.redirect;

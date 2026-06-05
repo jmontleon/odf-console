@@ -35,7 +35,7 @@ import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { t_global_color_status_danger_default as globalDanger100 } from '@patternfly/react-tokens/dist/js/t_global_color_status_danger_default';
 import { t_global_color_status_info_default as globalInfo100 } from '@patternfly/react-tokens/dist/js/t_global_color_status_info_default';
 import { t_global_color_status_warning_default as globalWarning100 } from '@patternfly/react-tokens/dist/js/t_global_color_status_warning_default';
-import { ChartDonut } from '@patternfly/react-charts';
+import { ChartDonut } from '@patternfly/react-charts/victory';
 import {
   MenuToggle,
   MenuToggleElement,

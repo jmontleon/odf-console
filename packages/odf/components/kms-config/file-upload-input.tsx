@@ -18,7 +18,7 @@ export const FileUploadInput: React.FC<
   id,
   inputName,
   helperText,
-  labelIcon,
+  labelHelp,
   className,
   kmsState,
   kmsStateClone,
@@ -126,7 +126,7 @@ export type UploadInputItem = {
 type FileUploadInputProps<T extends AzureConfig | ThalesConfig> =
   UploadInputItem & {
     helperText?: string;
-    labelIcon?: React.ReactElement;
+    labelHelp?: React.ReactElement;
     className: string;
     kmsState: T;
     kmsStateClone: T;

@@ -10,8 +10,8 @@ import { getName } from '@odf/shared/selectors';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
 import { humanizeBinaryBytes } from '@odf/shared/utils';
 import * as _ from 'lodash-es';
-import { ChartDonut, ChartLabel } from '@patternfly/react-charts';
-import { Button } from '@patternfly/react-core';
+import { ChartDonut, ChartLabel } from '@patternfly/react-charts/victory';
+import { Button, ModalHeader, ModalFooter } from '@patternfly/react-core';
 import { WizardState, WizardDispatch } from '../../reducer';
 import { SelectedNodesTable } from '../capacity-and-nodes-step/selected-nodes-table';
 import { Modal, DiskListModal } from './disk-list-modal';
@@ -150,16 +150,11 @@ const NodeListModal: React.FC<NodeListModalProps> = ({
 
   return (
     <Modal
-      title={t('Selected nodes')}
       isOpen={showNodeList}
       onClose={onCancel}
       className="odf-install__filtered-modal"
-      actions={[
-        <Button key="confirm" variant="primary" onClick={onCancel}>
-          {t('Close')}
-        </Button>,
-      ]}
     >
+      <ModalHeader title={t('Selected nodes')} />
       <StatusBox
         skeleton={<div className="loading-skeleton--table" />}
         data={nodesData}
@@ -168,6 +163,11 @@ const NodeListModal: React.FC<NodeListModalProps> = ({
       >
         <SelectedNodesTable data={filteredData} showDetails={false} />
       </StatusBox>
+      <ModalFooter>
+        <Button key="confirm" variant="primary" onClick={onCancel}>
+          {t('Close')}
+        </Button>
+      </ModalFooter>
     </Modal>
   );
 };

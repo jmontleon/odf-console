@@ -253,7 +253,7 @@ export const AzureConfigure: React.FC<KMSConfigureProps> = ({
         key="azure-client-cert"
         id="clientCert"
         inputName={t('Certificate')}
-        labelIcon={
+        labelHelp={
           <FieldLevelHelp>
             {t(
               "Certificates serve as secrets to authenticate the application's identity when requesting a token. They are also known as public keys."

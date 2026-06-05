@@ -20,7 +20,7 @@ import './multiselectdropdown.scss';
 
 export type MultiSelectDropdownProps = Omit<
   SelectProps,
-  'onChange' | 'onToggle' | 'toggle'
+  'onChange' | 'onToggle' | 'toggle' | 'variant'
 > & {
   id?: string;
   className?: string;
@@ -56,7 +56,7 @@ export const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
   validated,
   isCreatable = false,
   isDisabled,
-  variant = 'typeahead',
+  variant = 'typeahead' as MultiSelectDropdownProps['variant'],
   popperProps,
   hasInlineFilter,
   onClear,
@@ -297,7 +297,6 @@ export const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
       selected={selections}
       onOpenChange={(open) => setIsOpen(open)}
       toggle={toggle}
-      isDisabled={isDisabled}
       popperProps={popperProps}
       data-test={props['data-test']}
     >

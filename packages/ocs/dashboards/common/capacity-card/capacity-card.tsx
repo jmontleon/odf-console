@@ -11,7 +11,7 @@ import { t_global_text_color_disabled as globalDisable100 } from '@patternfly/re
 import { t_global_color_status_info_default as globalInfo100 } from '@patternfly/react-tokens/dist/js/t_global_color_status_info_default';
 import { t_global_color_status_warning_default as globalWarning100 } from '@patternfly/react-tokens/dist/js/t_global_color_status_warning_default';
 import classNames from 'classnames';
-import { ChartDonut, ChartLabel } from '@patternfly/react-charts';
+import { ChartDonut, ChartLabel } from '@patternfly/react-charts/victory';
 import { Card, CardBody, CardHeader, CardTitle } from '@patternfly/react-core';
 import { DANGER_THRESHOLD, WARNING_THRESHOLD } from '../../../constants';
 import './capacity-card.scss';

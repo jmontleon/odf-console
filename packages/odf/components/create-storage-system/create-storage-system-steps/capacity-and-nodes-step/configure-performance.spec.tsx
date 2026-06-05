@@ -38,7 +38,7 @@ describe('Configure Performance', () => {
       />
     );
 
-    const dropdown = screen.getByRole('combobox', {
+    const dropdown = screen.getByRole('button', {
       name: /select a performance mode from the list/i,
     });
     expect(dropdown).toHaveTextContent('{{mode}} mode');
@@ -85,7 +85,7 @@ describe('Configure Performance', () => {
         selectedNodes={selectedNodes}
       />
     );
-    const dropdown = screen.getByRole('combobox', {
+    const dropdown = screen.getByRole('button', {
       name: /select a performance mode from the list/i,
     });
     expect(dropdown).toHaveTextContent('{{mode}} mode');
@@ -112,7 +112,7 @@ describe('Configure Performance', () => {
       />
     );
 
-    const dropdown = screen.getByRole('combobox', {
+    const dropdown = screen.getByRole('button', {
       name: /select a performance mode from the list/i,
     });
     expect(dropdown).toHaveTextContent('{{mode}} mode');

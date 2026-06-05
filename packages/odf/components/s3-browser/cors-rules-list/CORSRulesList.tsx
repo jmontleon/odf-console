@@ -256,7 +256,7 @@ const RuleRow: React.FC<RowProps<CORSRule, CustomData>> = ({
       <TableData
         id={tableColumnInfo[6]}
         activeColumnIDs={activeColumnIDs}
-        style={{ textAlign: 'right' }}
+        className="pf-v6-u-text-align-right"
       >
         <ActionsColumn
           items={getRowActions(

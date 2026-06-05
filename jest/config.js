@@ -7,6 +7,9 @@ const config = {
     '^@odf/(mco|odf|ocs)/(.*)': '<rootDir>/packages/$1/$2',
     '^lodash-es$': 'lodash',
     '\\.(css|scss)$': 'identity-obj-proxy',
+    '^react$': '<rootDir>/node_modules/react',
+    '^react-dom$': '<rootDir>/node_modules/react-dom',
+    '^react/jsx-runtime$': '<rootDir>/node_modules/react/jsx-runtime',
   },
   rootDir: '../',
   roots: ['<rootDir>/packages/'],
@@ -17,9 +20,9 @@ const config = {
     '\\.[m]js?$': '@swc/jest',
   },
   transformIgnorePatterns: [
-    '<rootDir>/node_modules/(?!(@openshift-console|@patternfly/react-core/dist|@patternfly/react-icons/dist|@patternfly/react-topology|@patternfly/react-styles|d3|delaunator|internmap|robust-predicates))',
+    '/node_modules/(?!(@openshift-console|@patternfly/react-core/dist|@patternfly/react-icons/dist|@patternfly/react-topology|@patternfly/react-styles|d3|delaunator|internmap|robust-predicates))',
   ],
-  testPathIgnorePatterns: ['/node_modules/', '/build/'],
+  testPathIgnorePatterns: ['/node_modules/', '<rootDir>/.*/build/'],
   testRegex: '.*\\.spec\\.tsx?$',
   coverageThreshold: {
     global: {

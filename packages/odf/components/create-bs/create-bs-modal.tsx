@@ -2,10 +2,9 @@ import * as React from 'react';
 import {
   CommonModalProps,
   ModalBody,
-  ModalHeader,
 } from '@odf/shared/modals/Modal';
 import { useCustomTranslation } from '@odf/shared/useCustomTranslationHook';
-import { Modal, ModalVariant } from '@patternfly/react-core';
+import { Modal, ModalVariant, ModalHeader } from '@patternfly/react-core';
 import CreateBackingStoreForm from './create-bs';
 import '../mcg-endpoints/noobaa-provider-endpoints.scss';
 
@@ -15,14 +14,13 @@ const CreateBackingStoreFormModal: React.FC<
   const { t } = useCustomTranslation();
   const { isOpen, closeModal } = props;
 
-  const Header = <ModalHeader>{t('Create new BackingStore')}</ModalHeader>;
   return (
     <Modal
       isOpen={isOpen}
       variant={ModalVariant.small}
-      header={Header}
       onClose={closeModal}
     >
+      <ModalHeader title={t('Create new BackingStore')} />
       <div className="nb-endpoints__modal">
         <ModalBody>
           <p>

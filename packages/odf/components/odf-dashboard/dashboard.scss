@@ -4,7 +4,7 @@
   background-color: var(--pf-t--global--background--color--300);
   flex: 1 0 auto;
   padding: shared.$pf-v5-global-gutter;
-  @media (min-width: shared.$pf-v5-global--breakpoint--xl) {
+  @media (min-width: shared.$pf-v6-global--breakpoint--xl) {
     padding: shared.$pf-v5-global-gutter--md;
   }
 }

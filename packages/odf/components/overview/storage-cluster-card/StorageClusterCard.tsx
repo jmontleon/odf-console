@@ -44,7 +44,7 @@ import { t_global_color_status_warning_default as warning1 } from '@patternfly/r
 import classNames from 'classnames';
 import * as _ from 'lodash-es';
 import { useNavigate } from 'react-router-dom-v5-compat';
-import { ChartDonut, ChartLabel, ChartLegend } from '@patternfly/react-charts';
+import { ChartDonut, ChartLabel, ChartLegend } from '@patternfly/react-charts/victory';
 import {
   DescriptionList,
   DescriptionListTerm,

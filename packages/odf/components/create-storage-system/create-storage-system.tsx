@@ -149,7 +149,7 @@ const CreateStorageSystem: React.FC<{}> = () => {
         ...EXTERNAL_CEPH_STORAGE,
         ...(extensions?.map(
           (vendor) => vendor.properties
-        ) as ExternalStorage[]),
+        ) as unknown as ExternalStorage[]),
       ];
     }
     return EXTERNAL_CEPH_STORAGE;

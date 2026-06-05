@@ -12,7 +12,6 @@ import {
   FormHelperText,
   HelperText,
   HelperTextItem,
-  SelectList,
   SelectOption,
 } from '@patternfly/react-core';
 import {
@@ -22,33 +21,30 @@ import {
 } from '../utils/reducer';
 import { DRPolicyType } from '../utils/types';
 
-const getDropdownOptions = (dataPolicies: DRPolicyType[], t: TFunction) => (
-  <SelectList>
-    {dataPolicies.map((policy) => (
-      <SelectOption
-        key={getName(policy)}
-        value={getName(policy)}
-        description={
-          policy.replicationType === ReplicationType.ASYNC
-            ? t(
-                'Replication type: {{type}}, Interval: {{interval}}, Clusters: {{clusters}}',
-                {
-                  type: policy.replicationType,
-                  interval: policy.schedulingInterval,
-                  clusters: policy.drClusters.join(', '),
-                }
-              )
-            : t('Replication type: {{type}}, Clusters: {{clusters}}', {
+const getDropdownOptions = (dataPolicies: DRPolicyType[], t: TFunction): JSX.Element[] =>
+  dataPolicies.map((policy) => (
+    <SelectOption
+      key={getName(policy)}
+      value={getName(policy)}
+      description={
+        policy.replicationType === ReplicationType.ASYNC
+          ? t(
+              'Replication type: {{type}}, Interval: {{interval}}, Clusters: {{clusters}}',
+              {
                 type: policy.replicationType,
+                interval: policy.schedulingInterval,
                 clusters: policy.drClusters.join(', '),
-              })
-        }
-      >
-        {getName(policy)}
-      </SelectOption>
-    ))}
-  </SelectList>
-);
+              }
+            )
+          : t('Replication type: {{type}}, Clusters: {{clusters}}', {
+              type: policy.replicationType,
+              clusters: policy.drClusters.join(', '),
+            })
+      }
+    >
+      {getName(policy)}
+    </SelectOption>
+  ));
 
 export const findPolicy = (name: string, dataPolicies: DRPolicyType[]) =>
   dataPolicies.find((policy) => getName(policy) === name);
